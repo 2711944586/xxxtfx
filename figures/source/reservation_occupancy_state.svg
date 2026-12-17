@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="164" viewBox="0 0 530 164" role="img" aria-labelledby="title description">
+  <title id="title">预约档期占用 UML 状态图</title>
+  <desc id="description">复核档期后临时预留器材。付款核实且预留有效时确认占用。付款超时、预约取消、预留替换或租赁验收完成后，按对应条件释放档期。</desc>
+  <style>
+    @font-face{font-family:ReportSans;src:url("../../fonts/ReportSans-Bold.otf");font-weight:bold}
+    @font-face{font-family:ReportSerif;src:url("../../fonts/ReportSerif-Regular.otf")}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#a84164" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="branch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#793653" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g id="transitions" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M 23 48 H 90"/>
+    <path d="M 186 48 H 394"/>
+    <path d="M 442 64 V 128 H 314"/>
+    <path d="M 266 144 V 152"/>
+    <path d="M 138 64 V 128 H 218" stroke="#793653" marker-end="url(#branch-arrow)"/>
+  </g>
+  <g id="states" fill="#ffffcc" stroke="#a84164">
+    <rect x="90" y="32" width="96" height="32" rx="6"/>
+    <rect x="394" y="32" width="96" height="32" rx="6"/>
+    <rect x="218" y="112" width="96" height="32" rx="6"/>
+  </g>
+  <g id="pseudostates" fill="#19232c" stroke="#19232c">
+    <circle cx="17" cy="48" r="5.4" stroke="none"/>
+    <circle cx="266" cy="158" r="6" fill="white"/>
+    <circle cx="266" cy="158" r="3.5" stroke="none"/>
+  </g>
+  <g id="state-labels" font-family="ReportSans, Noto Sans CJK SC, SimHei, sans-serif" font-size="10.3474" fill="#19232c" text-anchor="middle" font-weight="bold">
+    <text x="138" y="51.3">临时预留</text>
+    <text x="442" y="51.3">已确认占用</text>
+    <text x="266" y="131.3">已释放</text>
+  </g>
+  <g id="transition-labels" font-family="ReportSerif, Noto Serif CJK SC, SimSun, serif" font-size="9" fill="#475764" text-anchor="middle">
+    <text x="56" y="38.6">无档期冲突</text>
+    <text x="290" y="38.6">核实付款 [预留有效]</text>
+    <text x="127" y="94" text-anchor="end" fill="#8b3655">付款超时</text>
+    <text x="433" y="94" text-anchor="end">验收合格、预约取消或更换预留</text>
+  </g>
+</svg>

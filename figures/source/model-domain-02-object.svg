@@ -1,111 +1,126 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="938" height="750" viewBox="0 0 938 750" role="img" aria-labelledby="title description" font-family="ReportSans">
+<svg xmlns="http://www.w3.org/2000/svg" width="934" height="860" viewBox="0 0 934 860" role="img" aria-labelledby="title description" font-family="ReportSans">
   <title id="title">交付与在租管理功能域对象图</title>
-  <desc id="description">摄影器材租赁系统交付与在租管理功能域的 UML 对象图，包含对应角色、实体、属性、操作及多重性。</desc>
+  <desc id="description">摄影器材租赁系统交付与在租管理功能域的 UML 对象图。</desc>
   <style>@font-face{font-family:"ReportSans";src:url("../../fonts/ReportSans-Regular.otf")} @font-face{font-family:"ReportSans";src:url("../../fonts/ReportSans-Bold.otf");font-weight:bold} text{fill:#19232C}</style>
-  <g class="relationships">
-    <path d="M 107 176 V 316 H 84 V 502" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
-    <g>
-      <rect x="124" y="294" width="68" height="20" fill="white" />
-      <text x="158.0" y="311" font-size="14.4" text-anchor="middle" font-family="ReportSans">交付经办</text>
-    </g>
-    <text x="112.0" y="194.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
-    <text x="89.0" y="496.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
-    <path d="M 153 176 V 350 H 469 V 512" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
-    <g>
-      <rect x="277" y="328" width="68" height="20" fill="white" />
-      <text x="311.0" y="345" font-size="14.4" text-anchor="middle" font-family="ReportSans">档案维护</text>
-    </g>
-    <text x="158.0" y="194.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
-    <text x="474.0" y="506.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
-    <path d="M 236 586 H 363" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
-    <g>
-      <rect x="265.5" y="561" width="68" height="20" fill="white" />
-      <text x="299.5" y="578" font-size="14.4" text-anchor="middle" font-family="ReportSans">实租器材</text>
-    </g>
-    <text x="241" y="602" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
-    <text x="358" y="602" font-size="13.7" text-anchor="end" font-family="ReportSans">0..*</text>
-    <path d="M 130 670 V 705 H 808 V 660" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
-    <g>
-      <rect x="435" y="682" width="68" height="20" fill="white" />
-      <text x="469.0" y="699.0" font-size="14.4" text-anchor="middle" font-family="ReportSans">预约档期</text>
-    </g>
-    <text x="136" y="687.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..1</text>
-    <text x="802" y="677.0" font-size="13.7" text-anchor="end" font-family="ReportSans">0..*</text>
-    <path d="M 575 586 H 702" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
-    <g>
-      <rect x="604.5" y="561" width="68" height="20" fill="white" />
-      <text x="638.5" y="578" font-size="14.4" text-anchor="middle" font-family="ReportSans">占用时段</text>
-    </g>
-    <text x="580" y="602" font-size="13.7" text-anchor="start" font-family="ReportSans">1</text>
-    <text x="697" y="602" font-size="13.7" text-anchor="end" font-family="ReportSans">0..*</text>
-    <path d="M 808 176 V 384 H 176 V 502" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
-    <g>
-      <rect x="458" y="362" width="68" height="20" fill="white" />
-      <text x="492.0" y="379" font-size="14.4" text-anchor="middle" font-family="ReportSans">换件协调</text>
-    </g>
-    <text x="813.0" y="194.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
-    <text x="181.0" y="496.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
-    <path d="M 469 176 V 418 H 130 V 502" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
-    <g>
-      <rect x="265.5" y="396" width="68" height="20" fill="white" />
-      <text x="299.5" y="413" font-size="14.4" text-anchor="middle" font-family="ReportSans">租赁预约</text>
-    </g>
-    <text x="474.0" y="194.0" font-size="13.7" text-anchor="start" font-family="ReportSans">1</text>
-    <text x="135.0" y="496.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+  <g id="relationships" fill="none" stroke="#A13C5C" stroke-width="1.2">
+    <path d="M 244 78 L 353 78" />
+    <path d="M 467 158 L 467 238" />
+    <path d="M 244 310 L 353 310" />
+    <path d="M 804 128 L 804 248" />
+    <path d="M 581 280 L 690 280" />
+    <path d="M 804 390 L 804 490" />
+    <path d="M 130 360 L 130 480" />
+    <path d="M 206 480 L 206 440 L 391 440 L 391 400" />
+    <path d="M 130 642 L 130 722" />
+    <path d="M 467 400 L 467 490" />
+    <path d="M 581 522 L 690 522" />
   </g>
-  <g class="classes">
-    <g transform="translate(24 88)">
-      <rect x="0" y="0" width="212" height="88" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
-      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
-      <text x="106" y="23" font-size="15.5" text-anchor="middle" font-family="ReportSans" font-weight="bold" text-decoration="underline">器材专员：运营人员</text>
-      <text x="9" y="52" font-size="14.1" text-anchor="start" font-family="ReportSans">人员编号 = OP-03</text>
-      <text x="9" y="72" font-size="14.1" text-anchor="start" font-family="ReportSans">所属部门 = 运营部</text>
+  <g id="relationship-labels">
+    <text x="298.5" y="70" font-size="14.4" text-anchor="middle">受理异常</text>
+    <text x="476" y="203.0" font-size="14.4">受影响订单</text>
+    <text x="298.5" y="302" font-size="14.4" text-anchor="middle">租赁预约</text>
+    <text x="813" y="193.0" font-size="14.4">交付经办</text>
+    <text x="635.5" y="272" font-size="14.4" text-anchor="middle">交付记录</text>
+    <text x="813" y="445.0" font-size="14.4">实租器材</text>
+    <text x="139" y="425.0" font-size="14.4">申请变更</text>
+    <text x="298.5" y="432" font-size="14.4" text-anchor="middle">变更订单</text>
+    <text x="139" y="687.0" font-size="14.4">调整任务</text>
+    <text x="476" y="450.0" font-size="14.4">预约档期</text>
+    <text x="635.5" y="514" font-size="14.4" text-anchor="middle">占用时段</text>
+  </g>
+  <g id="objects">
+    <g id="support" transform="translate(16 46)">
+      <rect width="228" height="82" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">客服专员：客服</text>
+      <text x="10" y="51" font-size="14.4">人员编号 = CS-02</text>
+      <text x="10" y="71" font-size="14.4">所属部门 = 客服部</text>
     </g>
-    <g transform="translate(363 88)">
-      <rect x="0" y="0" width="212" height="88" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
-      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
-      <text x="106" y="23" font-size="15.5" text-anchor="middle" font-family="ReportSans" font-weight="bold" text-decoration="underline">李明：顾客</text>
-      <text x="9" y="52" font-size="14.1" text-anchor="start" font-family="ReportSans">顾客编号 = G-01</text>
-      <text x="9" y="72" font-size="14.1" text-anchor="start" font-family="ReportSans">姓名 = 李明</text>
+    <g id="exception" transform="translate(353 16)">
+      <rect width="228" height="142" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">YC-01：履约异常待办</text>
+      <text x="10" y="51" font-size="14.4">待办编号 = YC-01</text>
+      <text x="10" y="71" font-size="14.4">原预留实物 = B-017</text>
+      <text x="10" y="91" font-size="14.4">异常原因 = 未按时返库</text>
+      <text x="10" y="111" font-size="14.4">替代实物 = B-023</text>
+      <text x="10" y="131" font-size="14.4">处理结果 = 换件已确认</text>
     </g>
-    <g transform="translate(702 88)">
-      <rect x="0" y="0" width="212" height="88" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
-      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
-      <text x="106" y="23" font-size="15.5" text-anchor="middle" font-family="ReportSans" font-weight="bold" text-decoration="underline">客服专员：客服</text>
-      <text x="9" y="52" font-size="14.1" text-anchor="start" font-family="ReportSans">人员编号 = CS-02</text>
-      <text x="9" y="72" font-size="14.1" text-anchor="start" font-family="ReportSans">所属部门 = 客服部</text>
+    <g id="operator" transform="translate(690 46)">
+      <rect width="228" height="82" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">器材专员：运营人员</text>
+      <text x="10" y="51" font-size="14.4">人员编号 = OP-03</text>
+      <text x="10" y="71" font-size="14.4">所属部门 = 运营部</text>
     </g>
-    <g transform="translate(24 502)">
-      <rect x="0" y="0" width="212" height="168" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
-      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
-      <text x="106" y="23" font-size="15.5" text-anchor="middle" font-family="ReportSans" font-weight="bold" text-decoration="underline">R-001：订单</text>
-      <text x="9" y="52" font-size="14.1" text-anchor="start" font-family="ReportSans">订单编号 = R-001</text>
-      <text x="9" y="72" font-size="14.1" text-anchor="start" font-family="ReportSans">租期 = 12月3日至6日</text>
-      <text x="9" y="92" font-size="14.1" text-anchor="start" font-family="ReportSans">签收时间 = 12月3日 10:00</text>
-      <text x="9" y="112" font-size="14.1" text-anchor="start" font-family="ReportSans">交还时间 = 12月6日 10:00</text>
-      <text x="9" y="132" font-size="14.1" text-anchor="start" font-family="ReportSans">计租时长 = 72 小时</text>
-      <text x="9" y="152" font-size="14.1" text-anchor="start" font-family="ReportSans">订单状态 = 已完成</text>
+    <g id="customer" transform="translate(16 278)">
+      <rect width="228" height="82" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">李明：顾客</text>
+      <text x="10" y="51" font-size="14.4">顾客编号 = G-01</text>
+      <text x="10" y="71" font-size="14.4">姓名 = 李明</text>
     </g>
-    <g transform="translate(363 512)">
-      <rect x="0" y="0" width="212" height="148" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
-      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
-      <text x="106" y="23" font-size="15.5" text-anchor="middle" font-family="ReportSans" font-weight="bold" text-decoration="underline">B-023：实物档案</text>
-      <text x="9" y="52" font-size="14.1" text-anchor="start" font-family="ReportSans">实物编号 = B-023</text>
-      <text x="9" y="72" font-size="14.1" text-anchor="start" font-family="ReportSans">器材型号 = B30</text>
-      <text x="9" y="92" font-size="14.1" text-anchor="start" font-family="ReportSans">器材类别 = 微单机身</text>
-      <text x="9" y="112" font-size="14.1" text-anchor="start" font-family="ReportSans">随附配件 = 电池、充电器</text>
-      <text x="9" y="132" font-size="14.1" text-anchor="start" font-family="ReportSans">器材状态 = 可租</text>
+    <g id="order" transform="translate(353 238)">
+      <rect width="228" height="162" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">R-001：订单</text>
+      <text x="10" y="51" font-size="14.4">订单编号 = R-001</text>
+      <text x="10" y="71" font-size="14.4">租期 = 12月3日至6日</text>
+      <text x="10" y="91" font-size="14.4">签收时间 = 12月3日 10:00</text>
+      <text x="10" y="111" font-size="14.4">交还时间 = 12月6日 10:00</text>
+      <text x="10" y="131" font-size="14.4">计租时长 = 72 小时</text>
+      <text x="10" y="151" font-size="14.4">订单状态 = 已完成</text>
     </g>
-    <g transform="translate(702 512)">
-      <rect x="0" y="0" width="212" height="148" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
-      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
-      <text x="106" y="23" font-size="15.5" text-anchor="middle" font-family="ReportSans" font-weight="bold" text-decoration="underline">S-02：档期占用</text>
-      <text x="9" y="52" font-size="14.1" text-anchor="start" font-family="ReportSans">档期编号 = S-02</text>
-      <text x="9" y="72" font-size="14.1" text-anchor="start" font-family="ReportSans">开始时间 = 12月3日 08:00</text>
-      <text x="9" y="92" font-size="14.1" text-anchor="start" font-family="ReportSans">结束时间 = 12月6日 15:00</text>
-      <text x="9" y="112" font-size="14.1" text-anchor="start" font-family="ReportSans">占用时长 = 79 小时</text>
-      <text x="9" y="132" font-size="14.1" text-anchor="start" font-family="ReportSans">占用状态 = 已释放</text>
+    <g id="delivery" transform="translate(690 248)">
+      <rect width="228" height="142" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">HJ-01：交付清单</text>
+      <text x="10" y="51" font-size="14.4">清单编号 = HJ-01</text>
+      <text x="10" y="71" font-size="14.4">交付明细 = MX-01（B-023）</text>
+      <text x="10" y="91" font-size="14.4">交付方式 = 配送</text>
+      <text x="10" y="111" font-size="14.4">随附配件 = 电池、充电器</text>
+      <text x="10" y="131" font-size="14.4">签收结果 = 已签收</text>
+    </g>
+    <g id="change" transform="translate(16 480)">
+      <rect width="228" height="162" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">BG-01：变更申请</text>
+      <text x="10" y="51" font-size="14.4">申请编号 = BG-01</text>
+      <text x="10" y="71" font-size="14.4">变更类型 = 续租</text>
+      <text x="10" y="91" font-size="14.4">原还期 = 12月5日 10:00</text>
+      <text x="10" y="111" font-size="14.4">新还期 = 12月6日 10:00</text>
+      <text x="10" y="131" font-size="14.4">补款 = 120 元</text>
+      <text x="10" y="151" font-size="14.4">处理结果 = 已生效</text>
+    </g>
+    <g id="schedule" transform="translate(353 490)">
+      <rect width="228" height="142" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">S-02：档期占用</text>
+      <text x="10" y="51" font-size="14.4">档期编号 = S-02</text>
+      <text x="10" y="71" font-size="14.4">开始时间 = 12月3日 08:00</text>
+      <text x="10" y="91" font-size="14.4">结束时间 = 12月6日 15:00</text>
+      <text x="10" y="111" font-size="14.4">占用时长 = 79 小时</text>
+      <text x="10" y="131" font-size="14.4">占用状态 = 已释放</text>
+    </g>
+    <g id="asset" transform="translate(690 490)">
+      <rect width="228" height="142" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">B-023：实物档案</text>
+      <text x="10" y="51" font-size="14.4">实物编号 = B-023</text>
+      <text x="10" y="71" font-size="14.4">器材型号 = B30</text>
+      <text x="10" y="91" font-size="14.4">器材类别 = 微单机身</text>
+      <text x="10" y="111" font-size="14.4">随附配件 = 电池、充电器</text>
+      <text x="10" y="131" font-size="14.4">器材状态 = 可租</text>
+    </g>
+    <g id="task" transform="translate(16 722)">
+      <rect width="228" height="122" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <path d="M 0 34 H 228" stroke="#AE365A" />
+      <text x="114.0" y="23" font-size="15.5" text-anchor="middle" font-weight="bold" text-decoration="underline">T-01：任务</text>
+      <text x="10" y="51" font-size="14.4">任务编号 = T-01</text>
+      <text x="10" y="71" font-size="14.4">任务类型 = 取回</text>
+      <text x="10" y="91" font-size="14.4">计划时间 = 12月6日 10:00</text>
+      <text x="10" y="111" font-size="14.4">进度 = 已完成</text>
     </g>
   </g>
 </svg>

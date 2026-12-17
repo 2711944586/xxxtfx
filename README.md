@@ -28,7 +28,7 @@ xelatex -file-line-error -interaction=nonstopmode -halt-on-error main.tex
 | `tools/generate_model_diagrams.py` | 生成四个功能域的对象图和类图 SVG 源图 |
 | `.github/workflows/pages.yml` | 静态网站文件迁入后可启用的 GitHub Pages 工作流 |
 
-论文采用四个功能域组织对象图和类图，SVG 源图与同名 PDF 分别保存在相应目录中。状态图收录订单、结算和器材可用性三个核心视图。后台菜单截图索引记录各张图片对应的页面名称与路由。
+论文按四个功能域分别组织对象图、类图与核心状态图。推广与预约域跟踪预约档期占用，交付与在租管理域跟踪租赁订单，归还与租后服务域跟踪结算单，运营管理域跟踪单件器材。SVG 源图与同名 PDF 分别保存在相应目录中。后台菜单截图索引记录各张图片对应的页面名称与路由。
 
 ## GitHub Pages 静态部署
 

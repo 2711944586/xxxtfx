@@ -115,7 +115,7 @@
   \setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}}
 \newcommand{\HeaderStrut}{\rule[-6pt]{0pt}{21pt}}
 \newcommand{\ObjectRow}[4]{%
-  \parbox[c][54pt][c]{46pt}{\centering #1} &
+  \parbox[c][46pt][c]{46pt}{\centering #1} &
   \parbox[c]{90pt}{\centering\sffamily\fontsize{9.2}{12}\selectfont\mbox{#2}} &
   \parbox[c]{\dimexpr\linewidth-264pt\relax}{\raggedright #3} &
   \parbox[c]{96pt}{\centering\fontsize{9.2}{12}\selectfont #4}\\}
@@ -325,7 +325,9 @@
 
 对象图用矩形表示角色和业务实体的具体实例。带下划线的标题由实例名和类名组成，二者以冒号分隔。横线下方列出该实例的属性值，实线标明实例间的联系。类图将同类对象共有的属性和操作归入类，并在关联两端标出数量范围。
 
-订单状态、器材状态和档期占用分别反映整笔订单的履约进度、单件器材的状况及其在指定时段的可用性。多件器材分批验收时，验收合格的单件可恢复“可租”状态，整笔订单仍可能处于“待验收”状态。新预约还需核对该实物在所选时段内的占用记录。
+四个功能域各选一个对象绘制状态图。推广与预约以档期占用为核心（图~\ref{fig:reservation_occupancy_state}），交付与在租管理以租赁订单为核心（图~\ref{fig:order_state_machine}），归还与租后服务以结算单为核心（图~\ref{fig:settlement_state}），运营管理以单件器材为核心（图~\ref{fig:equipment_availability_state}）。
+
+订单状态反映整笔业务的进度，器材状态和档期占用则按实物编号记录。分批归还时，已验收合格的器材可以恢复可租，订单仍需等待其余器材收齐并验收。确认新预约前，还须核对该实物在所选时段内的占用记录。
 
 \clearpage
 
@@ -333,7 +335,7 @@
 \subsection{租赁订单状态}\label{sec:order-states}
 
 \begin{ReportFigureBlock}
-\ReportLead{初始状态} 系统临时预留整套器材并创建订单，订单初始状态为“待支付”。\par
+\ReportLead{初始状态} 交付与在租管理以订单状态为依据。订单创建时处于“待支付”，支付与预留核实后才进入备货环节。\par
 \ReportLead{状态描述}\par
 \StateRow{待支付}{器材已临时预留，等待付款。}{已确认待备货}{款项与预留均已核实。}
 \StateRow{待交付}{器材已备齐，待交接与签收。}{租用中}{顾客已签收并起租。}
@@ -561,6 +563,13 @@
   4 & 10–13 \\
 \end{ReportTable}
 
+\begin{ReportFigureBlock}
+\CaseLabel{（4）推广与预约域的核心状态}
+
+档期占用以单件实物及其时段为单位。系统复核整套器材的档期后，为各件实物建立临时预留。到账金额核实且预留仍有效时，系统确认占用。付款超时则释放预留，超时后到账的款项仍按原交易退回。确认后的档期随履约安排持续有效，验收合格、预约取消或更换预留后，释放相应占用。
+
+\ReportFigure{reservation_occupancy_state}{fig:reservation_occupancy_state}{预约档期占用 UML 状态图}{60mm}
+\end{ReportFigureBlock}
 
 \clearpage
 
@@ -910,7 +919,7 @@
 \end{ReportTable}
 
 \begin{ReportFigureBlock}
-\CaseLabel{（4）状态图分析}
+\CaseLabel{（4）归还与租后服务域的核心状态}
 
 \ReportLead{初始状态} 系统按原约定和验收记录生成费用明细，进入“待客服核对”。\par
 \ReportLead{状态描述}\par
@@ -1063,7 +1072,7 @@
 \end{ReportTable}
 
 \begin{ReportFigureBlock}
-\CaseLabel{（4）状态图分析}
+\CaseLabel{（4）运营管理域的核心状态}
 
 \ReportLead{初始状态} 单件器材完成建档并达到出租条件，进入“可租”。\par
 \ReportLead{状态描述}\par
@@ -1224,154 +1233,233 @@
 \pdfbookmark[3]{对象列表}{objects-part-1}
 \CaseLabel{（1）对象列表}
 
-四幅对象图以 12 月 7 日为观察时点，呈现订单 \mbox{R-001} 结清后的业务记录。表~\ref{tab:objects}~列出四个角色实例和六个实体实例。对象标识采用“实例名：类名”的形式，并在对应功能域中展示关联。
+四幅对象图以 12 月 7 日为观察时点，沿订单 \mbox{R-001} 展示四类角色和十八类业务记录。表~\ref{tab:objects}~与表~\ref{tab:objects-followup}~列出实例及主要用例。同一实例在各域沿用相同标识，历史预留编号可通过履约异常待办核对。
 
-\ListCaption{tab:objects}{摄影器材线上租赁信息系统对象列表}
-
+\ListCaption{tab:objects}{角色实例及推广与预约记录}
 \begin{ObjectList}
   \ObjectRow{角色对象}{李明：顾客}
-    {李明（\mbox{G-01}）查询报价并预约 B30 机身，续租一天，确认费用后提交评价。}
-    {\UseCase{002}{租赁方案}\\\UseCase{003}{预约}\\\UseCase{009}{租后评价}}
+    {通过活动链接选租 B30，提交预约并办理续租，结清费用后评价实际租用的机身。}{\UseCase{002}{租赁方案}\\\UseCase{003}{预约}\\\UseCase{009}{租后评价}}
   \ObjectRow{}{器材专员：运营人员}
-    {器材专员（\mbox{OP-03}）经办交付与验收，核对机身和配件，更新实物档案。}
-    {\UseCase{004}{交付}\\\UseCase{007}{归还验收}\\\UseCase{010}{器材档案}}
+    {按实物编号备货、交付和验收，核对配件并维护实物档案。}{\UseCase{004}{交付}\\\UseCase{007}{归还验收}\\\UseCase{010}{器材档案}}
   \ObjectRow{}{客服专员：客服}
-    {客服专员（\mbox{CS-02}）协调同型号换件，并核实李明对配送费提出的异议。}
-    {\UseCase{006}{异常履约方案}\\\UseCase{008}{付款}}
+    {确认同型号换件方案，核对顾客对配送费提出的异议。}{\UseCase{006}{异常履约方案}\\\UseCase{008}{付款}}
   \ObjectRow{}{门店主管：管理人员}
-    {门店主管（\mbox{M-01}）审核外拍活动，发布 B30 的租赁报价，查阅经营报表。}
-    {\UseCase{001}{推广触达}\\\UseCase{011}{动态定价}\\\UseCase{012}{经营报表}}
-  \ObjectRow{实体对象}{R-001：订单}
-    {李明于 12 月 3 日 10 时签收，6 日 10 时交还，计租 72 小时。订单已完成。}
-    {\UseCase{003}{预约}\\\UseCase{005}{订单变更}\\\UseCase{008}{付款}}
+    {审核推广活动，发布 B30 报价并查看经营报表。}{\UseCase{001}{推广触达}\\\UseCase{011}{动态定价}\\\UseCase{012}{经营报表}}
+  \ObjectRow{业务记录}{A-01：活动版本}
+    {经审核发布的“周末外拍”活动版本，保留活动有效期。}{\UseCase{001}{推广触达}}
+  \ObjectRow{}{V-01：访问记录}
+    {记录李明通过活动链接进入选租页面时的来源版本、渠道和访问时间。}{\UseCase{001}{推广触达}\\\UseCase{012}{经营报表}}
+  \ObjectRow{}{D-01：需求登记}
+    {保留原选型号 A20、所需租期及缺货后改租 B30 的结果。}{\UseCase{002}{租赁方案}\\\UseCase{012}{经营报表}}
+  \ObjectRow{}{B30：型号档案}
+    {B30 的型号档案。型号规格可供方案查询，单件实物另有档案与档期。}{\UseCase{002}{租赁方案}\\\UseCase{010}{器材档案}}
   \ObjectRow{}{Q-018：报价版本}
-    {B30 机身的日租金为 120 元，押金为 500 元，配送费为 20 元。}
-    {\UseCase{002}{租赁方案}\\\UseCase{011}{动态定价}}
-  \ObjectRow{}{B-023：实物档案}
-    {实际交付的 B30 微单机身随附电池和充电器。验收合格后，机身恢复可租。}
-    {\UseCase{004}{交付}\\\UseCase{007}{归还验收}\\\UseCase{010}{器材档案}}
+    {B30 的报价版本。日租金 120 元，押金 500 元，配送费 20 元。}{\UseCase{003}{预约}\\\UseCase{011}{动态定价}}
+  \ObjectRow{}{R-001：订单}
+    {李明于 12 月 3 日 10 时签收，6 日 10 时交还，计租 72 小时。订单状态为已完成。}{\UseCase{003}{预约}\\\UseCase{005}{订单变更}\\\UseCase{008}{付款}}
   \ObjectRow{}{S-02：档期占用}
-    {机身 \mbox{B-023} 从 12 月 3 日 8 时至 6 日 15 时占用档期，共 79 小时。验收合格后档期已释放。}
-    {\UseCase{003}{预约}\\\UseCase{005}{订单变更}\\\UseCase{007}{归还验收}}
-  \ObjectRow{}{I-01：归还/验收记录}
-    {12 月 6 日，李明于 10 时交还器材，机身于 13 时返库，15 时验收合格。}
-    {\UseCase{007}{归还验收}\\\UseCase{008}{付款}}
-  \ObjectRow{}{JS-01：结算单}
-    {租金 360 元，配送费 20 元，扣款 0 元。退还押金 500 元后，门店净收 380 元。}
-    {\UseCase{008}{付款}}
+    {B-023 自 12 月 3 日 8 时至 6 日 15 时占用 79 小时，验收合格后释放。}{\UseCase{003}{预约}\\\UseCase{005}{订单变更}\\\UseCase{007}{归还验收}}
 \end{ObjectList}
-
+\clearpage
+\CaseContinuation{系统对象图}
+\ListCaption{tab:objects-followup}{实物、履约、租后及运营记录}
+\begin{ObjectList}
+  \ObjectRow{业务记录}{B-023：实物档案}
+    {实际交付的 B30 微单机身，随附电池和充电器，验收合格后恢复可租。}{\UseCase{004}{交付}\\\UseCase{007}{归还验收}\\\UseCase{010}{器材档案}}
+  \ObjectRow{}{HJ-01：交付清单}
+    {交付明细 MX-01 记录 B-023 及配件，签收后留作归还核对的依据。}{\UseCase{004}{交付}\\\UseCase{007}{归还验收}}
+  \ObjectRow{}{BG-01：变更申请}
+    {续租一天，归还时间由 12 月 5 日 10 时顺延至 6 日 10 时，补款 120 元，变更已生效。}{\UseCase{005}{订单变更}}
+  \ObjectRow{}{YC-01：履约异常待办}
+    {原预留机身 B-017 未按时返库，门店经顾客确认改用同型号 B-023。}{\UseCase{006}{异常履约方案}}
+  \ObjectRow{}{T-01：任务}
+    {续租生效后，取回任务按新还期安排，任务已完成。}{\UseCase{005}{订单变更}\\\UseCase{007}{归还验收}}
+  \ObjectRow{}{I-01：归还/验收记录}
+    {12 月 6 日 10 时交还、13 时返库、15 时验收合格，分别留存三项时间。}{\UseCase{007}{归还验收}\\\UseCase{008}{付款}}
+  \ObjectRow{}{JS-01：结算单}
+    {租金 360 元、配送费 20 元、扣款 0 元。退还押金 500 元后，门店净收 380 元。}{\UseCase{008}{付款}}
+  \ObjectRow{}{FY-01：费用异议记录}
+    {客服依据原报价和配送记录核对费用，顾客确认配送费为 20 元。}{\UseCase{008}{付款}}
+  \ObjectRow{}{JY-01：交易流水}
+    {示例首付款为 760 元。续租补款及押金退款分别保留各自的交易流水。}{\UseCase{003}{预约}\\\UseCase{008}{付款}\\\UseCase{012}{经营报表}}
+  \ObjectRow{}{PJ-01：评价}
+    {评价对应实际交付的 B-023 明细 MX-01，保存用途及适用程度。}{\UseCase{009}{租后评价}}
+  \ObjectRow{}{BB-01：经营报表}
+    {按统计期间汇总推广、成交、收支、档期和缺货需求，并提供明细查询。}{\UseCase{012}{经营报表}}
+\end{ObjectList}
 \clearpage
 \CaseContinuation{系统对象图}
 \pdfbookmark[3]{关系列表}{objects-part-2}
 \CaseLabel{（2）关系列表}
 
-表~\ref{tab:relations}~归纳四幅对象图与类图中的十四项关联及其多重性。类名下方的标注表示该端的多重性。以“租赁预约”为例，每笔订单属于一名顾客，一名顾客可以有零笔或多笔订单。
-
-\ListCaption{tab:relations}{摄影器材线上租赁信息系统关系列表}
-
+表~\ref{tab:relations}~至表~\ref{tab:relations-04}~依次列出四个功能域的关联。类名下方为该端的多重性。例如，一笔订单属于一名顾客，一名顾客可以有零笔或多笔订单。
+\ListCaption{tab:relations}{推广与预约功能域关系列表}
 \begin{RelationList}
+  \RelationRow{\ClassEnd{管理人员}{0..1}}{审核活动}{\ClassEnd{活动版本}{0..*}}
+    {门店主管审核“周末外拍”活动版本。}{\UseCasePair{001}{推广触达}}
+  \RelationRow{\ClassEnd{活动版本}{1}}{活动访问}{\ClassEnd{访问记录}{0..*}}
+    {访问记录 V-01 保留访问时生效的活动版本 A-01。}{\UseCasePair{001}{推广触达}}
+  \RelationRow{\ClassEnd{访问记录}{0..*}}{访问顾客}{\ClassEnd{顾客}{0..1}}
+    {V-01 可关联已识别的顾客李明，访客身份可为空。}{\UseCasePair{001}{推广触达}}
+  \RelationRow{\ClassEnd{访问记录}{0..1}}{推广来源}{\ClassEnd{订单}{0..*}}
+    {R-001 关联 V-01，保留预约来源。}{\UseCasePair{001}{推广触达}}
   \RelationRow{\ClassEnd{管理人员}{1}}{报价发布}{\ClassEnd{报价版本}{0..*}}
-    {门店主管发布 B30 机身的报价 \mbox{Q-018}。}{\UseCasePair{011}{动态定价}}
+    {门店主管发布 B30 的报价版本 Q-018。}{\UseCasePair{011}{动态定价}}
   \RelationRow{\ClassEnd{报价版本}{1..*}}{计价依据}{\ClassEnd{订单}{0..*}}
-    {订单 \mbox{R-001} 沿用报价 \mbox{Q-018}，换件后日租金仍为 120 元。}{\UseCasePair{003}{预约}}
-  \RelationRow{\ClassEnd{运营人员}{0..*}}{交付经办}{\ClassEnd{订单}{0..*}}
-    {器材专员按订单 \mbox{R-001} 备货，核对配件并登记签收时间。}{\UseCasePair{004}{交付}}
-  \RelationRow{\ClassEnd{运营人员}{0..*}}{档案维护}{\ClassEnd{实物档案}{0..*}}
-    {器材专员根据验收结果，将 \mbox{B-023} 的状态更新为“可租”。}{\UseCasePair{010}{器材档案}}
+    {订单 R-001 沿用报价 Q-018，换件后日租金仍为 120 元。}{\UseCasePair{003}{预约}}
   \RelationRow{\ClassEnd{顾客}{1}}{租赁预约}{\ClassEnd{订单}{0..*}}
-    {李明的预约对应订单 \mbox{R-001}，原定于 12 月 5 日 10 时归还。}{\UseCasePair{003}{预约}}
+    {李明提交预约并形成订单 R-001。}{\UseCasePair{003}{预约}}
+  \RelationRow{\ClassEnd{报价版本}{0..*}}{适用型号}{\ClassEnd{型号档案}{1}}
+    {报价 Q-018 适用于型号 B30。}{\UseCasePair{011}{动态定价}}
+  \RelationRow{\ClassEnd{顾客}{1}}{登记需求}{\ClassEnd{需求登记}{0..*}}
+    {李明登记 A20 缺货需求，后续改租 B30。}{\UseCasePair{002}{租赁方案}}
   \RelationRow{\ClassEnd{订单}{0..1}}{预约档期}{\ClassEnd{档期占用}{0..*}}
-    {订单 \mbox{R-001} 续租一天，档期 \mbox{S-02} 延至 12 月 6 日 15 时。}{\UseCasePair{005}{订单变更}}
+    {续租后 S-02 延至 12 月 6 日 15 时。维修档期可独立于订单。}{\UseCasePair{005}{订单变更}}
+  \RelationRow{\ClassEnd{实物档案}{0..*}}{所属型号}{\ClassEnd{型号档案}{1}}
+    {B-023 归入型号档案 B30。}{\UseCasePair{010}{器材档案}}
   \RelationRow{\ClassEnd{档期占用}{0..*}}{占用时段}{\ClassEnd{实物档案}{1}}
-    {档期 \mbox{S-02} 对应机身 \mbox{B-023}，从备货到验收合格共 79 小时。}{\UseCasePair{007}{归还验收}}
-  \RelationRow{\ClassEnd{订单}{0..*}}{实租器材}{\ClassEnd{实物档案}{0..*}}
-    {订单 \mbox{R-001} 实际交付的机身为 \mbox{B-023}，型号为 B30。}{\UseCasePair{004}{交付}}
-  \RelationRow{\ClassEnd{客服}{0..*}}{换件协调}{\ClassEnd{订单}{0..*}}
-    {客服专员就订单 \mbox{R-001} 与李明协商，确认同型号换件方案。}{\UseCasePair{006}{异常履约方案}}
-  \RelationRow{\ClassEnd{订单}{1}}{费用结算}{\ClassEnd{结算单}{0..1}}
-    {订单 \mbox{R-001} 的结算单 \mbox{JS-01} 列明租金、配送费及押金退款。}{\UseCasePair{008}{付款}}
-  \RelationRow{\ClassEnd{订单}{1}}{归还记录}{\ClassEnd{归还/验收记录}{0..*}}
-    {记录 \mbox{I-01} 属于订单 \mbox{R-001}，载明交还、返库和验收时间。}{\UseCasePair{007}{归还验收}}
-  \RelationRow{\ClassEnd{实物档案}{1}}{验收对象}{\ClassEnd{归还/验收记录}{0..*}}
-    {记录 \mbox{I-01} 对应机身 \mbox{B-023}，机身及随附配件均验收合格。}{\UseCasePair{007}{归还验收}}
-  \RelationRow{\ClassEnd{客服}{0..*}}{异议初核}{\ClassEnd{结算单}{0..*}}
-    {客服专员核对报价和配送记录，确认 \mbox{JS-01} 中的配送费为 20 元。}{\UseCasePair{008}{付款}}
-  \RelationRow{\ClassEnd{结算单}{0..1}}{扣款依据}{\ClassEnd{归还/验收记录}{0..*}}
-    {记录 \mbox{I-01} 显示器材完好、配件齐全，结算单 \mbox{JS-01} 的扣款为 0 元。}{\UseCasePair{008}{付款}}
+    {档期 S-02 对应 B-023，从备货到验收合格共 79 小时。}{\UseCasePair{007}{归还验收}}
 \end{RelationList}
-
+\clearpage
+\CaseContinuation{系统对象图}
+\ListCaption{tab:relations-02}{交付与在租管理功能域关系列表}
+\begin{RelationList}
+  \RelationRow{\ClassEnd{客服}{0..1}}{受理异常}{\ClassEnd{履约异常待办}{0..*}}
+    {客服专员受理 B-017 未按时返库引发的异常。}{\UseCasePair{006}{异常履约方案}}
+  \RelationRow{\ClassEnd{履约异常待办}{0..*}}{受影响订单}{\ClassEnd{订单}{1}}
+    {异常待办 YC-01 指向受影响的 R-001。}{\UseCasePair{006}{异常履约方案}}
+  \RelationRow{\ClassEnd{顾客}{1}}{租赁预约}{\ClassEnd{订单}{0..*}}
+    {李明提交预约并形成订单 R-001。}{\UseCasePair{003}{预约}}
+  \RelationRow{\ClassEnd{运营人员}{0..*}}{交付经办}{\ClassEnd{交付清单}{0..*}}
+    {器材专员依据 HJ-01 核对器材和配件并登记签收。}{\UseCasePair{004}{交付}}
+  \RelationRow{\ClassEnd{订单}{1}}{交付记录}{\ClassEnd{交付清单}{0..*}}
+    {交付清单 HJ-01 属于订单 R-001。}{\UseCasePair{004}{交付}}
+  \RelationRow{\ClassEnd{交付清单}{0..*}}{实租器材}{\ClassEnd{实物档案}{1..*}}
+    {HJ-01 中的明细 MX-01 记录实际交付的 B-023。}{\UseCasePair{004}{交付}}
+  \RelationRow{\ClassEnd{顾客}{1}}{申请变更}{\ClassEnd{变更申请}{0..*}}
+    {李明提交续租申请 BG-01。}{\UseCasePair{005}{订单变更}}
+  \RelationRow{\ClassEnd{变更申请}{0..*}}{变更订单}{\ClassEnd{订单}{1}}
+    {BG-01 生效后，订单 R-001 延长租期一天。}{\UseCasePair{005}{订单变更}}
+  \RelationRow{\ClassEnd{变更申请}{0..*}}{调整任务}{\ClassEnd{任务}{0..*}}
+    {续租确认后，门店调整取回任务 T-01 的计划时间。}{\UseCasePair{005}{订单变更}}
+  \RelationRow{\ClassEnd{订单}{0..1}}{预约档期}{\ClassEnd{档期占用}{0..*}}
+    {续租后 S-02 延至 12 月 6 日 15 时。维修档期可独立于订单。}{\UseCasePair{005}{订单变更}}
+  \RelationRow{\ClassEnd{档期占用}{0..*}}{占用时段}{\ClassEnd{实物档案}{1}}
+    {档期 S-02 对应 B-023，从备货到验收合格共 79 小时。}{\UseCasePair{007}{归还验收}}
+\end{RelationList}
+\clearpage
+\CaseContinuation{系统对象图}
+\ListCaption{tab:relations-03}{归还与租后服务功能域关系列表}
+\begin{RelationList}
+  \RelationRow{\ClassEnd{客服}{0..1}}{异议初核}{\ClassEnd{费用异议记录}{0..*}}
+    {客服专员核对费用异议记录 FY-01。}{\UseCasePair{008}{付款}}
+  \RelationRow{\ClassEnd{费用异议记录}{0..*}}{结算异议}{\ClassEnd{结算单}{1}}
+    {FY-01 对应结算单 JS-01 的配送费项目。}{\UseCasePair{008}{付款}}
+  \RelationRow{\ClassEnd{交易流水}{0..*}}{订单交易}{\ClassEnd{订单}{1}}
+    {交易流水 JY-01 对应订单 R-001 的首付款。}{\UseCasePair{003}{预约}}
+  \RelationRow{\ClassEnd{顾客}{1}}{费用确认}{\ClassEnd{结算单}{0..*}}
+    {李明核对结算单并确认费用。}{\UseCasePair{008}{付款}}
+  \RelationRow{\ClassEnd{订单}{1}}{费用结算}{\ClassEnd{结算单}{0..1}}
+    {JS-01 汇总 R-001 的租金、配送费、扣款及押金退款。}{\UseCasePair{008}{付款}}
+  \RelationRow{\ClassEnd{订单}{1}}{交付记录}{\ClassEnd{交付清单}{0..*}}
+    {交付清单 HJ-01 属于订单 R-001。}{\UseCasePair{004}{交付}}
+  \RelationRow{\ClassEnd{订单}{1}}{归还记录}{\ClassEnd{归还/验收记录}{0..*}}
+    {I-01 记录订单 R-001 中一件实物的交还、返库和验收。}{\UseCasePair{007}{归还验收}}
+  \RelationRow{\ClassEnd{结算单}{0..1}}{扣款依据}{\ClassEnd{归还/验收记录}{0..*}}
+    {I-01 记载器材及配件验收合格，结算扣款为 0 元。}{\UseCasePair{008}{付款}}
+  \RelationRow{\ClassEnd{顾客}{1}}{提交评价}{\ClassEnd{评价}{0..*}}
+    {订单完成后，李明提交评价 PJ-01。}{\UseCasePair{009}{租后评价}}
+  \RelationRow{\ClassEnd{交付清单}{1}}{验收依据}{\ClassEnd{归还/验收记录}{0..*}}
+    {I-01 按交付清单 HJ-01 对照实际器材及配件。}{\UseCasePair{007}{归还验收}}
+  \RelationRow{\ClassEnd{归还/验收记录}{0..*}}{验收对象}{\ClassEnd{实物档案}{1}}
+    {I-01 对应实际归还的机身 B-023。}{\UseCasePair{007}{归还验收}}
+  \RelationRow{\ClassEnd{评价}{0..*}}{实物评价}{\ClassEnd{实物档案}{1}}
+    {PJ-01 评价实际交付的 B-023，保留交付明细号 MX-01。}{\UseCasePair{009}{租后评价}}
+\end{RelationList}
+\clearpage
+\CaseContinuation{系统对象图}
+\ListCaption{tab:relations-04}{运营管理功能域关系列表}
+\begin{RelationList}
+  \RelationRow{\ClassEnd{运营人员}{0..*}}{档案维护}{\ClassEnd{实物档案}{0..*}}
+    {器材专员依据验收结果将 B-023 恢复为可租。}{\UseCasePair{010}{器材档案}}
+  \RelationRow{\ClassEnd{实物档案}{0..*}}{所属型号}{\ClassEnd{型号档案}{1}}
+    {B-023 归入型号档案 B30。}{\UseCasePair{010}{器材档案}}
+  \RelationRow{\ClassEnd{档期占用}{0..*}}{占用时段}{\ClassEnd{实物档案}{1}}
+    {档期 S-02 对应 B-023，从备货到验收合格共 79 小时。}{\UseCasePair{007}{归还验收}}
+  \RelationRow{\ClassEnd{报价版本}{0..*}}{适用型号}{\ClassEnd{型号档案}{1}}
+    {报价 Q-018 适用于型号 B30。}{\UseCasePair{011}{动态定价}}
+  \RelationRow{\ClassEnd{报价版本}{1..*}}{计价依据}{\ClassEnd{订单}{0..*}}
+    {订单 R-001 沿用报价 Q-018，换件后日租金仍为 120 元。}{\UseCasePair{003}{预约}}
+  \RelationRow{\ClassEnd{订单}{0..1}}{预约档期}{\ClassEnd{档期占用}{0..*}}
+    {续租后 S-02 延至 12 月 6 日 15 时。维修档期可独立于订单。}{\UseCasePair{005}{订单变更}}
+  \RelationRow{\ClassEnd{需求登记}{0..*}}{缺货明细}{\ClassEnd{经营报表}{0..*}}
+    {报表按原选型号 A20 汇总 D-01 的缺货需求。}{\UseCasePair{012}{经营报表}}
+  \RelationRow{\ClassEnd{管理人员}{1}}{报表查询}{\ClassEnd{经营报表}{0..*}}
+    {门店主管按统计期间查看报表 BB-01 及其明细。}{\UseCasePair{012}{经营报表}}
+  \RelationRow{\ClassEnd{管理人员}{1}}{报价发布}{\ClassEnd{报价版本}{0..*}}
+    {门店主管发布 B30 的报价版本 Q-018。}{\UseCasePair{011}{动态定价}}
+  \RelationRow{\ClassEnd{订单}{0..*}}{成交明细}{\ClassEnd{经营报表}{0..*}}
+    {报表按订单号计入 R-001 的成交记录，归入实际成交型号 B30。}{\UseCasePair{012}{经营报表}}
+  \RelationRow{\ClassEnd{交易流水}{0..*}}{收支明细}{\ClassEnd{经营报表}{0..*}}
+    {报表按核实的交易分类汇总，JY-01 对应 R-001 的首付款。}{\UseCasePair{012}{经营报表}}
+  \RelationRow{\ClassEnd{访问记录}{0..*}}{推广明细}{\ClassEnd{经营报表}{0..*}}
+    {报表依据访问记录 V-01 及其渠道统计有效访问。}{\UseCasePair{012}{经营报表}}
+  \RelationRow{\ClassEnd{档期占用}{0..*}}{利用明细}{\ClassEnd{经营报表}{0..*}}
+    {报表按占用记录 S-02 汇总可核对的利用时长。}{\UseCasePair{012}{经营报表}}
+\end{RelationList}
 \clearpage
 \CaseContinuation{系统对象图}
 \pdfbookmark[3]{简要描述}{objects-part-3}
 \CaseLabel{（3）简要描述}
 
-李明通过“周末外拍”活动预约了一台 B30 微单机身。原先预留的 \mbox{B-017} 未按时返库。客服专员征得李明同意后，门店改用同型号的 \mbox{B-023}。订单 \mbox{R-001} 沿用报价 \mbox{Q-018}，日租金为 120 元。
+李明通过“周末外拍”活动选租器材，因 A20 缺货改租 B30，并按报价 \mbox{Q-018} 预约。原预留的 \mbox{B-017} 未按时返库，客服征得李明同意后换为同型号的 \mbox{B-023}。订单 \mbox{R-001} 继续采用原报价。实际交付明细、档期 \mbox{S-02} 和验收记录 \mbox{I-01} 均指向更换后的机身。
 
-对象图中，订单 \mbox{R-001} 通过“实租器材”关联实物档案 \mbox{B-023}。同一笔订单还关联档期 \mbox{S-02} 和验收记录 \mbox{I-01}，二者对应的实物编号均为 \mbox{B-023}。门店可据此核对交付、排期和验收记录中的实物编号是否一致。
+12 月 3 日 8 时，器材专员开始备货。李明于当天 10 时签收，续租一天后于 6 日 10 时交还，计租 72 小时。机身当天 13 时返库、15 时验收合格。档期从备货开始至验收完成，共占用 79 小时，其中备货 2 小时，归还后的运输和验收 5 小时。
 
-12 月 3 日 8 时，器材专员开始备货。李明于当天 10 时签收，续租一天后于 6 日 10 时交还，计租 72 小时。机身于 13 时返库，15 时验收合格。加上签收前 2 小时的备货和交还后 5 小时的运输与验收，机身共占用 79 小时。验收合格后，门店释放档期，机身恢复可租。
+李明对配送费提出异议，客服查阅原报价和配送记录后，李明确认配送费为 20 元。结算单 \mbox{JS-01} 列明租金 360 元、配送费 20 元及扣款 0 元。首付款 760 元与续租补款 120 元分别入账，押金退款 500 元关联原支付交易，订单净收入为 380 元。
 
-李明对配送费提出异议。客服专员核对原报价和配送记录后，李明认可了 20 元配送费。结算单 \mbox{JS-01} 列明租金 360 元、配送费 20 元，扣款为 0 元。首付款 760 元与续租费 120 元合计 880 元，退还押金 500 元后，门店净收 380 元。
+订单结清后，李明可按实际交付明细评价机身。查询经营报表时，门店可从成交记录追溯报价和交易明细，从档期明细核对器材利用时长，并按原选型号查阅缺货需求。
 
 \pdfbookmark[3]{功能域对象图}{objects-part-4}
 \CaseLabel{（4）功能域对象图}
 
-下列对象图按业务职责拆分为四个功能域，合并展示对象列表中的四个角色实例和六个业务实体实例。多个功能域引用同一对象时，实例标识和属性值保持一致，便于分别核对关联，表~\ref{tab:relations}~列出各域涉及的十四项关联。
-
+各域对象图列出与本域职责直接相关的实例。图中实线表示该示例中实际存在的实例联系。每幅对象图均对应一幅类图和一组关联说明。
 \clearpage
 \CaseContinuation{推广与预约对象图}
-\ReportLead{图示说明} 本图呈现顾客预约、报价版本、档期占用和实物档案之间的关系。订单留存主管发布的报价版本，档期记录指向具体实物。
-\ReportFigure{model-domain-01-object}{fig:objects-domain-01}{推广与预约功能域对象图}{145mm}
-
+\ReportLead{图示说明} 访问记录 V-01 连接“周末外拍”活动与订单 R-001。李明因 A20 缺货登记需求，改租 B30 后采用报价 Q-018。档期 S-02 则记录实际履约机身 B-023 的占用时段。
+\ReportFigure{model-domain-01-object}{fig:objects-domain-01}{推广与预约功能域对象图}{172mm}
 \clearpage
 \CaseContinuation{交付与在租管理对象图}
-\ReportLead{图示说明} 本图呈现运营人员、客服及顾客处理订单交付时涉及的实物档案和档期记录。订单关联实际交付器材，客服参与换件协调。
-\ReportFigure{model-domain-02-object}{fig:objects-domain-02}{交付与在租管理功能域对象图}{145mm}
-
+\ReportLead{图示说明} 原预留机身 B-017 未按时返库，异常待办 YC-01 记录换件结果，交付清单 HJ-01 据实记录 B-023。续租申请 BG-01 生效后，订单延长一天，档期与取回任务按新还期调整。
+\ReportFigure{model-domain-02-object}{fig:objects-domain-02}{交付与在租管理功能域对象图}{172mm}
 \clearpage
 \CaseContinuation{归还与租后服务对象图}
-\ReportLead{图示说明} 本图汇集订单、器材、归还验收记录和结算单之间的关系。验收记录据实物编号关联返还器材，验收结果与费用异议处理共同支持结算核对。
-\ReportFigure{model-domain-03-object}{fig:objects-domain-03}{归还与租后服务功能域对象图}{145mm}
-
+\ReportLead{图示说明} 验收记录 I-01 按实际交付明细核对 B-023。费用异议记录 FY-01 与结算单 JS-01 对应，首付款、续租补款与押金退款分别留存流水。订单完成后，评价 PJ-01 关联实际交付明细 MX-01。
+\ReportFigure{model-domain-03-object}{fig:objects-domain-03}{归还与租后服务功能域对象图}{172mm}
 \clearpage
 \CaseContinuation{运营管理对象图}
-\ReportLead{图示说明} 本图聚焦管理人员、运营人员以及报价、订单和实物档案的管理联系。共享对象沿用其他功能域中的相同实例标识，便于从运营职责核对报价发布与档案维护。
-\ReportFigure{model-domain-04-object}{fig:objects-domain-04}{运营管理功能域对象图}{145mm}
-
+\ReportLead{图示说明} 器材专员维护 B-023 的实物档案，门店主管发布型号 B30 的报价 Q-018。报表 BB-01 汇集访问、成交、收支、占用及缺货记录，缺货按原选型号 A20 归集，成交按实际型号 B30 归集。
+\ReportFigure{model-domain-04-object}{fig:objects-domain-04}{运营管理功能域对象图}{172mm}
 \clearpage
 \subsection{系统类图}\label{sec:classes}
 
-四幅类图与前述对象图一一对应，分别呈现相应功能域中的角色类、业务实体类及其关联。跨域复用的类和关联按业务需要重复显示，类名、属性、操作与关联多重性保持一致。表~\ref{tab:relations}~汇总了十四项关联的对象说明。
+四幅类图分别对应前述对象图。类框的三个分区依次列出类名、属性和操作。“−”表示私有属性，“+”表示公有操作。跨域共用的类沿用同一定义。各项关联的多重性见表~\ref{tab:relations}~至表~\ref{tab:relations-04}。
 
 \CaseContinuation{推广与预约类图}
-\ReportLead{图示说明} 顾客、管理人员、报价版本、订单、档期与器材类共同支持选租和预约。订单留存采用的报价版本，档期占用对应单件实物。
-\ReportFigure{model-domain-01-class}{fig:classes-domain-01}{推广与预约功能域类图}{145mm}
-
+\ReportLead{图示说明} 活动版本通过访问记录保留订单来源。预约确认后，订单保留采用的报价版本，档期占用关联到单件实物。租赁占用可关联订单，维修占用可独立登记，因此订单端标注为 0..1。
+\ReportFigure{model-domain-01-class}{fig:classes-domain-01}{推广与预约功能域类图}{192mm}
 \clearpage
 \CaseContinuation{交付与在租管理类图}
-\ReportLead{图示说明} 本图描述运营人员、客服、订单、档期及器材类之间的履约经办、档案维护、换件协调和时段占用关系。
-\ReportFigure{model-domain-02-class}{fig:classes-domain-02}{交付与在租管理功能域类图}{145mm}
-
+\ReportLead{图示说明} 交付清单对应一笔订单，可记录多件实物的签收明细。变更申请关联原订单和受影响的任务，履约异常待办则留存替代器材及确认结果，供客服与运营人员协同核对。
+\ReportFigure{model-domain-02-class}{fig:classes-domain-02}{交付与在租管理功能域类图}{192mm}
 \clearpage
 \CaseContinuation{归还与租后服务类图}
-\ReportLead{图示说明} 本图显示订单、归还验收、结算和客服处理之间的关联。验收记录对应实际器材与所属订单，结算单可依据验收结果核定扣款。
-\ReportFigure{model-domain-03-class}{fig:classes-domain-03}{归还与租后服务功能域类图}{145mm}
-
+\ReportLead{图示说明} 验收记录依据交付清单，分别关联订单与单件器材。分批归还时可逐件验收，再按订单结算。一笔订单至多有一张结算单，首付款、补款与退款分别记录交易流水。评价引用具体交付明细。
+\ReportFigure{model-domain-03-class}{fig:classes-domain-03}{归还与租后服务功能域类图}{192mm}
 \clearpage
 \CaseContinuation{运营管理类图}
-\ReportLead{图示说明} 本图呈现管理人员与报价版本、运营人员与实物档案及订单之间的关联，跨域重复类沿用同一组属性类型与操作名称。
-\ReportFigure{model-domain-04-class}{fig:classes-domain-04}{运营管理功能域类图}{145mm}
-
-\CaseLabel{（1）类、属性与操作}
-
-类框采用三栏结构，依次显示类名、属性和操作。“−”表示私有属性，“+”表示公有操作。顾客类提供查询报价、提交预约和确认费用等操作，订单记录租期、签收与交还时间及计租时长，档期占用则记录备货、运输和验收所占用的时长。示例中，二者分别为 72 小时和 79 小时。
-
-\CaseLabel{（2）关联与多重性}
-
-一笔订单关联一位顾客、所采用的报价版本及实际租用器材。每件实物可在不同时间段服务于多笔订单，但同一时段只允许一个有效占用。档期既可由订单租赁产生，也可由维修安排产生，因此订单端标注为 0..1。
-
-每条归还/验收记录对应一笔订单和一件实物。分批归还时，门店可以逐件登记与核验，再按订单汇总费用。一笔订单至多关联一张结算单，结算单记录根据验收结果核定的扣款。关联名称及多重性见表~\ref{tab:relations}。
+\ReportLead{图示说明} 型号档案维护共用规格，实物档案独立记录配件与状态。报价版本按适用型号管理。经营报表根据筛选条件引用访问、订单、交易、档期与需求记录，并提供各指标的明细。
+\ReportFigure{model-domain-04-class}{fig:classes-domain-04}{运营管理功能域类图}{192mm}
 \clearpage
 
 
@@ -1379,7 +1467,7 @@
 
 本设计从摄影器材租赁中型号选租、实物排期、交接验收与费用核对等相互衔接的业务要求出发，完成参与角色、功能域及十二个核心用例的分析，并以顺序图、协作图、对象图、类图和核心状态图表达系统行为与数据关系。分析将顾客约定的租期与门店占用实物的档期分别记录，并以实物编号关联预约、交付清单、归还验收记录及交易流水。通过这一组织方式，可沿订单核查器材替换、时间调整和费用变更所涉及的原始记录。
 
-示例订单\mbox{R-001} 展示了不同业务记录之间的对应关系。原预留机身 \mbox{B-017} 无法按时返库后，门店经顾客确认改用同型号的 \mbox{B-023}。器材于 12 月 3 日 8 时进入备货档期，顾客于 10 时签收，续租一天后于 12 月 6 日 10 时交还，器材于 13 时返库并于 15 时通过验收。该机身总占用时长为 79 小时，扣除签收前的 2 小时备货和交还后 5 小时的运输、验收时间，租用时长为 72 小时。对象视图中的同一实物编号贯穿预约、交付、归还和验收记录，从而能够据此复核上述时长的计算依据。
+示例订单 \mbox{R-001} 展示了不同业务记录之间的对应关系。原预留机身 \mbox{B-017} 无法按时返库后，门店经顾客确认改用同型号的 \mbox{B-023}。器材于 12 月 3 日 8 时进入备货档期，顾客于 10 时签收，续租一天后于 12 月 6 日 10 时交还，器材于 13 时返库并于 15 时通过验收。该机身总占用时长为 79 小时，扣除签收前的 2 小时备货和交还后 5 小时的运输、验收时间，租用时长为 72 小时。对象视图中的同一实物编号贯穿预约、交付、归还和验收记录，从而能够据此复核上述时长的计算依据。
 
 金额核对亦以订单记录为统一依据。示例订单的首付款为 760 元，续租补款为 120 元，合计 880 元，押金退款为 500 元，扣款为零，结算后净收 380 元，与 360 元租金加 20 元配送费相符。交易流水分别保留各笔收款与退款的信息，经营报表依照交易类别汇总金额，并以订单号核算成交笔数。对象模型、用例交互与这一组金额可以相互核对，共同说明设计中的实物档期、履约记录和费用计算能够沿同一订单保持对应。
 
