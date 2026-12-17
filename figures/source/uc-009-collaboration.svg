@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 420.50 388.00" width="420.50" height="388.00">
+  <title id="diagram-title">UC-009 租后评价协作图</title>
+  <g id="object-network" transform="translate(7.000 381.000)">
+    <g id="links">
+      <path d="M 181.0 -335.78 L 181.0 -257.14" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 评价界面"/>
+      <path d="M 181.0 -218.66 L 181.0 -155.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="评价界面 / 评价控制器"/>
+      <path d="M 127.78 -117.91 L 57.31 -117.91 L 57.31 -38.15" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="评价控制器 / 订单"/>
+      <path d="M 181.0 -116.78 L 181.0 -38.14" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="评价控制器 / 交付清单"/>
+      <path d="M 234.0 -117.5 L 298.8 -117.5 L 298.8 -38.15 L 304.01 -38.15" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="评价控制器 / 评价"/>
+    </g>
+    <g id="edge-messages">
+      <g data-link="顾客 / 评价界面">
+        <rect x="181.32" y="-312.94" width="67.9849" height="9.5482" fill="white"/>
+        <rect x="181.32" y="-301.39" width="46.2797" height="9.5482" fill="white"/>
+        <rect x="181.32" y="-289.84" width="95.1009" height="9.5482" fill="white"/>
+        <text x="182.5" y="-305.254" font-size="8.7839" fill="#19232c" data-number="1" data-line="0">1：选择交付明细</text>
+        <text x="182.5" y="-293.704" font-size="8.7839" fill="#19232c" data-number="1" data-line="1">与拍摄用途</text>
+        <text x="182.5" y="-282.154" font-size="8.7839" fill="#19232c" data-number="2" data-line="0">2：填写适用程度与体验</text>
+      </g>
+      <g data-link="评价界面 / 评价控制器">
+        <rect x="181.32" y="-198.165" width="51.1724" height="9.5482" fill="white"/>
+        <rect x="181.32" y="-186.615" width="86.317" height="9.5482" fill="white"/>
+        <text x="182.5" y="-190.479" font-size="8.7839" fill="#19232c" data-number="3" data-line="0">3：提交评价</text>
+        <text x="182.5" y="-178.929" font-size="8.7839" fill="#19232c" data-number="8" data-line="0">8：返回评价提交结果</text>
+      </g>
+      <g data-link="评价控制器 / 订单">
+        <rect x="72.32" y="-88.665" width="68.7227" height="9.5482" fill="white"/>
+        <rect x="72.32" y="-77.115" width="46.2797" height="9.5482" fill="white"/>
+        <text x="73.5" y="-80.979" font-size="8.7839" fill="#19232c" data-number="4" data-line="0">4：检查本人订单</text>
+        <text x="73.5" y="-69.429" font-size="8.7839" fill="#19232c" data-number="4" data-line="1">是否已完成</text>
+      </g>
+      <g data-link="评价控制器 / 交付清单">
+        <rect x="181.32" y="-88.665" width="51.1812" height="9.5482" fill="white"/>
+        <rect x="181.32" y="-77.115" width="55.0637" height="9.5482" fill="white"/>
+        <text x="182.5" y="-80.979" font-size="8.7839" fill="#19232c" data-number="5" data-line="0">5：检查器材</text>
+        <text x="182.5" y="-69.429" font-size="8.7839" fill="#19232c" data-number="5" data-line="1">是否实际交付</text>
+      </g>
+      <g data-link="评价控制器 / 评价">
+        <rect x="299.32" y="-93.94" width="51.1812" height="9.5482" fill="white"/>
+        <rect x="299.32" y="-82.39" width="68.67" height="9.5482" fill="white"/>
+        <rect x="299.32" y="-70.84" width="37.4958" height="9.5482" fill="white"/>
+        <text x="300.5" y="-86.254" font-size="8.7839" fill="#19232c" data-number="6" data-line="0">6：保存评价</text>
+        <text x="300.5" y="-74.704" font-size="8.7839" fill="#19232c" data-number="7" data-line="0">7：更新该用途的</text>
+        <text x="300.5" y="-63.154" font-size="8.7839" fill="#19232c" data-number="7" data-line="1">评价数量</text>
+      </g>
+    </g>
+    <g id="participants">
+      <g transform="translate(181.00 -362.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="顾客">
+        <text x="181" y="-340.8641" font-size="8.966" text-anchor="middle" fill="#19232c">：顾客</text>
+        <path d="M 167.551 -338.936 H 194.449" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="128.08" y="-253.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="评价界面">
+        <text x="181" y="-235.2205" font-size="8.966" text-anchor="middle" fill="#19232c">：评价界面</text>
+        <path d="M 158.585 -233.293 H 203.415" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="128.08" y="-151.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="评价控制器">
+        <text x="181" y="-133.2205" font-size="8.966" text-anchor="middle" fill="#19232c">：评价控制器</text>
+        <path d="M 154.102 -131.293 H 207.898" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="0.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="订单">
+        <text x="53" y="-16.2205" font-size="8.966" text-anchor="middle" fill="#19232c">：订单</text>
+        <path d="M 39.551 -14.293 H 66.449" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="128.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="交付清单">
+        <text x="181" y="-16.2205" font-size="8.966" text-anchor="middle" fill="#19232c">：交付清单</text>
+        <path d="M 158.585 -14.293 H 203.415" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="256.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="评价">
+        <text x="309" y="-16.2205" font-size="8.966" text-anchor="middle" fill="#19232c">：评价</text>
+        <path d="M 295.551 -14.293 H 322.449" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 269" width="530" height="269" role="img" aria-labelledby="title description">
+  <title id="title">单件器材状态 UML 状态图</title>
+  <desc id="description">器材按实物编号记录签收、返库和验机状态。异常器材经维修复检才能恢复可租，停用和退役分别记录。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#a84164" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="branch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#793653" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g id="transitions" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path id="activated" d="M 22 57 H 42"/>
+    <path id="handover-confirmed" d="M 138 57 H 217"/>
+    <path id="warehoused" d="M 313 57 H 397"/>
+    <path id="inspection-passed" d="M 445 41 V 23 H 90 V 41"/>
+    <path id="inspection-failed" d="M 445 73 V 153" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="repair-needed" d="M 397 169 H 313" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="reinspection-passed" d="M 265 153 V 117 H 127 V 73"/>
+    <path id="reinspection-failed" d="M 265 185 V 217 H 445 V 185" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="deactivated" d="M 63 73 V 153" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="reactivated" d="M 97 153 V 73"/>
+    <path id="retired-recorded" d="M 90 185 V 222" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="end-of-life" d="M 138 238 H 157"/>
+  </g>
+  <g id="states" fill="#ffffcc" stroke="#a84164" stroke-width="1">
+    <rect id="available" x="42" y="41" width="96" height="32" rx="6"/>
+    <rect id="checked-out" x="217" y="41" width="96" height="32" rx="6"/>
+    <rect id="awaiting-inspection" x="397" y="41" width="96" height="32" rx="6"/>
+    <rect id="inactive" x="42" y="153" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+    <rect id="in-repair" x="217" y="153" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+    <rect id="awaiting-diagnosis" x="397" y="153" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+    <rect id="retired" x="42" y="222" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+  </g>
+  <g id="pseudostates" fill="#19232c" stroke="#19232c">
+    <circle cx="16" cy="57" r="5.4" stroke="none"/>
+    <circle cx="164" cy="238" r="7" fill="white"/>
+    <circle cx="164" cy="238" r="4" stroke="none"/>
+  </g>
+  <g id="state-labels" font-family="Noto Sans CJK SC, SimHei, sans-serif" font-size="10.3474" fill="#19232c" text-anchor="middle" font-weight="600">
+    <text x="90" y="60.3112">可租</text>
+    <text x="265" y="60.3112">租用中</text>
+    <text x="445" y="60.3112">返库待验</text>
+    <text x="90" y="172.3112">已停用</text>
+    <text x="265" y="172.3112">维修中</text>
+    <text x="445" y="172.3112">待检</text>
+    <text x="90" y="241.3112">已退役</text>
+  </g>
+  <g id="transition-labels" font-family="Noto Serif CJK SC, SimSun, serif" font-size="8.6596" fill="#475764" text-anchor="middle">
+    <text x="177" y="47.5711">签收起租</text>
+    <text x="355" y="47.5711">门店返库</text>
+    <text x="267" y="14.5711">验机合格</text>
+    <text x="453" y="111.5711" text-anchor="start" fill="#8b3655">验机异常</text>
+    <text x="355" y="159.5711" fill="#8b3655">确认须维修</text>
+    <text x="195" y="108.5711">维修后复检合格</text>
+    <text x="355" y="208.5711" fill="#8b3655">复检未通过</text>
+    <text x="55" y="111.5711" text-anchor="end" fill="#8b3655">登记停用</text>
+    <text x="106" y="140.5711" text-anchor="start">确认恢复</text>
+    <text x="98" y="207.5711" text-anchor="start" fill="#8b3655">登记退役</text>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510pt" height="376pt" viewBox="0 0 510 376" role="img" aria-labelledby="title desc">
+  <title id="title">租赁订单 UML 状态图</title>
+  <desc id="desc">单笔租赁订单从待支付到完成的状态图，含超时关闭、交付前取消和提前归还。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#a84164" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="branch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#793653" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g id="main-transitions" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path id="create" d="M 23 111 H 40"/>
+    <path id="payment-confirmed" d="M 136 111 H 204"/>
+    <path id="packed" d="M 306 111 H 374"/>
+    <path id="handed-over" d="M 422 127 V 191"/>
+    <path id="lease-expired" d="M 374 207 H 303"/>
+    <path id="all-returned" d="M 207 207 H 136"/>
+    <path id="inspection-complete" d="M 88 223 V 289"/>
+    <path id="settled" d="M 136 305 H 247"/>
+    <path id="complete" d="M 343 305 H 392"/>
+  </g>
+  <g id="branch-transitions" fill="none" stroke="#793653" stroke-width=".95" stroke-linejoin="round" marker-end="url(#branch-arrow)">
+    <path id="payment-expired" d="M 88 95 V 51"/>
+    <path id="close" d="M 40 35 H 24"/>
+    <path id="cancel-before-packing" d="M 255 95 V 35 H 291"/>
+    <path id="cancel-before-handover" d="M 422 95 V 35 H 387"/>
+    <path id="cancelled" d="M 339 51 V 68"/>
+    <path id="early-return" d="M 422 223 V 251 H 119 V 223"/>
+  </g>
+  <g id="states" fill="#ffffcc" stroke="#a84164" stroke-width="1">
+    <rect id="awaiting-payment" x="40" y="95" width="96" height="32" rx="6"/>
+    <rect id="awaiting-packing" x="204" y="95" width="102" height="32" rx="6"/>
+    <rect id="awaiting-handover" x="374" y="95" width="96" height="32" rx="6"/>
+    <rect id="on-rent" x="374" y="191" width="96" height="32" rx="6"/>
+    <rect id="awaiting-return" x="207" y="191" width="96" height="32" rx="6"/>
+    <rect id="awaiting-inspection" x="40" y="191" width="96" height="32" rx="6"/>
+    <rect id="awaiting-settlement" x="40" y="289" width="96" height="32" rx="6"/>
+    <rect id="completed" x="247" y="289" width="96" height="32" rx="6"/>
+    <rect id="closed" x="40" y="19" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+    <rect id="cancelled-state" x="291" y="19" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+  </g>
+  <g id="pseudostates" fill="#19232c" stroke="#19232c">
+    <circle cx="16" cy="111" r="5.4" stroke="none"/>
+    <circle cx="16" cy="35" r="7" fill="white"/>
+    <circle cx="16" cy="35" r="4" stroke="none"/>
+    <circle cx="339" cy="76" r="7" fill="white"/>
+    <circle cx="339" cy="76" r="4" stroke="none"/>
+    <circle cx="400" cy="305" r="7" fill="white"/>
+    <circle cx="400" cy="305" r="4" stroke="none"/>
+  </g>
+  <g id="state-labels" font-family="Noto Sans CJK SC, SimHei, sans-serif" font-size="9.6821" fill="#19232c" text-anchor="middle" font-weight="600">
+    <text x="88" y="114.3543">待支付</text>
+    <text x="255" y="114.3543">已确认待备货</text>
+    <text x="422" y="114.3543">待交付</text>
+    <text x="422" y="210.3543">租用中</text>
+    <text x="255" y="210.3543">待归还</text>
+    <text x="88" y="210.3543">待验收</text>
+    <text x="88" y="308.3543">待结算</text>
+    <text x="295" y="308.3543">已完成</text>
+    <text x="88" y="38.3543">已关闭</text>
+    <text x="339" y="38.3543">已取消</text>
+  </g>
+  <g id="transition-labels" font-family="Noto Serif CJK SC, SimSun, serif" font-size="8.0168" fill="#475764">
+    <text x="170" y="102.7494" text-anchor="middle">确认支付</text>
+    <text x="340" y="102.7494" text-anchor="middle">备货完成</text>
+    <text x="431" y="152.7494">签收确认</text>
+    <text x="338" y="198.7494" text-anchor="middle">租期届满</text>
+    <text x="171" y="198.7494" text-anchor="middle">器材收齐</text>
+    <text x="78" y="251.7494" text-anchor="end">验收完成</text>
+    <text x="191.5" y="296.7494" text-anchor="middle">确认结算</text>
+    <g fill="#8b3655">
+      <text x="98" y="67.7494">付款超时</text>
+      <text x="278" y="11.7494" text-anchor="middle">确认取消</text>
+      <text x="403" y="11.7494" text-anchor="middle">确认取消</text>
+      <text x="268" y="242.7494" text-anchor="middle">提前归还</text>
+    </g>
+  </g>
+</svg>

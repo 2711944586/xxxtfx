@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 392.00 388.00" width="392.00" height="388.00">
+  <title id="diagram-title">UC-001 推广触达协作图</title>
+  <g id="object-network" transform="translate(7.000 381.000)">
+    <g id="links">
+      <path d="M 34.84 -335.89 L 34.84 -272.01 L 89.12 -272.01" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营人员 / 活动管理界面"/>
+      <path d="M 139.09 -233.85 L 139.09 -155.12 L 171.03 -155.12" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="活动管理界面 / 活动控制器"/>
+      <path d="M 252.76 -146.39 L 270.5 -146.39 L 270.5 -125.61 L 252.76 -125.61" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="活动控制器 / 活动控制器"/>
+      <path d="M 166.89 -116.88 L 135.73 -116.88 L 135.73 -38.15" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="活动控制器 / 活动版本"/>
+      <path d="M 221.48 -116.68 L 247.76 -116.68 L 247.76 -38.15 L 258.51 -38.15" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="活动控制器 / 访问记录"/>
+      <path d="M 145.67 -335.66 L 139.32 -335.66 L 139.32 -272.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="管理人员 / 活动管理界面"/>
+      <path d="M 261.5 -335.66 L 261.5 -272.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 活动落地页"/>
+      <path d="M 256.05 -233.85 L 242.76 -233.85 L 242.76 -155.32 L 219.39 -155.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="活动落地页 / 活动控制器"/>
+    </g>
+    <g id="edge-messages">
+      <g data-link="运营人员 / 活动管理界面">
+        <rect x="43.82" y="-308.5135" width="63.4843" height="8.8933" fill="white"/>
+        <text x="45" y="-301.3546" font-size="8.1815" fill="#19232c" data-number="1" data-line="0">1：提交活动设置</text>
+      </g>
+      <g data-link="活动管理界面 / 活动控制器">
+        <rect x="144.82" y="-210.5635" width="31.4699" height="8.8933" fill="white"/>
+        <rect x="144.82" y="-199.0135" width="51.4492" height="8.8933" fill="white"/>
+        <rect x="144.82" y="-187.4635" width="64.1961" height="8.8933" fill="white"/>
+        <text x="146" y="-203.4046" font-size="8.1815" fill="#19232c" data-number="2" data-line="0">2：建立</text>
+        <text x="146" y="-191.8546" font-size="8.1815" fill="#19232c" data-number="2" data-line="1">活动版本草稿</text>
+        <text x="146" y="-180.3046" font-size="8.1815" fill="#19232c" data-number="6" data-line="0">6：提交审核结论</text>
+      </g>
+      <g data-link="活动控制器 / 活动控制器">
+        <rect x="270.82" y="-146.7885" width="64.1879" height="8.8933" fill="white"/>
+        <rect x="270.82" y="-135.2385" width="43.2677" height="8.8933" fill="white"/>
+        <text x="272" y="-139.6296" font-size="8.1815" fill="#19232c" data-number="3" data-line="0">3：检查必填项、</text>
+        <text x="272" y="-128.0796" font-size="8.1815" fill="#19232c" data-number="3" data-line="1">链接和日期</text>
+      </g>
+      <g data-link="活动控制器 / 活动版本">
+        <rect x="136.82" y="-93.5635" width="72.3531" height="8.8933" fill="white"/>
+        <rect x="136.82" y="-82.0135" width="53.3883" height="8.8933" fill="white"/>
+        <rect x="136.82" y="-70.4635" width="35.0862" height="8.8933" fill="white"/>
+        <text x="138" y="-86.4046" font-size="8.1815" fill="#19232c" data-number="4" data-line="0">4：保存待审核版本</text>
+        <text x="138" y="-74.8546" font-size="8.1815" fill="#19232c" data-number="7" data-line="0">7：[审核通过]</text>
+        <text x="138" y="-63.3046" font-size="8.1815" fill="#19232c" data-number="7" data-line="1">发布活动</text>
+      </g>
+      <g data-link="活动控制器 / 访问记录">
+        <rect x="253.82" y="-88.2885" width="51.6783" height="8.8933" fill="white"/>
+        <rect x="253.82" y="-76.7385" width="43.2677" height="8.8933" fill="white"/>
+        <text x="255" y="-81.1296" font-size="8.1815" fill="#19232c" data-number="10" data-line="0">10：记录渠道</text>
+        <text x="255" y="-69.5796" font-size="8.1815" fill="#19232c" data-number="10" data-line="1">与活动版本</text>
+      </g>
+      <g data-link="管理人员 / 活动管理界面">
+        <rect x="143.82" y="-314.7885" width="47.833" height="8.8933" fill="white"/>
+        <rect x="143.82" y="-303.2385" width="43.2677" height="8.8933" fill="white"/>
+        <text x="145" y="-307.6296" font-size="8.1815" fill="#19232c" data-number="5" data-line="0">5：审核素材</text>
+        <text x="145" y="-296.0796" font-size="8.1815" fill="#19232c" data-number="5" data-line="1">与价格说明</text>
+      </g>
+      <g data-link="顾客 / 活动落地页">
+        <rect x="261.82" y="-314.7885" width="64.1961" height="8.8933" fill="white"/>
+        <rect x="261.82" y="-303.2385" width="67.3378" height="8.8933" fill="white"/>
+        <text x="263" y="-307.6296" font-size="8.1815" fill="#19232c" data-number="8" data-line="0">8：打开活动链接</text>
+        <text x="263" y="-296.0796" font-size="8.1815" fill="#19232c" data-number="11" data-line="0">11：展示选租入口</text>
+      </g>
+      <g data-link="活动落地页 / 活动控制器">
+        <rect x="250.82" y="-199.0135" width="72.4104" height="8.8933" fill="white"/>
+        <text x="252" y="-191.8546" font-size="8.1815" fill="#19232c" data-number="9" data-line="0">9：校验活动有效性</text>
+      </g>
+    </g>
+    <g id="participants">
+      <g transform="translate(31.50 -362.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="运营人员">
+        <text x="31.5" y="-340.9379" font-size="8.3511" text-anchor="middle" fill="#19232c">：运营人员</text>
+        <path d="M 10.622 -339.142 H 52.378" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="84.58" y="-268.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="活动管理界面">
+        <text x="137.5" y="-250.4112" font-size="8.3511" text-anchor="middle" fill="#19232c">：活动管理界面</text>
+        <path d="M 108.271 -248.616 H 166.729" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="146.58" y="-151.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="活动控制器">
+        <text x="199.5" y="-133.4112" font-size="8.3511" text-anchor="middle" fill="#19232c">：活动控制器</text>
+        <path d="M 174.447 -131.616 H 224.553" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="82.58" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="活动版本">
+        <text x="135.5" y="-16.4112" font-size="8.3511" text-anchor="middle" fill="#19232c">：活动版本</text>
+        <path d="M 114.622 -14.616 H 156.378" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <g transform="translate(147.50 -362.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="管理人员">
+        <text x="147.5" y="-340.9379" font-size="8.3511" text-anchor="middle" fill="#19232c">：管理人员</text>
+        <path d="M 126.622 -339.142 H 168.378" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <g transform="translate(261.50 -362.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="顾客">
+        <text x="261.5" y="-340.9379" font-size="8.3511" text-anchor="middle" fill="#19232c">：顾客</text>
+        <path d="M 248.973 -339.142 H 274.027" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="208.58" y="-268.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="活动落地页">
+        <text x="261.5" y="-250.4112" font-size="8.3511" text-anchor="middle" fill="#19232c">：活动落地页</text>
+        <path d="M 236.447 -248.616 H 286.553" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="210.58" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="访问记录">
+        <text x="263.5" y="-16.4112" font-size="8.3511" text-anchor="middle" fill="#19232c">：访问记录</text>
+        <path d="M 242.622 -14.616 H 284.378" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+    </g>
+  </g>
+</svg>

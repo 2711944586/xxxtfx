@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="938" height="750" viewBox="0 0 938 750" role="img" aria-labelledby="title description" font-family="ReportSans">
+  <title id="title">归还与租后服务功能域类图</title>
+  <desc id="description">摄影器材租赁系统归还与租后服务功能域的 UML 类图，包含对应角色、实体、属性、操作及多重性。</desc>
+  <style>@font-face{font-family:"ReportSans";src:url("../../fonts/ReportSans-Regular.otf")} @font-face{font-family:"ReportSans";src:url("../../fonts/ReportSans-Bold.otf");font-weight:bold} text{fill:#19232C}</style>
+  <g class="relationships">
+    <path d="M 130 212 V 316 H 84 V 476" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="147" y="294" width="68" height="20" fill="white" />
+      <text x="181.0" y="311" font-size="14.4" text-anchor="middle" font-family="ReportSans">租赁预约</text>
+    </g>
+    <text x="135.0" y="230.0" font-size="13.7" text-anchor="start" font-family="ReportSans">1</text>
+    <text x="89.0" y="470.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+    <path d="M 446 212 V 350 H 130 V 476" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="254" y="328" width="68" height="20" fill="white" />
+      <text x="288.0" y="345" font-size="14.4" text-anchor="middle" font-family="ReportSans">换件协调</text>
+    </g>
+    <text x="451.0" y="230.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+    <text x="135.0" y="470.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+    <path d="M 831 232 V 384 H 808 V 486" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="848" y="362" width="68" height="20" fill="white" />
+      <text x="882.0" y="379" font-size="14.4" text-anchor="middle" font-family="ReportSans">验收对象</text>
+    </g>
+    <text x="836.0" y="250.0" font-size="13.7" text-anchor="start" font-family="ReportSans">1</text>
+    <text x="813.0" y="480.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+    <path d="M 236 586 H 363" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="265.5" y="561" width="68" height="20" fill="white" />
+      <text x="299.5" y="578" font-size="14.4" text-anchor="middle" font-family="ReportSans">费用结算</text>
+    </g>
+    <text x="241" y="602" font-size="13.7" text-anchor="start" font-family="ReportSans">1</text>
+    <text x="358" y="602" font-size="13.7" text-anchor="end" font-family="ReportSans">0..1</text>
+    <path d="M 130 696 V 731 H 808 V 686" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="435" y="708" width="68" height="20" fill="white" />
+      <text x="469.0" y="725.0" font-size="14.4" text-anchor="middle" font-family="ReportSans">归还记录</text>
+    </g>
+    <text x="136" y="713.0" font-size="13.7" text-anchor="start" font-family="ReportSans">1</text>
+    <text x="802" y="703.0" font-size="13.7" text-anchor="end" font-family="ReportSans">0..*</text>
+    <path d="M 492 212 V 418 H 469 V 476" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="509" y="396" width="68" height="20" fill="white" />
+      <text x="543.0" y="413" font-size="14.4" text-anchor="middle" font-family="ReportSans">异议初核</text>
+    </g>
+    <text x="497.0" y="230.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+    <text x="474.0" y="470.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+    <path d="M 575 586 H 702" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="604.5" y="561" width="68" height="20" fill="white" />
+      <text x="638.5" y="578" font-size="14.4" text-anchor="middle" font-family="ReportSans">扣款依据</text>
+    </g>
+    <text x="580" y="602" font-size="13.7" text-anchor="start" font-family="ReportSans">0..1</text>
+    <text x="697" y="602" font-size="13.7" text-anchor="end" font-family="ReportSans">0..*</text>
+    <path d="M 785 232 V 452 H 176 V 476" fill="none" stroke="#A13C5C" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <g>
+      <rect x="446.5" y="430" width="68" height="20" fill="white" />
+      <text x="480.5" y="447" font-size="14.4" text-anchor="middle" font-family="ReportSans">实租器材</text>
+    </g>
+    <text x="790.0" y="250.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+    <text x="181.0" y="470.0" font-size="13.7" text-anchor="start" font-family="ReportSans">0..*</text>
+  </g>
+  <g class="classes">
+    <g transform="translate(24 52)">
+      <rect x="0" y="0" width="212" height="160" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
+      <text x="106" y="23" font-size="16.6" text-anchor="middle" font-family="ReportSans" font-weight="bold">顾客</text>
+      <line x1="0" y1="88" x2="212" y2="88" stroke="#AE365A" stroke-width="1" />
+      <text x="12" y="52" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="52" font-size="14.4" text-anchor="start" font-family="ReportSans">顾客编号 : String</text>
+      <text x="12" y="72" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="72" font-size="14.4" text-anchor="start" font-family="ReportSans">姓名 : String</text>
+      <text x="12" y="116" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="116" font-size="14.4" text-anchor="start" font-family="ReportSans">查询报价()</text>
+      <text x="12" y="136" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="136" font-size="14.4" text-anchor="start" font-family="ReportSans">提交预约()</text>
+      <text x="12" y="156" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="156" font-size="14.4" text-anchor="start" font-family="ReportSans">确认费用()</text>
+    </g>
+    <g transform="translate(363 52)">
+      <rect x="0" y="0" width="212" height="160" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
+      <text x="106" y="23" font-size="16.6" text-anchor="middle" font-family="ReportSans" font-weight="bold">客服</text>
+      <line x1="0" y1="88" x2="212" y2="88" stroke="#AE365A" stroke-width="1" />
+      <text x="12" y="52" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="52" font-size="14.4" text-anchor="start" font-family="ReportSans">人员编号 : String</text>
+      <text x="12" y="72" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="72" font-size="14.4" text-anchor="start" font-family="ReportSans">所属部门 : String</text>
+      <text x="12" y="116" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="116" font-size="14.4" text-anchor="start" font-family="ReportSans">协调换件()</text>
+      <text x="12" y="136" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="136" font-size="14.4" text-anchor="start" font-family="ReportSans">受理费用异议()</text>
+      <text x="12" y="156" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="156" font-size="14.4" text-anchor="start" font-family="ReportSans">初核费用()</text>
+    </g>
+    <g transform="translate(702 32)">
+      <rect x="0" y="0" width="212" height="200" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
+      <text x="106" y="23" font-size="16.6" text-anchor="middle" font-family="ReportSans" font-weight="bold">实物档案</text>
+      <line x1="0" y1="148" x2="212" y2="148" stroke="#AE365A" stroke-width="1" />
+      <text x="12" y="52" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="52" font-size="14.4" text-anchor="start" font-family="ReportSans">实物编号 : String</text>
+      <text x="12" y="72" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="72" font-size="14.4" text-anchor="start" font-family="ReportSans">器材型号 : String</text>
+      <text x="12" y="92" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="92" font-size="14.4" text-anchor="start" font-family="ReportSans">器材类别 : String</text>
+      <text x="12" y="112" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="112" font-size="14.4" text-anchor="start" font-family="ReportSans">随附配件 : String[*]</text>
+      <text x="12" y="132" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="132" font-size="14.4" text-anchor="start" font-family="ReportSans">器材状态 : String</text>
+      <text x="12" y="176" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="176" font-size="14.4" text-anchor="start" font-family="ReportSans">核对配件()</text>
+      <text x="12" y="196" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="196" font-size="14.4" text-anchor="start" font-family="ReportSans">更新状态()</text>
+    </g>
+    <g transform="translate(24 476)">
+      <rect x="0" y="0" width="212" height="220" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
+      <text x="106" y="23" font-size="16.6" text-anchor="middle" font-family="ReportSans" font-weight="bold">订单</text>
+      <line x1="0" y1="168" x2="212" y2="168" stroke="#AE365A" stroke-width="1" />
+      <text x="12" y="52" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="52" font-size="14.4" text-anchor="start" font-family="ReportSans">订单编号 : String</text>
+      <text x="12" y="72" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="72" font-size="14.4" text-anchor="start" font-family="ReportSans">租期 : DateRange</text>
+      <text x="12" y="92" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="92" font-size="14.4" text-anchor="start" font-family="ReportSans">签收时间 : DateTime</text>
+      <text x="12" y="112" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="112" font-size="14.4" text-anchor="start" font-family="ReportSans">交还时间 : DateTime</text>
+      <text x="12" y="132" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="132" font-size="14.4" text-anchor="start" font-family="ReportSans">计租时长 : Duration</text>
+      <text x="12" y="152" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="152" font-size="14.4" text-anchor="start" font-family="ReportSans">订单状态 : String</text>
+      <text x="12" y="196" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="196" font-size="14.4" text-anchor="start" font-family="ReportSans">办理续租()</text>
+      <text x="12" y="216" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="216" font-size="14.4" text-anchor="start" font-family="ReportSans">取消订单()</text>
+    </g>
+    <g transform="translate(363 476)">
+      <rect x="0" y="0" width="212" height="220" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
+      <text x="106" y="23" font-size="16.6" text-anchor="middle" font-family="ReportSans" font-weight="bold">结算单</text>
+      <line x1="0" y1="168" x2="212" y2="168" stroke="#AE365A" stroke-width="1" />
+      <text x="12" y="52" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="52" font-size="14.4" text-anchor="start" font-family="ReportSans">结算编号 : String</text>
+      <text x="12" y="72" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="72" font-size="14.4" text-anchor="start" font-family="ReportSans">租金 : Decimal</text>
+      <text x="12" y="92" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="92" font-size="14.4" text-anchor="start" font-family="ReportSans">配送费 : Decimal</text>
+      <text x="12" y="112" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="112" font-size="14.4" text-anchor="start" font-family="ReportSans">扣款金额 : Decimal</text>
+      <text x="12" y="132" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="132" font-size="14.4" text-anchor="start" font-family="ReportSans">押金退款 : Decimal</text>
+      <text x="12" y="152" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="152" font-size="14.4" text-anchor="start" font-family="ReportSans">净收款 : Decimal</text>
+      <text x="12" y="196" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="196" font-size="14.4" text-anchor="start" font-family="ReportSans">核定扣款()</text>
+      <text x="12" y="216" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="216" font-size="14.4" text-anchor="start" font-family="ReportSans">计算净收款() : Decimal</text>
+    </g>
+    <g transform="translate(702 486)">
+      <rect x="0" y="0" width="212" height="200" fill="#FFFFCC" stroke="#AE365A" stroke-width="1.35" />
+      <line x1="0" y1="36" x2="212" y2="36" stroke="#AE365A" stroke-width="1" />
+      <text x="106" y="23" font-size="16.6" text-anchor="middle" font-family="ReportSans" font-weight="bold">归还/验收记录</text>
+      <line x1="0" y1="148" x2="212" y2="148" stroke="#AE365A" stroke-width="1" />
+      <text x="12" y="52" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="52" font-size="14.4" text-anchor="start" font-family="ReportSans">记录编号 : String</text>
+      <text x="12" y="72" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="72" font-size="14.4" text-anchor="start" font-family="ReportSans">交还时间 : DateTime</text>
+      <text x="12" y="92" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="92" font-size="14.4" text-anchor="start" font-family="ReportSans">返库时间 : DateTime</text>
+      <text x="12" y="112" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="112" font-size="14.4" text-anchor="start" font-family="ReportSans">验收时间 : DateTime</text>
+      <text x="12" y="132" font-size="14.4" text-anchor="middle" font-family="ReportSans">−</text>
+      <text x="23" y="132" font-size="14.4" text-anchor="start" font-family="ReportSans">验收结果 : String</text>
+      <text x="12" y="176" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="176" font-size="14.4" text-anchor="start" font-family="ReportSans">登记归还()</text>
+      <text x="12" y="196" font-size="14.4" text-anchor="middle" font-family="ReportSans">+</text>
+      <text x="23" y="196" font-size="14.4" text-anchor="start" font-family="ReportSans">记录验收结果()</text>
+    </g>
+  </g>
+</svg>

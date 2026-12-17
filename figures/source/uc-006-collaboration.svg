@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 519.50 464.90" width="519.50" height="464.90">
+  <title id="diagram-title">UC-006 异常履约方案协作图</title>
+  <g id="object-network" transform="translate(7.000 457.900)">
+    <g id="links">
+      <path d="M 63.12 -386.47 L 245.49 -317.01" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="客服 / 异常待办界面"/>
+      <path d="M 63.05 -400.0 L 185.79 -400.0" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="客服 / 顾客"/>
+      <path d="M 298.5 -278.92 L 298.5 -185.34" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="异常待办界面 / 异常协调控制器"/>
+      <path d="M 245.49 -146.99 L 186.5 -146.99 L 186.5 -38.16 L 177.97 -38.16" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="异常协调控制器 / 订单"/>
+      <path d="M 298.5 -146.93 L 298.5 -38.3" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="异常协调控制器 / 档期占用"/>
+      <path d="M 351.5 -147.5 L 413.2 -147.5 L 413.2 -38.16 L 422.87 -38.16" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="异常协调控制器 / 型号/实物档案"/>
+      <path d="M 298.5 -380.66 L 298.5 -317.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营人员 / 异常待办界面"/>
+      <path d="M 420.37 -380.89 L 408.2 -380.89 L 408.2 -316.5 L 351.5 -316.5" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="管理人员 / 异常待办界面"/>
+    </g>
+    <g id="edge-messages">
+      <g data-link="客服 / 异常待办界面">
+        <rect x="195.82" y="-362.1215" width="81.382" height="11.4974" fill="white"/>
+        <rect x="195.82" y="-348.9" width="86.3638" height="11.4974" fill="white"/>
+        <text x="197" y="-352.8664" font-size="10.5772" fill="#19232c" data-number="1" data-line="0">1：受理异常待办</text>
+        <text x="197" y="-339.645" font-size="10.5772" fill="#19232c" data-number="11" data-line="0">11：登记顾客确认</text>
+      </g>
+      <g data-link="客服 / 顾客">
+        <rect x="72.32" y="-444.7322" width="92.9217" height="11.4974" fill="white"/>
+        <rect x="72.32" y="-431.5107" width="55.2458" height="11.4974" fill="white"/>
+        <rect x="72.32" y="-418.2893" width="66.1191" height="11.4974" fill="white"/>
+        <text x="73.5" y="-435.4772" font-size="10.5772" fill="#19232c" data-number="9" data-line="0">9：说明方案、费用</text>
+        <text x="73.5" y="-422.2557" font-size="10.5772" fill="#19232c" data-number="9" data-line="1">及答复期限</text>
+        <text x="73.5" y="-409.0343" font-size="10.5772" fill="#19232c" data-number="10" data-line="0">10：确认方案</text>
+      </g>
+      <g data-link="异常待办界面 / 异常协调控制器">
+        <rect x="298.82" y="-258.3429" width="61.1479" height="11.4974" fill="white"/>
+        <rect x="298.82" y="-245.1215" width="55.2458" height="11.4974" fill="white"/>
+        <rect x="298.82" y="-231.9" width="82.3022" height="11.4974" fill="white"/>
+        <rect x="298.82" y="-218.6785" width="66.1297" height="11.4974" fill="white"/>
+        <text x="300" y="-249.0879" font-size="10.5772" fill="#19232c" data-number="2" data-line="0">2：请求查询</text>
+        <text x="300" y="-235.8664" font-size="10.5772" fill="#19232c" data-number="2" data-line="1">受影响订单</text>
+        <text x="300" y="-222.645" font-size="10.5772" fill="#19232c" data-number="6" data-line="0">6：提交替代方案</text>
+        <text x="300" y="-209.4235" font-size="10.5772" fill="#19232c" data-number="12" data-line="0">12：提交确认</text>
+      </g>
+      <g data-link="异常协调控制器 / 订单">
+        <rect x="195.82" y="-124.9536" width="39.9618" height="11.4974" fill="white"/>
+        <rect x="195.82" y="-111.7322" width="76.4001" height="11.4974" fill="white"/>
+        <rect x="195.82" y="-98.5107" width="100.442" height="11.4974" fill="white"/>
+        <rect x="195.82" y="-85.2893" width="44.6687" height="11.4974" fill="white"/>
+        <rect x="195.82" y="-72.0678" width="55.2458" height="11.4974" fill="white"/>
+        <text x="197" y="-115.6986" font-size="10.5772" fill="#19232c" data-number="4" data-line="0">4：查询</text>
+        <text x="197" y="-102.4772" font-size="10.5772" fill="#19232c" data-number="4" data-line="1">受影响订单清单</text>
+        <text x="197" y="-89.2557" font-size="10.5772" fill="#19232c" data-number="13a" data-line="0">13a：[同档且无差额]</text>
+        <text x="197" y="-76.0343" font-size="10.5772" fill="#19232c" data-number="13a" data-line="1">更新交付</text>
+        <text x="197" y="-62.8128" font-size="10.5772" fill="#19232c" data-number="13a" data-line="2">清单和任务</text>
+      </g>
+      <g data-link="异常协调控制器 / 档期占用">
+        <rect x="298.82" y="-118.8429" width="71.7145" height="11.4974" fill="white"/>
+        <rect x="298.82" y="-105.6215" width="55.2458" height="11.4974" fill="white"/>
+        <rect x="298.82" y="-92.4" width="66.1191" height="11.4974" fill="white"/>
+        <rect x="298.82" y="-79.1785" width="44.6687" height="11.4974" fill="white"/>
+        <text x="300" y="-109.5879" font-size="10.5772" fill="#19232c" data-number="3" data-line="0">3：按实物编号</text>
+        <text x="300" y="-96.3664" font-size="10.5772" fill="#19232c" data-number="3" data-line="1">查后续档期</text>
+        <text x="300" y="-83.145" font-size="10.5772" fill="#19232c" data-number="13" data-line="0">13：复查替代</text>
+        <text x="300" y="-69.9235" font-size="10.5772" fill="#19232c" data-number="13" data-line="1">器材档期</text>
+      </g>
+      <g data-link="异常协调控制器 / 型号/实物档案">
+        <rect x="418.82" y="-105.6215" width="61.0527" height="11.4974" fill="white"/>
+        <rect x="418.82" y="-92.4" width="55.2458" height="11.4974" fill="white"/>
+        <text x="420" y="-96.3664" font-size="10.5772" fill="#19232c" data-number="7" data-line="0">7：校验接口</text>
+        <text x="420" y="-83.145" font-size="10.5772" fill="#19232c" data-number="7" data-line="1">与关键规格</text>
+      </g>
+      <g data-link="运营人员 / 异常待办界面">
+        <rect x="298.82" y="-362.1215" width="82.3022" height="11.4974" fill="white"/>
+        <rect x="298.82" y="-348.9" width="55.2458" height="11.4974" fill="white"/>
+        <text x="300" y="-352.8664" font-size="10.5772" fill="#19232c" data-number="5" data-line="0">5：检查替代器材</text>
+        <text x="300" y="-339.645" font-size="10.5772" fill="#19232c" data-number="5" data-line="1">规格及档期</text>
+      </g>
+      <g data-link="管理人员 / 异常待办界面">
+        <rect x="413.32" y="-362.1215" width="79.0021" height="11.4974" fill="white"/>
+        <rect x="413.32" y="-348.9" width="65.823" height="11.4974" fill="white"/>
+        <text x="414.5" y="-352.8664" font-size="10.5772" fill="#19232c" data-number="8" data-line="0">8：[客服提交后]</text>
+        <text x="414.5" y="-339.645" font-size="10.5772" fill="#19232c" data-number="8" data-line="1">审批特殊减免</text>
+      </g>
+    </g>
+    <g id="participants">
+      <g transform="translate(31.50 -407.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="客服">
+        <text x="31.5" y="-385.6444" font-size="10.7964" text-anchor="middle" fill="#19232c">：客服</text>
+        <path d="M 15.305 -383.323 H 47.695" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="245.58" y="-313.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="异常待办界面">
+        <text x="298.5" y="-294.6531" font-size="10.7964" text-anchor="middle" fill="#19232c">：异常待办界面</text>
+        <path d="M 260.713 -292.332 H 336.287" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="245.58" y="-181.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="异常协调控制器">
+        <text x="298.5" y="-162.6531" font-size="10.7964" text-anchor="middle" fill="#19232c">：异常协调控制器</text>
+        <path d="M 255.314 -160.332 H 341.686" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="121.58" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="订单">
+        <text x="174.5" y="-15.6531" font-size="10.7964" text-anchor="middle" fill="#19232c">：订单</text>
+        <path d="M 158.305 -13.332 H 190.695" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="245.58" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="档期占用">
+        <text x="298.5" y="-15.6531" font-size="10.7964" text-anchor="middle" fill="#19232c">：档期占用</text>
+        <path d="M 271.509 -13.332 H 325.491" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="373.58" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="型号/实物档案">
+        <text x="426.5" y="-15.6531" font-size="10.7964" text-anchor="middle" fill="#19232c">：型号/实物档案</text>
+        <path d="M 386.813 -13.332 H 466.187" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <g transform="translate(298.50 -407.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="运营人员">
+        <text x="298.5" y="-385.6444" font-size="10.7964" text-anchor="middle" fill="#19232c">：运营人员</text>
+        <path d="M 271.509 -383.323 H 325.491" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <g transform="translate(426.50 -407.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="管理人员">
+        <text x="426.5" y="-385.6444" font-size="10.7964" text-anchor="middle" fill="#19232c">：管理人员</text>
+        <path d="M 399.509 -383.323 H 453.491" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <g transform="translate(217.50 -407.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="顾客">
+        <text x="217.5" y="-385.6444" font-size="10.7964" text-anchor="middle" fill="#19232c">：顾客</text>
+        <path d="M 201.305 -383.323 H 233.695" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+    </g>
+  </g>
+</svg>

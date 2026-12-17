@@ -1,0 +1,494 @@
+[
+  {
+    "file": "home-video-first.png",
+    "title": "开场短片·镜头特写",
+    "section": "展厅",
+    "route": "/"
+  },
+  {
+    "file": "home-video-equipment.png",
+    "title": "开场短片·器材场景",
+    "section": "展厅",
+    "route": "/"
+  },
+  {
+    "file": "home-video-title.png",
+    "title": "开场短片·品牌收束",
+    "section": "展厅",
+    "route": "/"
+  },
+  {
+    "file": "showroom-ranger.png",
+    "title": "器材展厅·旁轴机身",
+    "section": "特色页面",
+    "route": "/equipment"
+  },
+  {
+    "file": "showroom-workshop.png",
+    "title": "展厅·光圈交互与维修工坊",
+    "section": "展厅",
+    "route": "/equipment"
+  },
+  {
+    "file": "showroom-catalog.png",
+    "title": "展厅·可租器材目录",
+    "section": "展厅",
+    "route": "/equipment"
+  },
+  {
+    "file": "showroom-rangefinder.png",
+    "title": "展厅·旁轴与便携相机",
+    "section": "展厅",
+    "route": "/equipment"
+  },
+  {
+    "file": "showroom-slr.png",
+    "title": "展厅·单反与电影相机",
+    "section": "展厅",
+    "route": "/equipment"
+  },
+  {
+    "file": "showroom-medium-format.png",
+    "title": "展厅·中画幅相机",
+    "section": "展厅",
+    "route": "/equipment"
+  },
+  {
+    "file": "customer-catalog.png",
+    "title": "顾客端·器材目录与筛选",
+    "section": "顾客前台",
+    "route": "/catalog"
+  },
+  {
+    "file": "customer-model-detail.png",
+    "title": "顾客端·型号详情、租期和档期",
+    "section": "特色页面",
+    "route": "/models/4001"
+  },
+  {
+    "file": "customer-model-detail-availability.png",
+    "title": "顾客端·器材档期、规格与评价",
+    "section": "顾客前台",
+    "route": "/models/4001"
+  },
+  {
+    "file": "customer-rental-plan.png",
+    "title": "顾客端·租赁方案配置",
+    "section": "特色页面",
+    "route": "/plan"
+  },
+  {
+    "file": "customer-login.png",
+    "title": "顾客端·登录",
+    "section": "顾客前台",
+    "route": "/login"
+  },
+  {
+    "file": "customer-orders.png",
+    "title": "顾客中心·订单与服务",
+    "section": "顾客中心",
+    "route": "/me/orders"
+  },
+  {
+    "file": "customer-order-detail.png",
+    "title": "顾客中心·订单进度与费用",
+    "section": "顾客中心",
+    "route": "/me/orders/6013"
+  },
+  {
+    "file": "customer-plan-review.png",
+    "title": "顾客中心·待确认方案",
+    "section": "顾客中心",
+    "route": "/me/plans"
+  },
+  {
+    "file": "customer-reviews.png",
+    "title": "顾客中心·租后评价",
+    "section": "顾客中心",
+    "route": "/me/reviews"
+  },
+  {
+    "file": "customer-demands.png",
+    "title": "顾客中心·缺货登记",
+    "section": "顾客中心",
+    "route": "/me/demands"
+  },
+  {
+    "file": "customer-authorizations.png",
+    "title": "顾客中心·代办授权",
+    "section": "顾客中心",
+    "route": "/me/authorizations"
+  },
+  {
+    "file": "customer-notifications.png",
+    "title": "顾客中心·消息通知",
+    "section": "顾客中心",
+    "route": "/me/notifications"
+  },
+  {
+    "file": "customer-profile.png",
+    "title": "顾客中心·资料与账户设置",
+    "section": "特色页面",
+    "route": "/me/profile"
+  },
+  {
+    "file": "admin-login.png",
+    "title": "运营后台·员工登录",
+    "section": "管理后台",
+    "route": "/admin/login"
+  },
+  {
+    "file": "admin-orders-detail.png",
+    "title": "运营后台·订单进度、资金与交付明细",
+    "section": "特色页面",
+    "route": "/admin/orders"
+  },
+  {
+    "file": "admin-dashboard.png",
+    "title": "工作台",
+    "section": "工作台",
+    "route": "/admin/dashboard"
+  },
+  {
+    "file": "admin-marketing-campaigns.png",
+    "title": "活动管理",
+    "section": "推广管理",
+    "route": "/admin/marketing/campaigns"
+  },
+  {
+    "file": "admin-marketing-channels.png",
+    "title": "投放渠道",
+    "section": "推广管理",
+    "route": "/admin/marketing/channels"
+  },
+  {
+    "file": "admin-marketing-links.png",
+    "title": "投放链接",
+    "section": "推广管理",
+    "route": "/admin/marketing/links"
+  },
+  {
+    "file": "admin-marketing-visits.png",
+    "title": "访问记录",
+    "section": "推广管理",
+    "route": "/admin/marketing/visits"
+  },
+  {
+    "file": "admin-equipment-models.png",
+    "title": "型号管理",
+    "section": "器材档案",
+    "route": "/admin/equipment/models"
+  },
+  {
+    "file": "admin-equipment-units.png",
+    "title": "实物档案",
+    "section": "器材档案",
+    "route": "/admin/equipment/units"
+  },
+  {
+    "file": "admin-equipment-categories.png",
+    "title": "器材分类",
+    "section": "器材档案",
+    "route": "/admin/equipment/categories"
+  },
+  {
+    "file": "admin-equipment-brands.png",
+    "title": "品牌",
+    "section": "器材档案",
+    "route": "/admin/equipment/brands"
+  },
+  {
+    "file": "admin-equipment-accessory-defs.png",
+    "title": "标准配件",
+    "section": "器材档案",
+    "route": "/admin/equipment/accessory-defs"
+  },
+  {
+    "file": "admin-equipment-unit-accessories.png",
+    "title": "实物配件",
+    "section": "器材档案",
+    "route": "/admin/equipment/unit-accessories"
+  },
+  {
+    "file": "admin-equipment-defects.png",
+    "title": "瑕疵记录",
+    "section": "器材档案",
+    "route": "/admin/equipment/defects"
+  },
+  {
+    "file": "admin-equipment-maintenance.png",
+    "title": "维修记录",
+    "section": "器材档案",
+    "route": "/admin/equipment/maintenance"
+  },
+  {
+    "file": "admin-equipment-mount-compat.png",
+    "title": "卡口适配",
+    "section": "器材档案",
+    "route": "/admin/equipment/mount-compat"
+  },
+  {
+    "file": "admin-equipment-unit-change-logs.png",
+    "title": "档案变更",
+    "section": "器材档案",
+    "route": "/admin/equipment/unit-change-logs"
+  },
+  {
+    "file": "admin-schedule-gantt.png",
+    "title": "档期甘特图",
+    "section": "档期管理",
+    "route": "/admin/schedule/gantt"
+  },
+  {
+    "file": "admin-schedule-occupancies.png",
+    "title": "占用记录",
+    "section": "档期管理",
+    "route": "/admin/schedule/occupancies"
+  },
+  {
+    "file": "admin-schedule-conflicts.png",
+    "title": "冲突记录",
+    "section": "档期管理",
+    "route": "/admin/schedule/conflicts"
+  },
+  {
+    "file": "admin-schedule-buffer-policies.png",
+    "title": "缓冲策略",
+    "section": "档期管理",
+    "route": "/admin/schedule/buffer-policies"
+  },
+  {
+    "file": "admin-orders.png",
+    "title": "订单列表",
+    "section": "订单管理",
+    "route": "/admin/orders"
+  },
+  {
+    "file": "admin-orders-change-requests.png",
+    "title": "变更申请",
+    "section": "订单管理",
+    "route": "/admin/orders/change-requests"
+  },
+  {
+    "file": "admin-orders-swap-records.png",
+    "title": "换件记录",
+    "section": "订单管理",
+    "route": "/admin/orders/swap-records"
+  },
+  {
+    "file": "admin-orders-demands.png",
+    "title": "缺货需求",
+    "section": "订单管理",
+    "route": "/admin/orders/demands"
+  },
+  {
+    "file": "admin-orders-authorizations.png",
+    "title": "代办授权",
+    "section": "订单管理",
+    "route": "/admin/orders/authorizations"
+  },
+  {
+    "file": "admin-fulfillment-tasks.png",
+    "title": "任务看板",
+    "section": "履约作业",
+    "route": "/admin/fulfillment/tasks"
+  },
+  {
+    "file": "admin-fulfillment-deliveries.png",
+    "title": "交付管理",
+    "section": "履约作业",
+    "route": "/admin/fulfillment/deliveries"
+  },
+  {
+    "file": "admin-fulfillment-returns.png",
+    "title": "归还验收",
+    "section": "履约作业",
+    "route": "/admin/fulfillment/returns"
+  },
+  {
+    "file": "admin-fulfillment-inspections.png",
+    "title": "验收记录",
+    "section": "履约作业",
+    "route": "/admin/fulfillment/inspections"
+  },
+  {
+    "file": "admin-fulfillment-handover-exceptions.png",
+    "title": "交接异常",
+    "section": "履约作业",
+    "route": "/admin/fulfillment/handover-exceptions"
+  },
+  {
+    "file": "admin-fulfillment-pending-items.png",
+    "title": "待还异常项",
+    "section": "履约作业",
+    "route": "/admin/fulfillment/pending-items"
+  },
+  {
+    "file": "admin-service-tickets.png",
+    "title": "异常待办",
+    "section": "客服中心",
+    "route": "/admin/service/tickets"
+  },
+  {
+    "file": "admin-service-waivers.png",
+    "title": "减免审批",
+    "section": "客服中心",
+    "route": "/admin/service/waivers"
+  },
+  {
+    "file": "admin-service-disputes.png",
+    "title": "费用异议",
+    "section": "客服中心",
+    "route": "/admin/service/disputes"
+  },
+  {
+    "file": "admin-finance-quotes.png",
+    "title": "报价版本",
+    "section": "财务结算",
+    "route": "/admin/finance/quotes"
+  },
+  {
+    "file": "admin-finance-settlements.png",
+    "title": "结算单",
+    "section": "财务结算",
+    "route": "/admin/finance/settlements"
+  },
+  {
+    "file": "admin-finance-transactions.png",
+    "title": "交易流水",
+    "section": "财务结算",
+    "route": "/admin/finance/transactions"
+  },
+  {
+    "file": "admin-finance-payment-orders.png",
+    "title": "支付单",
+    "section": "财务结算",
+    "route": "/admin/finance/payment-orders"
+  },
+  {
+    "file": "admin-finance-fund-allocations.png",
+    "title": "资金分类",
+    "section": "财务结算",
+    "route": "/admin/finance/fund-allocations"
+  },
+  {
+    "file": "admin-finance-refunds.png",
+    "title": "退款单",
+    "section": "财务结算",
+    "route": "/admin/finance/refunds"
+  },
+  {
+    "file": "admin-finance-reconciliation.png",
+    "title": "交易核查",
+    "section": "财务结算",
+    "route": "/admin/finance/reconciliation"
+  },
+  {
+    "file": "admin-reviews.png",
+    "title": "评价列表",
+    "section": "评价管理",
+    "route": "/admin/reviews"
+  },
+  {
+    "file": "admin-reviews-stats.png",
+    "title": "用途统计",
+    "section": "评价管理",
+    "route": "/admin/reviews/stats"
+  },
+  {
+    "file": "admin-reports-overview.png",
+    "title": "经营总览",
+    "section": "经营报表",
+    "route": "/admin/reports/overview"
+  },
+  {
+    "file": "admin-reports-promotion.png",
+    "title": "推广成效",
+    "section": "经营报表",
+    "route": "/admin/reports/promotion"
+  },
+  {
+    "file": "admin-reports-finance.png",
+    "title": "资金收支",
+    "section": "经营报表",
+    "route": "/admin/reports/finance"
+  },
+  {
+    "file": "admin-reports-utilization.png",
+    "title": "器材利用",
+    "section": "经营报表",
+    "route": "/admin/reports/utilization"
+  },
+  {
+    "file": "admin-reports-shortage.png",
+    "title": "缺货分析",
+    "section": "经营报表",
+    "route": "/admin/reports/shortage"
+  },
+  {
+    "file": "admin-system-users.png",
+    "title": "用户管理",
+    "section": "系统管理",
+    "route": "/admin/system/users"
+  },
+  {
+    "file": "admin-system-roles.png",
+    "title": "角色权限",
+    "section": "系统管理",
+    "route": "/admin/system/roles"
+  },
+  {
+    "file": "admin-system-menus.png",
+    "title": "菜单管理",
+    "section": "系统管理",
+    "route": "/admin/system/menus"
+  },
+  {
+    "file": "admin-system-depts.png",
+    "title": "部门管理",
+    "section": "系统管理",
+    "route": "/admin/system/depts"
+  },
+  {
+    "file": "admin-system-configs.png",
+    "title": "系统配置",
+    "section": "系统管理",
+    "route": "/admin/system/configs"
+  },
+  {
+    "file": "admin-system-dict-types.png",
+    "title": "字典类型",
+    "section": "系统管理",
+    "route": "/admin/system/dict-types"
+  },
+  {
+    "file": "admin-system-dict-items.png",
+    "title": "字典项",
+    "section": "系统管理",
+    "route": "/admin/system/dict-items"
+  },
+  {
+    "file": "admin-system-operation-logs.png",
+    "title": "操作日志",
+    "section": "系统管理",
+    "route": "/admin/system/operation-logs"
+  },
+  {
+    "file": "admin-system-login-logs.png",
+    "title": "登录日志",
+    "section": "系统管理",
+    "route": "/admin/system/login-logs"
+  },
+  {
+    "file": "admin-system-state-logs.png",
+    "title": "状态日志",
+    "section": "系统管理",
+    "route": "/admin/system/state-logs"
+  },
+  {
+    "file": "admin-system-files.png",
+    "title": "文件管理",
+    "section": "系统管理",
+    "route": "/admin/system/files"
+  }
+]

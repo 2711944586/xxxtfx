@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 441.50 433.00" width="441.50" height="433.00">
+  <title id="diagram-title">UC-004 交付协作图</title>
+  <g id="object-network" transform="translate(7.000 426.000)">
+    <g id="links">
+      <path d="M 111.43 -380.68 L 110.2 -380.68 L 110.2 -317.12 L 142.32 -317.12" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 运营终端"/>
+      <path d="M 234.87 -380.89 L 228.2 -380.89 L 228.2 -317.32 L 198.98 -317.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营人员 / 运营终端"/>
+      <path d="M 177.0 -278.93 L 177.0 -170.3" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营终端 / 交付控制器"/>
+      <path d="M 127.08 -131.99 L 80.0 -131.99 L 80.0 -79.24000000000001 L 58.21 -79.24000000000001 L 58.21 -38.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="交付控制器 / 档期占用"/>
+      <path d="M 177.0 -131.92 L 177.0 -38.34" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="交付控制器 / 交付清单"/>
+      <path d="M 230.05 -133.42 L 230.05 -126.91999999999999 L 302.2 -126.91999999999999 L 302.2 -38.32 L 306.76 -38.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="交付控制器 / 订单"/>
+    </g>
+    <g id="edge-messages">
+      <g data-link="顾客 / 运营终端">
+        <rect x="110.32" y="-354.1351" width="80.89" height="9.9745" fill="white"/>
+        <text x="111.5" y="-346.1059" font-size="9.1762" fill="#19232c" data-number="8" data-line="0">8：逐件核对并签收</text>
+      </g>
+      <g data-link="运营人员 / 运营终端">
+        <rect x="228.32" y="-360.4101" width="98.4441" height="9.9745" fill="white"/>
+        <rect x="228.32" y="-348.8601" width="80.89" height="9.9745" fill="white"/>
+        <text x="229.5" y="-352.3809" font-size="9.1762" fill="#19232c" data-number="1" data-line="0">1：扫码备货并清点配件</text>
+        <text x="229.5" y="-340.8309" font-size="9.1762" fill="#19232c" data-number="6" data-line="0">6：登记出库与送达</text>
+      </g>
+      <g data-link="运营终端 / 交付控制器">
+        <rect x="177.32" y="-252.7351" width="71.7138" height="9.9745" fill="white"/>
+        <rect x="177.32" y="-241.1851" width="71.7138" height="9.9745" fill="white"/>
+        <rect x="177.32" y="-229.6351" width="48.2411" height="9.9745" fill="white"/>
+        <rect x="177.32" y="-218.0851" width="71.6312" height="9.9745" fill="white"/>
+        <rect x="177.32" y="-206.5351" width="71.7505" height="9.9745" fill="white"/>
+        <text x="178.5" y="-244.7059" font-size="9.1762" fill="#19232c" data-number="2" data-line="0">2：提交装箱记录</text>
+        <text x="178.5" y="-233.1559" font-size="9.1762" fill="#19232c" data-number="5" data-line="0">5：返回配送任务</text>
+        <text x="178.5" y="-221.6059" font-size="9.1762" fill="#19232c" data-number="5" data-line="1">或自取凭证</text>
+        <text x="178.5" y="-210.0559" font-size="9.1762" fill="#19232c" data-number="7" data-line="0">7：提交交接记录</text>
+        <text x="178.5" y="-198.5059" font-size="9.1762" fill="#19232c" data-number="9" data-line="0">9：提交签收记录</text>
+      </g>
+      <g data-link="交付控制器 / 档期占用">
+        <rect x="80.32" y="-90.1351" width="71.7047" height="9.9745" fill="white"/>
+        <text x="81.5" y="-82.1059" font-size="9.1762" fill="#19232c" data-number="3" data-line="0">3：核对预留编号</text>
+      </g>
+      <g data-link="交付控制器 / 交付清单">
+        <rect x="177.32" y="-96.4101" width="71.6863" height="9.9745" fill="white"/>
+        <rect x="177.32" y="-84.8601" width="85.2029" height="9.9745" fill="white"/>
+        <text x="178.5" y="-88.3809" font-size="9.1762" fill="#19232c" data-number="4" data-line="0">4：保存交付清单</text>
+        <text x="178.5" y="-76.8309" font-size="9.1762" fill="#19232c" data-number="10" data-line="0">10：保存签收及异常</text>
+      </g>
+      <g data-link="交付控制器 / 订单">
+        <rect x="302.32" y="-107.9601" width="64.7583" height="9.9745" fill="white"/>
+        <rect x="302.32" y="-96.4101" width="48.2411" height="9.9745" fill="white"/>
+        <rect x="302.32" y="-84.8601" width="81.5507" height="9.9745" fill="white"/>
+        <rect x="302.32" y="-73.3101" width="48.2411" height="9.9745" fill="white"/>
+        <text x="303.5" y="-99.9309" font-size="9.1762" fill="#19232c" data-number="4a" data-line="0">4a：[备货完成]</text>
+        <text x="303.5" y="-88.3809" font-size="9.1762" fill="#19232c" data-number="4a" data-line="1">转为待交付</text>
+        <text x="303.5" y="-76.8309" font-size="9.1762" fill="#19232c" data-number="11" data-line="0">11：[满足起租条件]</text>
+        <text x="303.5" y="-65.2809" font-size="9.1762" fill="#19232c" data-number="11" data-line="1">转为租用中</text>
+      </g>
+    </g>
+    <g id="participants">
+      <g transform="translate(113.00 -407.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="顾客">
+        <text x="113" y="-385.816" font-size="9.3664" text-anchor="middle" fill="#19232c">：顾客</text>
+        <path d="M 98.950 -383.802 H 127.050" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <g transform="translate(241.00 -407.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="运营人员">
+        <text x="241" y="-385.816" font-size="9.3664" text-anchor="middle" fill="#19232c">：运营人员</text>
+        <path d="M 217.584 -383.802 H 264.416" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="124.08" y="-313.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="运营终端">
+        <text x="177" y="-295.0964" font-size="9.3664" text-anchor="middle" fill="#19232c">：运营终端</text>
+        <path d="M 153.584 -293.083 H 200.416" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="124.08" y="-166.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="交付控制器">
+        <text x="177" y="-148.0964" font-size="9.3664" text-anchor="middle" fill="#19232c">：交付控制器</text>
+        <path d="M 148.901 -146.083 H 205.099" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="0.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="档期占用">
+        <text x="53" y="-16.0964" font-size="9.3664" text-anchor="middle" fill="#19232c">：档期占用</text>
+        <path d="M 29.584 -14.083 H 76.416" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="124.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="交付清单">
+        <text x="177" y="-16.0964" font-size="9.3664" text-anchor="middle" fill="#19232c">：交付清单</text>
+        <path d="M 153.584 -14.083 H 200.416" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="258.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="订单">
+        <text x="311" y="-16.0964" font-size="9.3664" text-anchor="middle" fill="#19232c">：订单</text>
+        <path d="M 296.950 -14.083 H 325.050" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+    </g>
+  </g>
+</svg>

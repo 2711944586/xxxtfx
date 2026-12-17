@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 229" width="530" height="229" role="img" aria-labelledby="title description">
+  <title id="title">费用结算与异议 UML 状态图</title>
+  <desc id="description">客服核对依据并先受理异议。初核未解决时由管理人员复核。顾客确认后核实应收应退并结清。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#a84164" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="branch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#793653" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g id="transitions" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path id="detail-calculated" d="M 22 56 H 42"/>
+    <path id="service-check-complete" d="M 138 56 H 217"/>
+    <path id="customer-confirmed-with-balance" d="M 313 56 H 397"/>
+    <path id="transfer-verified" d="M 445 72 V 163"/>
+    <path id="customer-confirmed-zero-balance" d="M 302 72 V 89 H 360 V 149 H 416 V 163"/>
+    <path id="finish-settlement" d="M 493 179 H 505"/>
+    <path id="unknown-transfer" d="M 477 40 V 23 H 408 V 40" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="dispute-filed" d="M 263 72 V 163" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="service-resolved" d="M 236 163 V 72" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="escalation" d="M 217 179 H 138" stroke="#793653" marker-end="url(#branch-arrow)"/>
+    <path id="management-resolved" d="M 90 163 V 122 H 220 V 72" stroke="#793653" marker-end="url(#branch-arrow)"/>
+  </g>
+  <g id="states" fill="#ffffcc" stroke="#a84164" stroke-width="1">
+    <rect id="awaiting-service-check" x="42" y="40" width="96" height="32" rx="6"/>
+    <rect id="awaiting-customer-check" x="217" y="40" width="96" height="32" rx="6"/>
+    <rect id="checking-transfer" x="397" y="40" width="96" height="32" rx="6"/>
+    <rect id="management-review" x="42" y="163" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+    <rect id="service-review" x="217" y="163" width="96" height="32" rx="6" fill="#ffffcc" stroke="#a84164"/>
+    <rect id="settled" x="397" y="163" width="96" height="32" rx="6"/>
+  </g>
+  <g id="pseudostates" fill="#19232c" stroke="#19232c">
+    <circle cx="16" cy="56" r="5.4" stroke="none"/>
+    <circle cx="512" cy="179" r="7" fill="white"/>
+    <circle cx="512" cy="179" r="4" stroke="none"/>
+  </g>
+  <g id="state-labels" font-family="Noto Sans CJK SC, SimHei, sans-serif" font-size="10.7442" fill="#19232c" text-anchor="middle" font-weight="600">
+    <text x="90" y="59.4381">待客服核对</text>
+    <text x="265" y="59.4381">待顾客确认</text>
+    <text x="445" y="59.4381">待核实款项</text>
+    <text x="90" y="182.4381">管理人员复核中</text>
+    <text x="265" y="182.4381">客服初核中</text>
+    <text x="445" y="182.4381">已结清</text>
+  </g>
+  <g id="transition-labels" font-family="Noto Serif CJK SC, SimSun, serif" font-size="8.9917" fill="#475764" text-anchor="middle">
+    <text x="177" y="46.6773">客服核对依据</text>
+    <text x="355" y="46.6773">顾客确认</text>
+    <text x="453" y="107.6773" text-anchor="start">款项核实</text>
+    <text x="421" y="114.6773" text-anchor="end">顾客确认</text>
+    <text x="442" y="14.6773" fill="#8b3655">结果未知</text>
+    <text x="271" y="99.6773" text-anchor="start" fill="#8b3655">顾客提出异议</text>
+    <text x="228" y="147.6773" text-anchor="end" fill="#8b3655">初核解决</text>
+    <text x="156" y="113.6773" fill="#8b3655">复核解决</text>
+    <text x="177" y="169.6773" fill="#8b3655">初核未解决</text>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 362.50 380.00" width="362.50" height="380.00">
+  <title id="diagram-title">UC-011 动态定价协作图</title>
+  <g id="object-network" transform="translate(7.000 373.000)">
+    <g id="links">
+      <path d="M 53.0 -327.78 L 53.0 -249.14" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="管理人员 / 报价管理界面"/>
+      <path d="M 53.0 -210.97 L 53.0 -143.67" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="报价管理界面 / 报价控制器"/>
+      <path d="M 106.26 -134.17 L 124.0 -134.17 L 124.0 -114.83 L 106.26 -114.83" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="报价控制器 / 报价控制器"/>
+      <path d="M 69.37 -105.47 L 130.5 -38.17" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="报价控制器 / 报价版本"/>
+      <path d="M 241.0 -327.78 L 241.0 -249.14" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 选租界面"/>
+      <path d="M 239.11 -210.71 L 231.7 -210.71 L 231.7 -38.12 L 186.34 -38.12" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="选租界面 / 报价版本"/>
+    </g>
+    <g id="edge-messages">
+      <g data-link="管理人员 / 报价管理界面">
+        <rect x="53.32" y="-304.3195" width="68.3589" height="8.469" fill="white"/>
+        <rect x="53.32" y="-292.7695" width="56.8981" height="8.469" fill="white"/>
+        <rect x="53.32" y="-281.2195" width="69.0367" height="8.469" fill="white"/>
+        <text x="54.5" y="-297.5022" font-size="7.7912" fill="#19232c" data-number="1" data-line="0">1：设置适用型号、</text>
+        <text x="54.5" y="-285.9522" font-size="7.7912" fill="#19232c" data-number="1" data-line="1">收费及生效日期</text>
+        <text x="54.5" y="-274.4022" font-size="7.7912" fill="#19232c" data-number="5" data-line="0">5：核对并确认发布</text>
+      </g>
+      <g data-link="报价管理界面 / 报价控制器">
+        <rect x="53.32" y="-189.5445" width="45.6632" height="8.469" fill="white"/>
+        <rect x="53.32" y="-177.9945" width="61.2455" height="8.469" fill="white"/>
+        <text x="54.5" y="-182.7272" font-size="7.7912" fill="#19232c" data-number="2" data-line="0">2：提交报价</text>
+        <text x="54.5" y="-171.1772" font-size="7.7912" fill="#19232c" data-number="6" data-line="0">6：提交发布指令</text>
+      </g>
+      <g data-link="报价控制器 / 报价控制器">
+        <rect x="124.32" y="-135.0445" width="45.6554" height="8.469" fill="white"/>
+        <rect x="124.32" y="-123.4945" width="41.3158" height="8.469" fill="white"/>
+        <text x="125.5" y="-128.2272" font-size="7.7912" fill="#19232c" data-number="3" data-line="0">3：检查金额</text>
+        <text x="125.5" y="-116.6772" font-size="7.7912" fill="#19232c" data-number="3" data-line="1">与生效区间</text>
+      </g>
+      <g data-link="报价控制器 / 报价版本">
+        <rect x="114.32" y="-80.5445" width="69.0133" height="8.469" fill="white"/>
+        <rect x="114.32" y="-68.9945" width="68.9666" height="8.469" fill="white"/>
+        <text x="115.5" y="-73.7272" font-size="7.7912" fill="#19232c" data-number="4" data-line="0">4：生成待发布版本</text>
+        <text x="115.5" y="-62.1772" font-size="7.7912" fill="#19232c" data-number="7" data-line="0">7：按生效日期启用</text>
+      </g>
+      <g data-link="顾客 / 选租界面">
+        <rect x="241.32" y="-299.0445" width="69.0367" height="8.469" fill="white"/>
+        <rect x="241.32" y="-287.4945" width="45.2581" height="8.469" fill="white"/>
+        <text x="242.5" y="-292.2272" font-size="7.7912" fill="#19232c" data-number="8" data-line="0">8：按租期查询报价</text>
+        <text x="242.5" y="-280.6772" font-size="7.7912" fill="#19232c" data-number="8" data-line="1">（UC-002）</text>
+      </g>
+      <g data-link="选租界面 / 报价版本">
+        <rect x="231.82" y="-140.3195" width="45.6944" height="8.469" fill="white"/>
+        <rect x="231.82" y="-128.7695" width="33.5246" height="8.469" fill="white"/>
+        <rect x="231.82" y="-117.2195" width="65.6164" height="8.469" fill="white"/>
+        <text x="233" y="-133.5022" font-size="7.7912" fill="#19232c" data-number="9" data-line="0">9：读取当前</text>
+        <text x="233" y="-121.9522" font-size="7.7912" fill="#19232c" data-number="9" data-line="1">有效报价</text>
+        <text x="233" y="-110.4022" font-size="7.7912" fill="#19232c" data-number="9a" data-line="0">9a：返回有效报价</text>
+      </g>
+    </g>
+    <g id="participants">
+      <g transform="translate(53.00 -354.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="管理人员">
+        <text x="53" y="-332.9857" font-size="7.9526" text-anchor="middle" fill="#19232c">：管理人员</text>
+        <path d="M 33.118 -331.276 H 72.882" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="0.08" y="-245.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="报价管理界面">
+        <text x="53" y="-227.5347" font-size="7.9526" text-anchor="middle" fill="#19232c">：报价管理界面</text>
+        <path d="M 25.166 -225.825 H 80.834" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="0.08" y="-139.9" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="报价控制器">
+        <text x="53" y="-122.0347" font-size="7.9526" text-anchor="middle" fill="#19232c">：报价控制器</text>
+        <path d="M 29.142 -120.325 H 76.858" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="94.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="报价版本">
+        <text x="147" y="-16.5347" font-size="7.9526" text-anchor="middle" fill="#19232c">：报价版本</text>
+        <path d="M 127.118 -14.825 H 166.882" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <g transform="translate(241.00 -354.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="顾客">
+        <text x="241" y="-332.9857" font-size="7.9526" text-anchor="middle" fill="#19232c">：顾客</text>
+        <path d="M 229.071 -331.276 H 252.929" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="188.08" y="-245.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="选租界面">
+        <text x="241" y="-227.5347" font-size="7.9526" text-anchor="middle" fill="#19232c">：选租界面</text>
+        <path d="M 221.118 -225.825 H 260.882" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="384" viewBox="0 0 580 384" role="img" aria-labelledby="title desc">
+  <title id="title">摄影器材线上租赁信息系统用例图（按功能域）</title>
+  <desc id="desc">四组用例及其参与角色。客服负责受理履约异常与费用异议。</desc>
+  <g font-family="Noto Sans CJK SC, SimHei, sans-serif" fill="#19232c">
+    <g id="domain-1" transform="translate(3 3)">
+      <rect width="282" height="184" rx="6" fill="white" stroke="#dfacbe" stroke-width=".85"/>
+      <path d="M 1 27 V 6 Q 1 1 6 1 H 276 Q 281 1 281 6 V 27 Z" fill="#faeff3"/>
+      <text x="13" y="17.616" font-size="10.8" fill="#76324a">推广与预约</text>
+      <rect x="65" y="39" width="150" height="132" rx="4" fill="white" stroke="#b03a62" stroke-width=".75"/>
+      <g stroke="#b03a62" stroke-width=".72" fill="none">
+        <path d="M 36 105 L 80 62"/>
+        <path d="M 36 105 L 80 106"/>
+        <path d="M 36 105 L 80 150"/>
+        <path d="M 244 61 L 200 62"/>
+        <path d="M 244 129 L 200 62"/>
+        <path d="M 244 129 L 200 150"/>
+      </g>
+      <ellipse cx="140" cy="62" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="65.4512" font-size="9.81" text-anchor="middle">UC-001 推广触达</text>
+      <ellipse cx="140" cy="106" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="109.4512" font-size="9.81" text-anchor="middle">UC-002 租赁方案</text>
+      <ellipse cx="140" cy="150" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="153.4512" font-size="9.81" text-anchor="middle">UC-003 预约</text>
+      <g transform="translate(28 105)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="28" y="128.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">顾客</text>
+      <g transform="translate(252 61)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="84.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">管理人员</text>
+      <g transform="translate(252 129)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="152.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">运营人员</text>
+    </g>
+    <g id="domain-2" transform="translate(295 3)">
+      <rect width="282" height="184" rx="6" fill="white" stroke="#dfacbe" stroke-width=".85"/>
+      <path d="M 1 27 V 6 Q 1 1 6 1 H 276 Q 281 1 281 6 V 27 Z" fill="#faeff3"/>
+      <text x="13" y="17.616" font-size="10.8" fill="#76324a">交付与在租管理</text>
+      <rect x="65" y="39" width="150" height="132" rx="4" fill="white" stroke="#b03a62" stroke-width=".75"/>
+      <g stroke="#b03a62" stroke-width=".72" fill="none">
+        <path d="M 36 105 L 80 62"/>
+        <path d="M 36 105 L 80 106"/>
+        <path d="M 36 105 L 80 150"/>
+        <path d="M 244 53 L 200 62"/>
+        <path d="M 244 53 L 200 106"/>
+        <path d="M 244 53 L 200 150"/>
+        <path d="M 244 101 L 200 150"/>
+        <path d="M 244 149 L 200 150"/>
+      </g>
+      <ellipse cx="140" cy="62" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="65.4512" font-size="9.81" text-anchor="middle">UC-004 交付</text>
+      <ellipse cx="140" cy="106" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="109.4512" font-size="9.81" text-anchor="middle">UC-005 订单变更</text>
+      <ellipse cx="140" cy="150" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="153.4512" font-size="9.81" text-anchor="middle">UC-006 异常履约方案</text>
+      <g transform="translate(28 105)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="28" y="128.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">顾客</text>
+      <g transform="translate(252 53)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="76.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">运营人员</text>
+      <g transform="translate(252 101)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="124.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">客服</text>
+      <g transform="translate(252 149)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="172.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">管理人员</text>
+    </g>
+    <g id="domain-3" transform="translate(3 195)">
+      <rect width="282" height="184" rx="6" fill="white" stroke="#dfacbe" stroke-width=".85"/>
+      <path d="M 1 27 V 6 Q 1 1 6 1 H 276 Q 281 1 281 6 V 27 Z" fill="#faeff3"/>
+      <text x="13" y="17.616" font-size="10.8" fill="#76324a">归还与租后服务</text>
+      <rect x="65" y="39" width="150" height="132" rx="4" fill="white" stroke="#b03a62" stroke-width=".75"/>
+      <g stroke="#b03a62" stroke-width=".72" fill="none">
+        <path d="M 36 105 L 80 62"/>
+        <path d="M 36 105 L 80 106"/>
+        <path d="M 36 105 L 80 150"/>
+        <path d="M 244 53 L 200 62"/>
+        <path d="M 244 101 L 200 106"/>
+        <path d="M 244 149 L 200 106"/>
+      </g>
+      <ellipse cx="140" cy="62" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="65.4512" font-size="9.81" text-anchor="middle">UC-007 归还验收</text>
+      <ellipse cx="140" cy="106" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="109.4512" font-size="9.81" text-anchor="middle">UC-008 付款</text>
+      <ellipse cx="140" cy="150" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="153.4512" font-size="9.81" text-anchor="middle">UC-009 租后评价</text>
+      <g transform="translate(28 105)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="28" y="128.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">顾客</text>
+      <g transform="translate(252 53)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="76.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">运营人员</text>
+      <g transform="translate(252 101)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="124.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">客服</text>
+      <g transform="translate(252 149)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="172.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">管理人员</text>
+    </g>
+    <g id="domain-4" transform="translate(295 195)">
+      <rect width="282" height="184" rx="6" fill="white" stroke="#dfacbe" stroke-width=".85"/>
+      <path d="M 1 27 V 6 Q 1 1 6 1 H 276 Q 281 1 281 6 V 27 Z" fill="#faeff3"/>
+      <text x="13" y="17.616" font-size="10.8" fill="#76324a">运营管理</text>
+      <rect x="65" y="39" width="150" height="132" rx="4" fill="white" stroke="#b03a62" stroke-width=".75"/>
+      <g stroke="#b03a62" stroke-width=".72" fill="none">
+        <path d="M 36 60 L 80 62"/>
+        <path d="M 36 105 L 80 106"/>
+        <path d="M 244 126 L 200 106"/>
+        <path d="M 244 126 L 200 150"/>
+      </g>
+      <ellipse cx="140" cy="62" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="65.4512" font-size="9.81" text-anchor="middle">UC-010 器材档案</text>
+      <ellipse cx="140" cy="106" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="109.4512" font-size="9.81" text-anchor="middle">UC-011 动态定价</text>
+      <ellipse cx="140" cy="150" rx="60" ry="13" fill="#ffffcc" stroke="#b03a62" stroke-width=".9"/>
+      <text x="140" y="153.4512" font-size="9.81" text-anchor="middle">UC-012 经营报表</text>
+      <g transform="translate(28 60)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="28" y="83.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">运营人员</text>
+      <g transform="translate(28 105)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="28" y="128.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">顾客</text>
+      <g transform="translate(252 126)" stroke="#b03a62" fill="none" stroke-width=".92" stroke-linecap="round">
+        <circle cy="-8" r="3.1"/><path d="M 0 -4 V 5 M -6 0 H 6 M 0 5 L -4.5 11 M 0 5 L 4.5 11"/>
+      </g>
+      <text x="252" y="149.8155" font-size="8.7234" text-anchor="middle" fill="#19232c">管理人员</text>
+    </g>
+  </g>
+</svg>

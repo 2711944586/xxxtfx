@@ -1,0 +1,1639 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 请以本文件为主文件，在工程根目录使用 XeLaTeX 编译。
+\RequirePackage{fix-cm}
+\documentclass[a4paper,10pt]{article}
+
+% 页面、字体与通用排版
+% 页面、字体与论文通用命令。正文与图中的汉字均由工程自带字体排印。
+\usepackage[no-math]{fontspec}
+\setmainfont{ReportSerif-Regular.otf}[Path=fonts/,BoldFont=ReportSerif-Bold.otf]
+\setsansfont{ReportSans-Regular.otf}[Path=fonts/,BoldFont=ReportSans-Bold.otf]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .65pt
+\newcommand{\HeadingFont}{\sffamily\bfseries}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=20mm,headheight=20pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,array,booktabs,tabularx,fancyhdr,needspace,titlesec,indentfirst,tikz}
+\usepackage[unicode,bookmarksnumbered,hidelinks]{hyperref}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\definecolor{ink}{HTML}{19232C}
+\definecolor{muted}{HTML}{475764}
+\definecolor{linegray}{HTML}{BBC4CA}
+\definecolor{panelgray}{HTML}{F4F6F7}
+\definecolor{panelrose}{HTML}{FAEFF3}
+\definecolor{rose}{HTML}{76324A}
+\definecolor{roseLine}{HTML}{B03A62}
+\setlength{\parindent}{21.2pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{7.5pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{目录}
+\raggedbottom
+
+\newcommand{\CourseName}{《信息系统分析与设计》课程论文}
+\newcommand{\SystemName}{摄影器材线上租赁信息系统}
+\providecommand{\DiagramDir}{figures/pdf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{11}\selectfont\color{muted}\CourseName}
+\fancyhead[R]{\fontsize{9}{11}\selectfont\color{muted}\SystemName}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height\headrulewidth\hfill}}
+\fancyfoot[C]{\fontsize{10}{12}\selectfont\color{muted}\thepage}
+
+
+\titleformat{\section}{\HeadingFont\fontsize{15}{20}\selectfont}{\thesection}{1em}{}
+\titleformat{\subsection}{\HeadingFont\fontsize{12.5}{17}\selectfont}{\thesubsection}{1em}{}
+\titlespacing{\section}{0pt}{11pt}{4pt}
+\titlespacing{\subsection}{0pt}{8pt}{3pt}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+% 统一排印段落标题、用例说明、状态描述和图表。
+\newcommand{\ReportLead}[1]{\par\noindent{\HeadingFont\fontsize{10.1}{14}\selectfont #1}\hspace{.75em}\ignorespaces}
+\newcommand{\CaseLabel}[1]{\par\Needspace{3\baselineskip}\addvspace{5pt}\noindent{\HeadingFont\fontsize{10.4}{14}\selectfont\color{rose}#1}\par}
+\newcommand{\CaseContinuation}[1]{\noindent{\HeadingFont\fontsize{12.5}{17}\selectfont #1}\par}
+\newcommand{\Step}[2]{\par\noindent\hangindent=19pt\hangafter=1\makebox[19pt][l]{\HeadingFont\color{rose}#1.}#2\par}
+
+\newcommand{\StateEntry}[2]{\par\noindent\hangindent=1em\hangafter=1{\HeadingFont #1}\enskip #2\par}
+
+\newcommand{\StateRow}[4]{%
+  \par\noindent\begin{minipage}[t]{.485\linewidth}\raggedright
+    {\HeadingFont #1}\enskip #2%
+  \end{minipage}\hfill\begin{minipage}[t]{.485\linewidth}\raggedright
+    {\HeadingFont #3}\enskip #4%
+  \end{minipage}\par}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\NewDocumentEnvironment{ReportTable}{m m m m m +b}{%
+  \par\addvspace{4pt}\noindent\begin{minipage}{\linewidth}
+    \refstepcounter{table}\label{#2}%
+    {\centering\color{black}\HeadingFont\fontsize{10}{14}\selectfont 表\,\thetable\quad #1\par}
+    \vspace{4pt}\fontsize{10.15}{14.5}\selectfont\setlength{\parskip}{0pt}%
+    \color{black}\arrayrulecolor{black}\renewcommand{\arraystretch}{1.13}%
+    \noindent\begin{tabularx}{\linewidth}{L{#3}Y}
+      \toprule\HeadingFont #4 & \HeadingFont #5\\\midrule
+      #6\bottomrule
+    \end{tabularx}\par
+  \end{minipage}\par
+}{}
+\newenvironment{ReportFigureBlock}{%
+  \par\noindent\begin{minipage}{\linewidth}%
+    \setlength{\parindent}{21.2pt}\setlength{\parskip}{3pt}%
+}{\end{minipage}\par}
+\newcommand{\ReportFigure}[4]{%
+  \par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}\centering
+    \refstepcounter{figure}\label{#2}%
+    \includegraphics[width=\linewidth,height=#4,keepaspectratio,pagebox=cropbox]{\DiagramDir/#1.pdf}\par
+    \vspace{3pt}{\HeadingFont\fontsize{9.8}{13.5}\selectfont 图\,\thefigure\quad #3\par}
+  \end{minipage}\par
+}
+
+\hypersetup{bookmarksdepth=3,pdftitle={摄影器材线上租赁信息系统},pdfauthor={庄颂、胡又仁、范俊凯},
+  pdfsubject={信息系统分析与设计课程论文},hidelinks,pageanchor=false}
+
+
+% 对象表、关系表和模型排版
+% 表内的用例编号可直接跳转至正文。
+\newcommand{\UseCase}[2]{\hyperref[sec:uc-#1]{\mbox{UC-#1\enspace #2}}}
+\newcommand{\UseCasePair}[2]{\hyperref[sec:uc-#1]{\ObjPair{UC-#1}{#2}}}
+\newcommand{\ObjPair}[2]{\shortstack[c]{\sffamily #1\\[2.4pt]%
+    \sffamily\fontsize{8.6}{11}\selectfont\color{black}#2}}
+\newcommand{\ClassEnd}[2]{\shortstack[c]{\sffamily\fontsize{8.8}{11}\selectfont #1\\[2.4pt]%
+    \sffamily\fontsize{8.6}{11}\selectfont\color{black}#2}}
+\newcommand{\ListCaption}[2]{%
+  \par\addvspace{3pt}\noindent\refstepcounter{table}\label{#1}%
+  {\centering\color{black}\HeadingFont\fontsize{10}{14}\selectfont 表\,\thetable\quad #2\par}\vspace{3pt}}
+\newcommand{\ModelTableSetup}{%
+  \setlength{\tabcolsep}{4pt}\setlength{\parskip}{0pt}%
+  \fontsize{9.6}{12.5}\selectfont\color{black}\arrayrulecolor{black}%
+  \setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}}
+\newcommand{\HeaderStrut}{\rule[-6pt]{0pt}{21pt}}
+\newcommand{\ObjectRow}[4]{%
+  \parbox[c][54pt][c]{46pt}{\centering #1} &
+  \parbox[c]{90pt}{\centering\sffamily\fontsize{9.2}{12}\selectfont\mbox{#2}} &
+  \parbox[c]{\dimexpr\linewidth-264pt\relax}{\raggedright #3} &
+  \parbox[c]{96pt}{\centering\fontsize{9.2}{12}\selectfont #4}\\}
+\newcommand{\RelationRow}[5]{%
+  \parbox[c][38pt][c]{65pt}{\centering #1} &
+  \parbox[c]{52pt}{\centering #2} &
+  \parbox[c]{65pt}{\centering #3} &
+  \parbox[c]{\dimexpr\linewidth-277pt\relax}{\raggedright #4} &
+  \parbox[c]{55pt}{\centering #5}\\}
+\newenvironment{ObjectList}{%
+  \par\begingroup\ModelTableSetup
+  \noindent\begin{tabular}{cclc}
+  \toprule
+  \HeadingFont\HeaderStrut 对象类型 & \HeadingFont 对象标识 &
+  \HeadingFont 对象说明 & \HeadingFont 主要用例\\\midrule
+}{\bottomrule\end{tabular}\par\endgroup}
+\newenvironment{RelationList}{%
+  \par\begingroup\ModelTableSetup
+  \noindent\begin{tabular}{ccclc}
+  \toprule
+  \HeadingFont\HeaderStrut 关联类一 & \HeadingFont 关联名称 &
+  \HeadingFont 关联类二 & \HeadingFont 对象图中的联系 & \HeadingFont 对应用例\\\midrule
+}{\bottomrule\end{tabular}\par\endgroup}
+
+
+\begin{document}
+\color{ink}\fontsize{10.6}{16}\selectfont
+
+% 封面
+\thispagestyle{empty}
+\vspace*{\fill}
+{\centering
+  \setlength{\parskip}{0pt}
+  \includegraphics[width=26mm]{figures/cover/neu-brand.png}\par
+  \vspace{11mm}
+  {\HeadingFont\fontsize{13}{19}\selectfont \CourseName\par}
+  \vspace{4mm}
+  {\rmfamily\bfseries\fontsize{28}{37}\selectfont\SystemName\par}
+  \vspace{3mm}
+  {\color{roseLine}\rule{18mm}{1.3pt}\par}
+  \vspace{16mm}
+  {\fontsize{11.5}{16}\selectfont\color{black}\arrayrulecolor{black}\renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{*{2}{>{\centering\arraybackslash}p{43mm}}}
+    \toprule\HeadingFont 姓名 & \HeadingFont 班级\\\midrule
+    庄颂 & 信息2402班\\
+    胡又仁 & 信息2401班\\
+    范俊凯 & 信息2401班\\
+    \bottomrule
+  \end{tabular}\par}
+}
+\vspace*{\fill}
+
+
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\pdfbookmark[1]{目录}{contents}
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\clearpage
+\pagenumbering{arabic}
+
+% 摘要与引言
+\begin{center}
+  {\rmfamily\bfseries\fontsize{20}{28}\selectfont \SystemName 的分析与设计\par}
+\end{center}
+
+\ReportLead{摘要} 本文针对摄影器材租赁中型号选择与实物调度相分离、交接验收记录难以贯通以及费用依据不易追溯等问题，对系统开展需求分析和业务建模。系统围绕推广、选租与预约、交付与在租管理、归还与租后服务、运营管理四个功能域，识别十二项核心用例及顾客、运营人员、客服和管理人员的职责，并采用统一建模语言（UML）描述关键交互、业务实体、状态及其关联。设计将实物编号贯穿预约、档期占用、交付清单和验收记录，分别记载顾客交还与门店返库时间，并以订单采用的报价版本和交易流水支撑结算核对。以包含同型号换件、续租及押金退还的示例订单为线索，可逐项核验器材占用、计租时长和结算金额间的一致关系。
+
+\ReportLead{关键词} 摄影器材租赁，档期管理，统一建模语言，对象图，费用结算
+
+\section{引言}
+
+摄影器材租赁通常按型号展示器材，门店则须按实物编号管理库存与交付，两种管理粒度须在预约过程中准确衔接。以镜头租赁为例，顾客需要依据机身卡口选择镜头及转接环，门店在确认租赁方案时，还需检查整套器材的规格适配情况和每件实物在目标时段的可用状态。若门店只有两支同型号镜头，其中一支仍在出租，另一支虽然已返库但尚未完成验收，则该型号在此时段仍不能用于新的预约。因而，只查询型号库存数量不足以保证预约可履行，系统还需要结合实物状态、档期和验收进度进行核对。
+
+订单租期记录约定的使用和交还时间，器材档期还需覆盖租前备货、交还后运输及返店验收等实际占用环节。因此，两笔订单的约定租期即使互不重叠，交接和验收安排仍可能造成实物档期冲突。当器材逾期返还、故障停用或验收未通过时，客服可依据实物编号与占用时段查明受影响的订单，再与运营人员核实适用的替代器材，并与顾客协商可履行的方案。系统分别记录原预约、变更申请和异常处置依据，以便追踪安排调整的范围及结果。
+
+顾客实际交还时间、器材返库时间和验收完成时间表示三个不同的业务节点。订单费用根据租赁约定和顾客交还记录核算，门店在器材返库后再由运营人员按交付清单比对既有瑕疵、缺件及新增损伤，并根据验收结果更新实物状态。结算时，系统沿用订单所引用的报价版本，以订单、验收记录及已核实的交易流水为各项金额的核对依据，并将押金退款与原支付交易关联。
+
+第~\ref{sec:objects}~节以一笔发生同型号换件并续租一天的示例订单贯穿对象建模。下文据此核对预约占用、实物交付、返还验收与交易结算之间的关联，说明设计如何以同一订单和实物编号串联关键业务记录。
+
+\clearpage
+
+% 业务需求
+\section{业务需求分析}
+
+\subsection{参与角色与职责}
+
+顾客选择器材组合、租期和取还方式，可自行办理预约与订单变更，也可授权运营人员代办。运营人员围绕实物编号执行备货、交接和验收，系统分别记录订单的约定租期、实际签收与交还时间，以及配送、取回和门店交接任务的处理进度。通过区分订单时间与器材占用时间，系统可以呈现顾客租用过程和门店调度过程的差异。
+
+履约异常与费用争议由客服受理。交接受阻或器材不可用时，客服核对受影响的订单及档期，再由运营人员确认替代器材的规格、状态和可用时段。涉及特殊减免的方案须由管理人员审批。费用发生争议时，客服将原报价、交还时间、交付清单和验收记录与争议项目逐项核对，未能解决的异议再提交管理人员复核。表~\ref{tab:roles}~汇总了四类参与角色及其职责范围。
+
+\begin{ReportTable}{系统参与角色及职责}{tab:roles}{26mm}{角色}{主要职责}
+  顾客 & 选择器材，确认费用并付款，签收和归还器材，申请订单变更或提出费用异议。 \\
+  运营人员 & 配置推广活动，维护器材档案，按授权代办预约及变更，登记备货、交接和验收结果，核实替代器材。 \\
+  客服 & 受理履约异常和费用异议，协调替代方案，记录初核依据与处理结果。 \\
+  管理人员 & 审核活动，发布报价，审批特殊减免，复核费用异议，查阅经营报表。 \\
+\end{ReportTable}
+
+\subsection{系统目标}
+
+系统需要确保确认预约时的业务条件能够由实际库存与交易记录支持。为此，每笔订单保留所选实物编号、租期、取还安排及报价版本，系统按照包含备货、运输和验收的占用时段检查冲突，同一实物的重叠档期不得同时分配给两笔有效预约。改期或续租采用先核验新方案、再完成变更的处理顺序，变更生效前原预约持续有效，若新时段预留、差额确认或其他变更条件未满足，系统仅释放该次申请新增的预留，原订单继续依照原约定履行。
+
+结算单中的费用项目须能回溯至对应业务记录。租金依据订单采用的报价版本及租赁约定核定，缺件和损伤扣款依据实际交付清单、既有瑕疵记录及返库验收结果核对，押金收退则关联原支付交易。经营报表依照交易类别分别列示租金、补款、退款和押金收支，同时保留各项记录对应的订单号与交易号，方便对照汇总数据与交易明细。
+
+推广成效按照有效访问记录与已确认订单统计，每笔订单按订单号去重。顾客因缺货改租其他型号时，只有经顾客确认的需求登记计入原选型号的缺货需求，成交订单则归入实际租用型号。该统计口径将访问、需求和交易分别关联至对应记录，避免不同业务阶段的数量相互替代。
+
+\clearpage
+\subsection{核心业务流程}
+
+\begin{ReportFigureBlock}
+图~\ref{fig:rental-flow}~概括了租赁业务的四个环节及相应记录。顾客通过活动链接或普通入口选租器材，系统核对型号、接口、配件及可用时段。顾客提交预约后，系统复核整套器材的档期与取还安排，临时预留相应实物。付款核实且预留有效时，系统确认预约并生成备货任务。交付时，系统根据逐件签收结果判定是否起租。
+
+\ReportFigure{rental_service_flow}{fig:rental-flow}{租赁业务流程与交接记录}{63mm}
+\end{ReportFigureBlock}
+
+顾客分批归还器材时，运营人员按批次登记实收明细，未还器材继续占用档期。器材收齐后，运营人员对照交付清单记录配件缺失、外观损伤和功能检测结果。系统据此生成结算明细。顾客确认费用后，门店办理补款或退款。费用异议已解决且款项核实后，订单转为“已完成”，顾客可对实际租用的器材作出评价。
+
+
+% 功能划分
+\subsection{功能划分}
+
+系统将十二个用例归并为四个彼此衔接的功能域，见表~\ref{tab:domains}。顾客完成选租后，系统依据器材型号、租期和服务条件查询适用报价及实物档期，预约确认后，订单保留下单时采用的报价版本，使后续调价不改变已确认订单的计价依据。交付与变更按实物编号更新清单及占用记录，归还验收完成后，系统依据交付和验收记录核定扣款并办理收退款。经营管理据此按活动来源、订单、交易流水和档期记录汇总访问、收支及器材利用情况。
+
+\begin{ReportTable}{功能域与用例}{tab:domains}{33mm}{功能域}{用例}
+  推广与预约 & \UseCase{001}{推广触达}，\UseCase{002}{租赁方案}，\UseCase{003}{预约} \\
+  交付与在租管理 & \UseCase{004}{交付}，\UseCase{005}{订单变更}，\UseCase{006}{异常履约方案} \\
+  归还与租后服务 & \UseCase{007}{归还验收}，\UseCase{008}{付款}，\UseCase{009}{租后评价} \\
+  运营管理 & \UseCase{010}{器材档案}，\UseCase{011}{动态定价}，\UseCase{012}{经营报表} \\
+\end{ReportTable}
+
+
+% 系统分析与建模方法
+\clearpage
+\section{系统分析与建模方法}
+
+\subsection{用例模型}
+
+\begin{ReportFigureBlock}
+图~\ref{fig:overview}~展示四类参与者与十二个用例之间的职责对应关系。顾客参与选租、预约、收还交接、付款确认和租后评价，运营人员可依授权代办预约与订单变更，并承担备货、交付、验收和器材档案维护。客服负责协调履约异常、处理付款异议并登记初核结果，管理人员审核推广活动、发布动态定价版本、审批特殊减免、复核未解决的费用异议并查阅经营报表。按此职责划分，订单操作、实物调度、异常处理与收支核对均对应到明确的经办角色。
+
+\ReportFigure{usecase_overview}{fig:overview}{摄影器材线上租赁信息系统用例图（按功能域）}{112mm}
+\end{ReportFigureBlock}
+
+在付款用例中，顾客对费用提出异议，客服依据原报价和验收记录初核，仍有争议的项目由管理人员复核。图~\ref{fig:uc-008-sequence}~给出了费用确认与收退款的顺序。异议处理期间，订单保持“待结算”，结算记录的状态变化见图~\ref{fig:settlement_state}。
+
+\clearpage
+
+\subsection{分析对象及职责}\label{sec:analysis-objects}
+
+系统按边界、控制和实体（BCE）划分对象职责。以预约付款为例，订单界面向顾客展示付款期限，预约控制器根据支付渠道返回的结果核对金额，并检查器材的预留状态。订单记录预约和履约状态，交易流水记录支付结果。
+
+\begin{ReportTable}{边界对象}{tab:boundaries}{43mm}{对象}{职责}
+  活动管理界面 & 维护及审核活动 \\
+  活动落地页 & 展示推广器材及入口 \\
+  选租界面 & 筛选器材及比较价格 \\
+  订单界面 & 预约、变更及归还 \\
+  运营终端 & 备货、交接、签收与验收 \\
+  异常待办界面 & 接收客服受理的异常并处理受影响订单 \\
+  档案维护界面 & 维护器材档案 \\
+  报价管理界面 & 维护报价 \\
+  报表界面 & 查询经营报表 \\
+  评价界面 & 提交及修改评价 \\
+  结算界面 & 核对费用、登记费用异议及办理收退款 \\
+\end{ReportTable}
+
+\begin{ReportTable}{控制对象}{tab:controllers}{43mm}{对象}{职责}
+  活动控制器 & 检查活动及审核结果 \\
+  方案控制器 & 查询适配器材、档期和价格 \\
+  预约控制器 & 预留器材并确认预约 \\
+  交付控制器 & 核对交付清单及签收 \\
+  变更控制器 & 核对改期、续租及取消 \\
+  异常协调控制器 & 查找受影响订单并处理替代方案 \\
+  归还控制器 & 登记归还及验收 \\
+  结算控制器 & 计算费用、处理异议及交易 \\
+  评价控制器 & 检查评价资格并统计评价 \\
+  档案控制器 & 维护实物档案和状态 \\
+  报价控制器 & 检查并发布报价 \\
+  统计控制器 & 统计订单、费用及器材使用 \\
+\end{ReportTable}
+
+\clearpage
+\CaseContinuation{分析对象及职责}
+
+\begin{ReportTable}{实体对象及主要数据}{tab:entities}{43mm}{实体对象}{主要数据}
+  活动版本 & 活动素材、渠道、有效期、审核状态 \\
+  访问记录 & 渠道、活动版本、访问时间 \\
+  型号/实物档案 & 型号规格、接口、实物编号、配件、瑕疵、状态 \\
+  报价版本 & 租金、押金、服务费、适用条件、生效日期 \\
+  档期占用 & 器材预留、出租及维修时间 \\
+  订单 & 状态、租期、报价版本、活动来源 \\
+  变更申请 & 原安排、拟变更时段、新增预留、费用差额、处理结果 \\
+  履约异常待办 & 受影响订单、替代方案、客服经办、审批与顾客确认记录 \\
+  交易流水 & 交易号、金额、状态、处理时间 \\
+  交付清单 & 交付明细、签收项、异常项、经办人 \\
+  任务 & 备货、配送、取回任务 \\
+  归还/验收记录 & 实际交还时间、收件明细、验收结果 \\
+  结算单 & 费用、押金、扣款、应退或待补金额 \\
+  费用异议记录 & 争议费用项、验收依据、客服初核及复核结果 \\
+  评价 & 订单明细、拍摄用途、适用程度 \\
+  需求登记 & 原选型号、时段及后续选择 \\
+\end{ReportTable}
+
+\subsection{交互图、对象图与类图的表示方法}
+
+顺序图按时间顺序表示对象间的消息传递。实线箭头表示调用，虚线箭头表示返回，生命线上的矩形条表示对象处理消息的时段。协作图标明对象间的通信关系，沿用顺序图的消息编号。编号对应各用例的基本路径与分支条件。
+
+对象图用矩形表示角色和业务实体的具体实例。带下划线的标题由实例名和类名组成，二者以冒号分隔。横线下方列出该实例的属性值，实线标明实例间的联系。类图将同类对象共有的属性和操作归入类，并在关联两端标出数量范围。
+
+订单状态、器材状态和档期占用分别反映整笔订单的履约进度、单件器材的状况及其在指定时段的可用性。多件器材分批验收时，验收合格的单件可恢复“可租”状态，整笔订单仍可能处于“待验收”状态。新预约还需核对该实物在所选时段内的占用记录。
+
+\clearpage
+
+% 租赁订单状态
+\subsection{租赁订单状态}\label{sec:order-states}
+
+\begin{ReportFigureBlock}
+\ReportLead{初始状态} 系统临时预留整套器材并创建订单，订单初始状态为“待支付”。\par
+\ReportLead{状态描述}\par
+\StateRow{待支付}{器材已临时预留，等待付款。}{已确认待备货}{款项与预留均已核实。}
+\StateRow{待交付}{器材已备齐，待交接与签收。}{租用中}{顾客已签收并起租。}
+\StateRow{待归还}{租期已满，器材尚未收齐。}{待验收}{器材已收齐，等待验机和异常核查。}
+\StateRow{待结算}{验收结束，待核定费用并结清款项。}{已完成}{异议已解决，费用已结清。}
+\StateRow{已关闭}{付款超时，临时预留已释放。}{已取消}{交付前按约取消，相关任务已撤销。}
+\ReportLead{转换条件}\par
+\StateEntry{（1）}{支付确认且预留有效时，订单转为“已确认待备货”。备货完成后转为“待交付”。顾客签收并满足起租条件后转为“租用中”。}
+\StateEntry{（2）}{租期届满后，订单转为“待归还”，器材收齐后转为“待验收”。顾客提前归还全部器材时，订单由“租用中”直接转为“待验收”。}
+\StateEntry{（3）}{验收完成且待还项均已处理时，订单转为“待结算”。顾客确认明细、费用异议解决且款项核实后，订单转为“已完成”。}
+\StateEntry{（4）}{超过付款期限仍未确认支付时，系统关闭订单并释放预留。交付前按约取消订单时，订单转为“已取消”，系统撤销相关任务。}
+\StateEntry{（5）}{改期或续租生效后，系统更新租期。同档换件后，系统更新交付清单。退款记录关联原交易，费用异议处理期间订单保持“待结算”。}
+
+
+\ReportFigure{order_state_machine}{fig:order_state_machine}{租赁订单 UML 状态图}{112mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+% 用例分析与交互设计
+\section{用例分析与交互设计}\label{sec:case-analysis}
+
+\subsection{推广触达（UC-001）}\label{sec:uc-001}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-001 用例说明}{tab:uc-001-description}{25mm}{项目}{内容}
+  用例描述 & 门店按拍摄场景发布推广活动，记录顾客访问渠道及对应的活动版本。 \\
+  参与者 & 顾客、运营人员、管理人员 \\
+  前置条件 & 运营人员已登录，活动素材、展示器材和投放时段已确定。 \\
+  后置条件 & 审核通过的活动在有效期内展示，关联订单保留活动来源。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{运营人员填写活动名称、素材、渠道、展示器材和起止时间。}
+
+\Step{2}{系统校验资料完整性、链接有效性和起止日期，保存待审核的活动版本。}
+
+\Step{3}{管理人员审核活动内容，审核通过后发布。}
+
+\Step{4}{顾客访问有效链接后，系统记录渠道和活动版本，并显示选租页面（\mbox{UC-002}）。}
+
+\ReportLead{扩展点} 2a 资料缺失、链接失效或器材下架时，系统提示运营人员修改。3a 审核未通过时，系统记录驳回原因，运营人员修改后重新提交。4a 活动到期或下线后，原链接转至普通选租入口。
+
+\ReportLead{变异点} 顾客可通过普通入口直接选租。一次选租涉及多次活动访问时，订单来源以最后一次有效活动访问为准。
+
+\ReportLead{补充说明} 系统保存活动版本及审核记录。访问活动页面不产生器材预留，价格和档期以选租时的查询及预约时的复核结果为准。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+运营人员提交活动资料，活动控制器校验后保存待审核版本。管理人员审核通过后，系统发布该版本。顾客在有效期内访问活动链接时，系统记录来源并显示选租页面。
+
+\ReportFigure{uc-001-sequence}{fig:uc-001-sequence}{UC-001 推广触达顺序图}{87mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{推广触达（UC-001）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 参与者包括运营人员、管理人员和顾客。系统对象包括活动管理界面、活动落地页、活动控制器、活动版本和访问记录。
+
+\ReportLead{关联} 运营人员和管理人员分别通过活动管理界面提交、审核活动。活动控制器维护活动版本，并根据活动落地页的访问请求核验有效期。
+
+\ReportLead{交互流程} 每条有效访问记录均关联访问时生效的活动版本和投放渠道。活动内容更新后，既有访问记录仍指向原版本，订单据此确定推广来源。
+
+\ReportFigure{uc-001-collaboration}{fig:uc-001-collaboration}{UC-001 推广触达协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{推广触达（UC-001）}
+
+\CaseLabel{条件与替代流程}
+
+消息 1–7 涵盖活动设置、审核和发布。审核未通过的版本退回修改。消息 8–11 对应顾客访问，失效链接转至普通选租入口。
+
+\begin{ReportTable}{UC-001 基本路径与图中消息}{tab:uc-001-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–2 \\
+  2 & 3–4 \\
+  3 & 5–7 \\
+  4 & 8–11 \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{租赁方案（UC-002）}\label{sec:uc-002}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-002 用例说明}{tab:uc-002-description}{25mm}{项目}{内容}
+  用例描述 & 按用途、预算和租期比较可租器材及费用。 \\
+  参与者 & 顾客 \\
+  前置条件 & 器材规格、当前报价和可租时间可查询。 \\
+  后置条件 & 选定的组合、租期和取还方式用于预约（\mbox{UC-003}），缺货时可登记需求。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{顾客填写用途、租期、预算、自带器材和取还方式，或直接查询型号。}
+
+\Step{2}{系统核对器材接口和配件的适配性，逐件查询可租时段并检查交付条件。}
+
+\Step{3}{系统展示可选组合、推荐理由、租金、选配费、配送费及可退押金。}
+
+\Step{4}{顾客比较各方案及费用，选定器材组合后进入预约环节。}
+
+\ReportLead{扩展点} 2a 查询条件不全时，系统提示补充。缺货时，顾客可调整租期、更换型号或登记需求。3a 同类评价较少时，系统依据器材规格推荐，并列明评价数量。
+
+\ReportLead{变异点} 顾客从活动链接选租时，系统按现行报价和档期展示活动器材。
+
+\ReportLead{补充说明} 缺货统计以顾客确认的需求登记为依据。方案查询不产生档期预留。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+顾客提交拍摄用途、预算及租期后，方案控制器依次核对器材适配性、可用档期与报价，生成候选组合及费用明细。顾客可在缺货时登记需求，或选定可租的组合进入预约。
+
+\ReportFigure{uc-002-sequence}{fig:uc-002-sequence}{UC-002 租赁方案顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{租赁方案（UC-002）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 顾客、选租界面、方案控制器、型号/实物档案、档期占用、报价版本、需求登记。
+
+\ReportLead{关联} 选租界面接收顾客的查询条件。方案控制器从型号与实物档案读取规格，结合档期占用及报价版本生成方案。需求登记记录原选型号和所需时段。
+
+\ReportLead{交互流程} 方案控制器仅对接口适配、配件齐全且档期可用的组合计算费用。无符合条件的组合时，顾客可调整查询条件。缺货统计以顾客确认的型号和时段为准。
+
+\ReportFigure{uc-002-collaboration}{fig:uc-002-collaboration}{UC-002 租赁方案协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{租赁方案（UC-002）}
+
+\CaseLabel{条件与替代流程}
+
+顾客同意登记缺货需求时，系统执行消息 8、8a 和 9。消息 10–11 对应方案选定与预约。
+
+\begin{ReportTable}{UC-002 基本路径与图中消息}{tab:uc-002-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–2 \\
+  2 & 3–4 \\
+  3 & 5–7 \\
+  4 & 10–11 \\
+  条件操作 & 8、8a、9 \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{预约（UC-003）}\label{sec:uc-003}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-003 用例说明}{tab:uc-003-description}{25mm}{项目}{内容}
+  用例描述 & 顾客确认器材、租期、取还方式和费用。系统核实付款及预留状态后确认预约。 \\
+  参与者 & 顾客、运营人员 \\
+  前置条件 & 器材组合已确定，顾客身份及交付信息可核实，取机或配送时段可用。 \\
+  后置条件 & 付款和预留核实后，订单转为“已确认待备货”。付款超时则关闭订单。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{顾客核对租期、器材清单、租金、押金、配送费及取消规则。}
+
+\Step{2}{系统复核备货和取还时间，预留整套器材，创建“待支付”订单并显示付款期限。}
+
+\Step{3}{顾客确认费用并付款，系统记录交易号、金额、状态和时间。}
+
+\Step{4}{系统核实到账金额和预留状态，确认预约，生成备货任务并通知顾客。}
+
+\ReportLead{扩展点} 2a 器材或时段冲突时，顾客重新选租。3a 支付结果未知或金额不符时，系统核对原交易。确认未付款后，顾客可在期限内重新支付。超时未确认付款时，系统关闭订单并释放预留。4a 关闭后到账的款项按原交易退回，系统通知顾客。
+
+\ReportLead{变异点} 顾客可授权运营人员代办预约，系统记录经办人。到店自取订单按所选服务计费。
+
+\ReportLead{补充说明} 订单保留原报价及活动来源。相同交易号仅登记一次，备货任务按订单生成一次。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+顾客或经授权的运营人员提交预约后，预约控制器复核档期并预留器材，订单记录报价及付款期限。控制器核实到账金额和预留状态后，确认订单并生成备货任务。
+
+\ReportFigure{uc-003-sequence}{fig:uc-003-sequence}{UC-003 预约顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{预约（UC-003）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 顾客、运营人员、订单界面、预约控制器、档期占用、订单、支付渠道、交易流水、任务。
+
+\ReportLead{关联} 订单界面展示器材清单及付款信息。预约控制器依据档期占用记录预留器材，将支付渠道返回的结果写入交易流水，并在预约确认后创建备货任务。
+
+\ReportLead{交互流程} 预约确认取决于付款期限、到账金额和预留状态。订单超时关闭后收到支付成功通知时，系统按原交易退款，订单保持关闭。已释放的档期可供其他订单预约。
+
+\ReportFigure{uc-003-collaboration}{fig:uc-003-collaboration}{UC-003 预约协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{预约（UC-003）}
+
+\CaseLabel{条件与替代流程}
+
+授权代办对应消息 1a。消息 8–9 用于核对交易，付款核实且预留有效后执行消息 10–13。超时未确认付款时，系统关闭订单并释放预留。关闭后到账的款项按原交易退回。
+
+\begin{ReportTable}{UC-003 基本路径与图中消息}{tab:uc-003-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1（代办时为 1a） \\
+  2 & 2–5 \\
+  3 & 6–9 \\
+  4 & 10–13 \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{交付（UC-004）}\label{sec:uc-004}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-004 用例说明}{tab:uc-004-description}{25mm}{项目}{内容}
+  用例描述 & 门店依据已确认的订单备货，登记实际交付内容与顾客签收结果。 \\
+  参与者 & 顾客、运营人员 \\
+  前置条件 & 订单处于“已确认待备货”状态，器材及取机或配送时间已确定。 \\
+  后置条件 & 系统保存清单及签收记录。签收符合起租条件后，订单转为“租用中”。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{运营人员扫描实物编号，清点配件，登记原有瑕疵，必要时附照片作为归还验收依据。}
+
+\Step{2}{系统核对预留编号，保存清单，生成配送任务或自取凭证。订单转为“待交付”。}
+
+\Step{3}{配送时，运营人员登记出库和送达时间。到店自取时，运营人员核验凭证并登记交接。}
+
+\Step{4}{顾客逐件核对并签收。系统记录签收时间、经办人和异常项目，依据签收结果判定是否起租。}
+
+\ReportLead{扩展点} 2a 编号不符时暂停出库，换件或改期由 \mbox{UC-006} 协调。3a 无法交接时，运营人员记录原因并联系顾客，涉及订单变更时转入 \mbox{UC-005}。4a 缺件、错件或损伤按明细登记，补送或更换后重新签收。关键器材未交付或顾客拒收时，订单保持“待交付”。
+
+\ReportLead{变异点} 顾客授权代收时，核验代收凭证并记录实际签收人与交接时间。
+
+\ReportLead{补充说明} 系统分别记录出库、送达和签收时间。租期届满后，订单转为“待归还”。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+运营人员通过运营终端提交装箱记录，交付控制器核对实物编号与预留记录，生成交付清单。顾客逐件签收后，控制器据此更新订单状态。该清单同时作为归还验收的依据。
+
+\ReportFigure{uc-004-sequence}{fig:uc-004-sequence}{UC-004 交付顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{交付（UC-004）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 顾客、运营人员、运营终端、交付控制器、档期占用、交付清单、订单。
+
+\ReportLead{关联} 运营终端接收备货、交接和签收信息。交付控制器根据档期占用记录核对实物编号，将交付清单及签收结果关联至订单。
+
+\ReportLead{交互流程} 出库记录反映器材离店时间，签收记录反映顾客实际接收的器材及时间。错件、缺件或拒收均按明细登记实物编号和经办人。签收未满足起租条件时，订单保持“待交付”。
+
+\ReportFigure{uc-004-collaboration}{fig:uc-004-collaboration}{UC-004 交付协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{交付（UC-004）}
+
+\CaseLabel{条件与替代流程}
+
+配送交接对应消息 6–7。到店自取时，运营人员核验取机凭证并登记现场交接。授权代收时，系统记录实际签收人。签收符合起租条件后执行消息 11。
+
+\begin{ReportTable}{UC-004 基本路径与图中消息}{tab:uc-004-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1 \\
+  2 & 2–5 \\
+  3 & 6–7 \\
+  4 & 8–11 \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{订单变更（UC-005）}\label{sec:uc-005}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-005 用例说明}{tab:uc-005-description}{25mm}{项目}{内容}
+  用例描述 & 顾客申请改期、续租或取消订单，系统核定档期和费用变化。 \\
+  参与者 & 顾客、运营人员 \\
+  前置条件 & 申请人为订单承租人或经其授权的运营人员，申请事项符合租赁约定。 \\
+  后置条件 & 变更生效后，订单、档期及交接任务同步更新。订单取消与退款进度分别记录。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{顾客从原订单申请改期、续租或取消。}
+
+\Step{2}{系统根据新租期核对备货、取还和验机所需的时段，列明新的安排与费用差额。}
+
+\Step{3}{顾客确认后，系统预留新增时段或器材。涉及补款时，顾客支付差额，系统核实到账情况。}
+
+\Step{4}{系统核实档期与款项，更新订单及任务，释放被替换的预留，单独记录差额退款进度。}
+
+\ReportLead{扩展点} 2a 新档期冲突时说明原因，原预约保留。3a 预留失败或逾期未确认、未补款时，系统关闭申请并释放新增预留。4a 方案失效或更新失败时，原安排不变，差额原路退回。
+
+\ReportLead{变异点} 交付前符合取消条件时，系统核算应退金额。顾客确认取消后，订单转为“已取消”，系统撤销未执行的任务并释放档期。退款记录关联原交易。顾客可授权运营人员代办。
+
+\ReportLead{补充说明} 变更生效前，原预约保持有效。变更记录包括原安排、新安排、经办人和费用差额。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+变更控制器按原订单核对新租期与可用档期，并计算差额。顾客确认方案后，系统预留新增时段或器材，核实应补款项。订单和交接任务更新完成后，系统释放被替换的预留。
+
+\ReportFigure{uc-005-sequence}{fig:uc-005-sequence}{UC-005 订单变更顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{订单变更（UC-005）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 顾客、运营人员、订单界面、变更控制器、订单、档期占用、支付渠道、交易流水、任务。
+
+\ReportLead{关联} 变更控制器依据订单和档期占用记录核对新方案，依据支付渠道返回的交易结果登记差额。交接任务记录变更后的时间和器材。
+
+\ReportLead{交互流程} 续租时，系统保留原预约，另行预留延长的时段。若补款超时或新档期失效，系统仅释放此次申请新增的预留，原订单仍按约定时间履行。
+
+\ReportFigure{uc-005-collaboration}{fig:uc-005-collaboration}{UC-005 订单变更协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{订单变更（UC-005）}
+
+\CaseLabel{条件与替代流程}
+
+授权代办对应消息 1a，需补款的变更涉及消息 8–10。取消订单时，系统核算应退金额，顾客确认后，系统更新订单、撤销未执行的任务并释放档期。
+
+\begin{ReportTable}{UC-005 基本路径与图中消息}{tab:uc-005-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–2（代办时为 1a、2） \\
+  2 & 3–5 \\
+  3 & 6–10 \\
+  4 & 11–13 \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{异常履约方案（UC-006）}\label{sec:uc-006}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-006 用例说明}{tab:uc-006-description}{25mm}{项目}{内容}
+  用例描述 & 门店为受器材逾期归还、故障或交付延误影响的订单拟定履约方案。 \\
+  参与者 & 顾客、运营人员、客服、管理人员 \\
+  前置条件 & 系统已记录器材异常并生成待办，客服负责受理。 \\
+  后置条件 & 已生效的方案记入订单及任务，未解决的异常保留在待办中。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{客服受理异常待办，系统按器材编号和预计恢复时间查找受影响的订单。}
+
+\Step{2}{客服核实归还或维修进度，运营人员核对替代器材的规格、接口及整个租期内的可用档期。}
+
+\Step{3}{客服说明原因、方案、差额及答复期限。特殊减免由客服提交管理人员审批。}
+
+\Step{4}{系统在顾客确认后复核档期。同档无差价换件更新清单和任务，其余变更转入 \mbox{UC-005}。}
+
+\ReportLead{扩展点} 2a 无合适的替代器材时，客服提供改期或取消方案。4a 顾客尚未确认或档期复核未通过时，系统保留原预约和异常待办。
+
+\ReportLead{变异点} 顾客已按约交还、器材返店延误时，原订单按租赁约定和实际交还时间计费。客服另行协调受影响的后续预约。
+
+\ReportLead{补充说明} 客服仅向相关顾客提供履约所需信息。故障器材维修并复检合格后恢复出租。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+客服受理异常后，异常协调控制器依据实物编号和预计恢复时间定位受影响的订单。运营人员核实替代器材，管理人员审批特殊减免。顾客确认方案后，系统复核档期，办理换件或订单变更。
+
+\ReportFigure{uc-006-sequence}{fig:uc-006-sequence}{UC-006 异常履约方案顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{异常履约方案（UC-006）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 客服、异常待办界面、异常协调控制器、订单、档期占用、型号/实物档案、运营人员、管理人员、顾客。
+
+\ReportLead{关联} 客服、运营人员和管理人员通过异常待办界面处理同一异常。异常协调控制器关联订单、档期占用及器材档案。客服负责与顾客确认方案。
+
+\ReportLead{交互流程} 替代器材须满足原订单的接口、配件及档期要求。顾客确认方案后，系统再次核对替代器材的可用时段。若档期已被占用，客服重新拟定方案，原预约和异常待办继续保留。
+
+\ReportFigure{uc-006-collaboration}{fig:uc-006-collaboration}{UC-006 异常履约方案协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{异常履约方案（UC-006）}
+
+\CaseLabel{条件与替代流程}
+
+消息 1–7 涵盖异常受理和替代器材核查。特殊减免由管理人员审批（消息 8）。档期复核通过后（消息 13），同档且无差价的换件更新清单和任务（消息 13a）。改期、取消或涉及差价的方案转入 \mbox{UC-005}。
+
+\begin{ReportTable}{UC-006 基本路径与图中消息}{tab:uc-006-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–4 \\
+  2 & 5–7 \\
+  3 & 8–9 \\
+  4 & 10–13a \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{归还验收（UC-007）}\label{sec:uc-007}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-007 用例说明}{tab:uc-007-description}{25mm}{项目}{内容}
+  用例描述 & 逐件登记归还情况，检查器材并更新可租状态。 \\
+  参与者 & 顾客、运营人员 \\
+  前置条件 & 订单处于“租用中”或“待归还”状态，系统保留原交付清单及租赁约定。 \\
+  后置条件 & 收齐后进入“待验收”，验收及待还项处理完毕后转入结算（\mbox{UC-008}）。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{顾客选定待还器材，预约上门取回或到店归还的时间。}
+
+\Step{2}{系统核对方式和时间，生成取回任务或到店待收记录。}
+
+\Step{3}{运营人员逐件登记实收器材，按归还方式记录顾客交还、上门取件、门店收件及返库时间。}
+
+\Step{4}{器材收齐后，订单转为“待验收”，提前归还适用同一规则。运营人员核对数量，检查外观和功能，逐件保存验收结果。}
+
+\Step{5}{单件器材验收合格后恢复可租。验收及待还事项全部处理完毕后，订单转为“待结算”。}
+
+\ReportLead{扩展点} 2a 取回时段不可用时重新选择。3a 分批归还时保留未还明细。4a 缺件或损伤须记录原状、位置及依据，补还或确认处理后关闭该项。费用异议转入 \mbox{UC-008}。
+
+\ReportLead{变异点} 到店自还时由运营人员登记实际交接时间，生成逐件待验收记录。
+
+\ReportLead{补充说明} 计租截止时间以约定和交还记录为准。返库验机仍占用档期，异常器材转为“待检”。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+顾客预约上门取回后，归还控制器生成取回任务。运营人员记录交还和返库时间，按交付清单逐件验收。控制器依据单件验收结果更新器材状态，依据全部明细的处理结果更新订单。
+
+\ReportFigure{uc-007-sequence}{fig:uc-007-sequence}{UC-007 归还验收顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{归还验收（UC-007）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 参与者包括顾客和运营人员。系统对象包括订单界面、运营终端、归还控制器、任务、归还/验收记录、档期占用和订单。
+
+\ReportLead{关联} 订单界面接收归还预约，运营终端记录交接和验收结果。归还控制器按实物编号更新归还与验收记录、档期占用及订单状态。
+
+\ReportLead{交互流程} 顾客交还时间用于核定计租截止时间，门店收件时间记录器材返库进度，验收结果决定器材能否恢复可租。分批归还时，未还器材继续占用档期，已收器材逐件登记验收结果。
+
+\ReportFigure{uc-007-collaboration}{fig:uc-007-collaboration}{UC-007 归还验收协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{归还验收（UC-007）}
+
+\CaseLabel{条件与替代流程}
+
+到店归还时，消息 4 对应现场交接登记。器材收齐后，订单进入待验收状态（消息 7）。验收结束且待还事项全部处理完毕后，订单转入待结算状态（消息 12）。
+
+\begin{ReportTable}{UC-007 基本路径与图中消息}{tab:uc-007-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1 \\
+  2 & 2–3 \\
+  3 & 4–6 \\
+  4 & 7–10 \\
+  5 & 11–12 \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{付款（UC-008）}\label{sec:uc-008}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-008 用例说明}{tab:uc-008-description}{25mm}{项目}{内容}
+  用例描述 & 核定应补和应退金额，处理费用异议，核实补款与退款结果。 \\
+  参与者 & 顾客、客服、管理人员 \\
+  前置条件 & 订单处于“待结算”状态，原交易、计租约定、交接及验收记录齐全。 \\
+  后置条件 & 费用已确认，异议已解决，款项已结清。订单完成后可评价（\mbox{UC-009}）。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{系统依据原报价和交接验收记录，核算租金、续租费、押金、扣款及应退或应补金额。}
+
+\Step{2}{客服核对交付清单和验收记录，顾客核对并确认费用明细。}
+
+\Step{3}{系统根据确认后的明细生成结算单，列明应退或待补金额并保存计算依据。}
+
+\Step{4}{系统办理退款或补款，核实并记录金额、交易号及时间。款项结清后，系统更新订单状态。}
+
+\ReportLead{扩展点} 2a 顾客提出异议时，订单保持“待结算”。客服登记争议项目，核对原约定和验收记录，初核未解决的异议转交管理人员复核。3a 金额调整后，顾客重新确认明细。4a 交易结果未知时，系统核查原交易，确认失败后重试或转人工复核。
+
+\ReportLead{变异点} 应退和应补金额均为零时，顾客确认费用后，系统直接结清订单。
+
+\ReportLead{补充说明} 结算时扣除已付金额。每笔收退款按核实后的交易号登记一次。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+结算控制器核算费用，客服核对计费依据，顾客确认明细。客服受理并初核费用异议，未解决的项目由管理人员复核。顾客确认后，系统生成结算单，款项结清后更新订单。
+
+\ReportFigure{uc-008-sequence}{fig:uc-008-sequence}{UC-008 付款顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{付款（UC-008）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 顾客、客服、管理人员、结算界面、结算控制器、归还/验收记录、订单、结算单、支付渠道、交易流水。
+
+\ReportLead{关联} 顾客、客服和管理人员通过结算界面核对费用并处理异议。结算控制器读取订单与验收记录，保存结算单，并将支付渠道返回的交易结果写入流水。
+
+\ReportLead{交互流程} 配送费异议以原报价和配送记录为核对依据。损伤扣款异议则需对照交付清单中的原有瑕疵和返库验收记录。客服按争议项目登记初核结果，顾客确认最终明细。
+
+\ReportFigure{uc-008-collaboration}{fig:uc-008-collaboration}{UC-008 付款协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{付款（UC-008）}
+
+\CaseLabel{条件与替代流程}
+
+费用异议（消息 5a）使结算暂停。初核未解决的异议转交管理人员复核（消息 6）。异议解决后，顾客重新确认明细（消息 5）。消息 9–11 对应补款或退款。顾客确认且款项结清后，订单转为“已完成”（消息 12）。
+
+\begin{ReportTable}{UC-008 基本路径与图中消息}{tab:uc-008-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–3 \\
+  2 & 4 至 7（含条件消息 5a 和 6） \\
+  3 & 8 \\
+  4 & 9–12 \\
+\end{ReportTable}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（4）状态图分析}
+
+\ReportLead{初始状态} 系统按原约定和验收记录生成费用明细，进入“待客服核对”。\par
+\ReportLead{状态描述}\par
+\StateRow{待客服核对}{等待核对交付与验收依据。}{待顾客确认}{等待顾客确认费用明细。}
+\StateRow{客服初核中}{客服正在核对争议费用的依据。}{管理人员复核中}{复核仍有争议的费用。}
+\StateRow{待核实款项}{等待核实收退款结果。}{已结清}{金额已核实，异议已处理。}
+\ReportLead{转换条件}\par
+\StateEntry{（1）}{客服核对费用后，结算流程转为“待顾客确认”。顾客提出异议时转为“客服初核中”，初核未解决时转为“管理人员复核中”。}
+\StateEntry{（2）}{异议解决后，流程返回“待顾客确认”。顾客确认明细后，无须收退款时直接转为“已结清”，涉及补款或退款时转为“待核实款项”。}
+\StateEntry{（3）}{交易结果未知时，结算流程保持“待核实款项”，系统核查原交易。款项核实后，结算状态转为“已结清”，订单转为“已完成”。}
+
+\ReportFigure{settlement_state}{fig:settlement_state}{费用结算与异议 UML 状态图}{71mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\subsection{租后评价（UC-009）}\label{sec:uc-009}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-009 用例说明}{tab:uc-009-description}{25mm}{项目}{内容}
+  用例描述 & 记录实际租用体验，为其他顾客选择器材提供参考。 \\
+  参与者 & 顾客 \\
+  前置条件 & 顾客已登录，所选订单属于该顾客且已完成，待评价器材有交付记录。 \\
+  后置条件 & 评价与订单明细、器材型号和拍摄用途关联，供选租时查询（\mbox{UC-002}）。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{顾客进入已完成订单，选择实际租用的器材和拍摄用途。}
+
+\Step{2}{顾客填写器材对该拍摄用途的适用程度和使用体验，提交评价。}
+
+\Step{3}{系统核验订单归属、完成状态及器材交付记录。核验通过后，系统保存评价。}
+
+\Step{4}{系统更新相应用途下的评价数量，并向顾客展示提交结果。}
+
+\ReportLead{扩展点} 3a 订单归属不符、订单未完成或所选器材未实际交付时，系统终止提交并说明原因。
+
+\ReportLead{变异点} 顾客修改评价后，系统更新原记录并重新汇总评价数据。
+
+\ReportLead{补充说明} 每条订单明细最多对应一条有效评价。评价结果按拍摄用途展示，并注明评价数量。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+顾客从已完成订单中选择器材明细，填写拍摄用途和使用体验。评价控制器核对订单归属、订单状态及交付清单，核验通过后保存评价并更新统计结果。
+
+\ReportFigure{uc-009-sequence}{fig:uc-009-sequence}{UC-009 租后评价顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{租后评价（UC-009）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 顾客、评价界面、评价控制器、订单、交付清单、评价。
+
+\ReportLead{关联} 评价界面接收顾客填写的内容。评价控制器根据订单及交付清单确定评价资格，按订单明细保存或更新评价。
+
+\ReportLead{交互流程} 发生换件时，评价以实际交付的器材为准。若原预留机身为 \mbox{B-017}，实际交付机身为 \mbox{B-023}，评价归入 \mbox{B-023} 对应的订单明细。修改评价后，该明细仍计一条。
+
+\ReportFigure{uc-009-collaboration}{fig:uc-009-collaboration}{UC-009 租后评价协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{租后评价（UC-009）}
+
+\CaseLabel{条件与替代流程}
+
+消息 4–5 核验订单与交付记录，核验未通过时终止提交。修改评价与首次提交均对应消息 3–8。修改核验通过后，系统更新原记录。
+
+\begin{ReportTable}{UC-009 基本路径与图中消息}{tab:uc-009-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1 \\
+  2 & 2–3 \\
+  3 & 4–6 \\
+  4 & 7–8 \\
+\end{ReportTable}
+
+
+\clearpage
+
+\subsection{器材档案（UC-010）}\label{sec:uc-010}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-010 用例说明}{tab:uc-010-description}{25mm}{项目}{内容}
+  用例描述 & 按型号维护器材规格，按实物编号记录配件、原有瑕疵和器材状态。 \\
+  参与者 & 运营人员 \\
+  前置条件 & 运营人员具有维护权限，器材编号、配件和状态可核实。 \\
+  后置条件 & 每件器材均关联所属型号，选租和履约时可按实物编号查询器材状态。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{运营人员录入或更新型号、实物编号、接口、配件、原有瑕疵及器材状态。}
+
+\Step{2}{系统核对必填项、实物所属型号和编号的唯一性。}
+
+\Step{3}{系统保存档案及变更记录，更新单件器材的可租状态。}
+
+\Step{4}{系统开放可租器材的档期查询，维修中、已停用或已退役的器材不接受新预约。}
+
+\ReportLead{扩展点} 2a 实物编号重复时，系统显示已有档案，运营人员核实后更新原记录。3a 器材停用影响有效预约时，系统列出相关订单并转入 \mbox{UC-006}。
+
+\ReportLead{变异点} 新增器材使用独立编号。器材退役后停止接受新预约，保留历史订单和维修记录。
+
+\ReportLead{补充说明} 同型号器材的状态与档期按实物编号分别管理。已完成订单保留交付时的器材信息。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+运营人员提交档案后，档案控制器核对实物所属型号及编号的唯一性，保存档案并更新器材状态。停用器材时，控制器查询有效预约，按受影响的订单生成异常待办。
+
+\ReportFigure{uc-010-sequence}{fig:uc-010-sequence}{UC-010 器材档案顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{器材档案（UC-010）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 运营人员、档案维护界面、档案控制器、型号/实物档案、档期占用、订单。
+
+\ReportLead{关联} 档案维护界面接收器材信息。档案控制器维护型号与实物档案，根据档期占用记录查询关联订单，确定器材状态变更影响的预约范围。
+
+\ReportLead{交互流程} 同一型号下的器材共用规格信息，每件器材各有独立的状态和档期。某件器材停用时，档案控制器按实物编号和占用时段筛选受影响的订单，由客服协调替代方案。
+
+\ReportFigure{uc-010-collaboration}{fig:uc-010-collaboration}{UC-010 器材档案协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{器材档案（UC-010）}
+
+\CaseLabel{条件与替代流程}
+
+消息 6 核查停用器材的有效预约。存在受影响的订单时，系统保留原预约并生成异常待办，由客服按 \mbox{UC-006} 协调处理。
+
+\begin{ReportTable}{UC-010 基本路径与图中消息}{tab:uc-010-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–2 \\
+  2 & 3 \\
+  3 & 4–5 \\
+  4 & 6–7 \\
+\end{ReportTable}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（4）状态图分析}
+
+\ReportLead{初始状态} 单件器材完成建档并达到出租条件，进入“可租”。\par
+\ReportLead{状态描述}\par
+\StateRow{可租}{器材具备可出租条件。}{租用中}{器材已签收，处于租用期。}
+\StateRow{返库待验}{器材已返库，等待验机。}{待检}{验机发现异常，待确定处理方案。}
+\StateRow{维修中}{等待维修完成及复检。}{已停用}{暂停预约，符合条件时可恢复。}
+\StateRow{已退役}{停止预约，保留历史记录。}{}{}
+\ReportLead{转换条件}\par
+\StateEntry{（1）}{顾客签收起租后，器材转为“租用中”。器材返库后转为“返库待验”，验机合格后恢复“可租”，验机异常时转为“待检”。}
+\StateEntry{（2）}{确认维修后，器材转为“维修中”。维修后复检合格的器材恢复“可租”，复检未通过的器材返回“待检”。}
+\StateEntry{（3）}{器材停用后转为“已停用”，验机合格并确认启用后恢复“可租”。退役后转为“已退役”。涉及有效预约时，客服按 \mbox{UC-006} 处理。}
+
+\ReportFigure{equipment_availability_state}{fig:equipment_availability_state}{单件器材状态 UML 状态图}{84mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\subsection{动态定价（UC-011）}\label{sec:uc-011}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-011 用例说明}{tab:uc-011-description}{25mm}{项目}{内容}
+  用例描述 & 设置各型号、租期及服务条件下的租金、押金和服务费。 \\
+  参与者 & 顾客（查询报价）、管理人员 \\
+  前置条件 & 管理人员拥有报价发布权限，各项收费及生效条件已确定。 \\
+  后置条件 & 新报价生效后用于选租（\mbox{UC-002}）。已确认订单沿用原报价版本。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{管理人员设置适用型号、计价方式、押金、选配费、配送费和生效日期。}
+
+\Step{2}{系统校验金额、适用条件与生效区间，保存待发布版本。}
+
+\Step{3}{管理人员核对并发布报价，系统在指定日期启用该版本。}
+
+\Step{4}{顾客按型号、租期和服务条件查询报价（\mbox{UC-002}）。确认预约后，订单保留报价版本。}
+
+\ReportLead{扩展点} 2a 金额或适用条件不全、相同条件下的生效区间重叠时，系统提示管理人员修改。3a 新报价生效前，系统沿用现行版本。
+
+\ReportLead{变异点} 管理人员调价时创建新版本，已确认订单的计费依据保持不变。
+
+\ReportLead{补充说明} 报价按型号、租期和服务条件区分，订单记录对应的版本号及各项费用。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+管理人员提交报价后，报价控制器校验收费项目、适用条件和生效区间。校验通过的报价经管理人员确认后发布。系统在指定日期启用新版本，并向选租界面返回适用的价格。
+
+\ReportFigure{uc-011-sequence}{fig:uc-011-sequence}{UC-011 动态定价顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{动态定价（UC-011）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 管理人员、报价管理界面、报价控制器、报价版本、顾客、选租界面。
+
+\ReportLead{关联} 管理人员通过报价管理界面维护收费标准，报价控制器保存并发布报价版本。顾客通过选租界面查询适用的报价。
+
+\ReportLead{交互流程} 选租时，报价控制器根据器材型号、租期和服务条件匹配当前有效版本。预约确认后，订单保留该版本。即使门店在租期内调整价格，结算时仍依据原订单的报价明细核算费用。
+
+\ReportFigure{uc-011-collaboration}{fig:uc-011-collaboration}{UC-011 动态定价协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{动态定价（UC-011）}
+
+\CaseLabel{条件与替代流程}
+
+消息 1–7 对应报价维护，消息 8–9a 对应选租查询（\mbox{UC-002}）。系统按查询时的有效版本返回报价，并在确认预约时记录订单采用的版本。
+
+\begin{ReportTable}{UC-011 基本路径与图中消息}{tab:uc-011-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–2 \\
+  2 & 3–4 \\
+  3 & 5–7 \\
+  4 & 8–9a \\
+\end{ReportTable}
+
+\clearpage
+
+\subsection{经营报表（UC-012）}\label{sec:uc-012}
+
+\CaseLabel{（1）用例说明}
+
+\begin{ReportTable}{UC-012 用例说明}{tab:uc-012-description}{25mm}{项目}{内容}
+  用例描述 & 查看推广、订单、费用、器材使用及缺货情况。 \\
+  参与者 & 管理人员 \\
+  前置条件 & 管理人员具备统计权限，相关业务记录可查询。 \\
+  后置条件 & 报表列示各项指标及对应的活动、订单、交易、档期和缺货需求明细。 \\
+\end{ReportTable}
+
+\CaseLabel{基本路径}
+
+\Step{1}{管理人员选择统计期间、型号、渠道及指标。}
+
+\Step{2}{系统按渠道统计有效访问次数、已确认订单数及其中发生退款的订单数。}
+
+\Step{3}{系统按入账时间汇总租金、租金退款及押金收退金额，按档期统计出租和维修时长。}
+
+\Step{4}{系统按原选型号统计缺货量及改租、改期和放弃情况。管理人员可按指标查阅明细。}
+
+\ReportLead{扩展点} 2a 无有效活动来源的订单归入直接访问。4a 查询无匹配记录时，系统保留筛选条件并提示查询结果为空。
+
+\ReportLead{变异点} 顾客因 A20 缺货改租 B30 时，系统将缺货需求计入 A20，成交订单计入 B30，并记录改租原因和时间。
+
+\ReportLead{补充说明} 有效访问按访问记录计数，已确认订单按订单号去重。报表分别列示租金、押金、补退差额和待核实款项。
+
+\begin{ReportFigureBlock}
+\CaseLabel{（2）顺序图分析}
+
+管理人员设定统计期间、型号、渠道及指标后，统计控制器分别查询访问记录、订单、交易流水、档期占用和需求登记。系统按筛选条件汇总数据，并提供各项指标对应的业务明细。
+
+\ReportFigure{uc-012-sequence}{fig:uc-012-sequence}{UC-012 经营报表顺序图}{95mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{经营报表（UC-012）}
+
+\begin{ReportFigureBlock}
+\CaseLabel{（3）协作图分析}
+
+\ReportLead{对象} 管理人员、报表界面、统计控制器、访问记录、订单、交易流水、档期占用、需求登记。
+
+\ReportLead{关联} 统计控制器根据报表界面提交的条件，关联访问记录与订单，按订单号核对交易流水，按实物编号汇总档期，并按原选型号归集缺货需求。
+
+\ReportLead{交互流程} 访问次数按有效访问记录统计，成交订单数按订单号去重，续租补款计入交易金额。器材利用情况按出租和维修时长统计。缺货需求归入原选型号，因此顾客改租其他型号后，原型号的缺货记录仍予保留。
+
+\ReportFigure{uc-012-collaboration}{fig:uc-012-collaboration}{UC-012 经营报表协作图}{164mm}
+\end{ReportFigureBlock}
+
+\clearpage
+
+\CaseContinuation{经营报表（UC-012）}
+
+\CaseLabel{条件与替代流程}
+
+无有效活动来源的订单归入直接访问，未核实的款项单独列示。筛选范围内无匹配记录时，系统保留查询条件并返回空结果。
+
+\begin{ReportTable}{UC-012 基本路径与图中消息}{tab:uc-012-messages}{71mm}{基本路径步骤}{消息编号}
+  1 & 1–2 \\
+  2 & 3–4 \\
+  3 & 5–6 \\
+  4 & 7–9 \\
+\end{ReportTable}
+
+\clearpage
+
+
+% 系统对象图与系统类图
+\subsection{系统对象图}\label{sec:objects}
+
+\pdfbookmark[3]{对象列表}{objects-part-1}
+\CaseLabel{（1）对象列表}
+
+四幅对象图以 12 月 7 日为观察时点，呈现订单 \mbox{R-001} 结清后的业务记录。表~\ref{tab:objects}~列出四个角色实例和六个实体实例。对象标识采用“实例名：类名”的形式，并在对应功能域中展示关联。
+
+\ListCaption{tab:objects}{摄影器材线上租赁信息系统对象列表}
+
+\begin{ObjectList}
+  \ObjectRow{角色对象}{李明：顾客}
+    {李明（\mbox{G-01}）查询报价并预约 B30 机身，续租一天，确认费用后提交评价。}
+    {\UseCase{002}{租赁方案}\\\UseCase{003}{预约}\\\UseCase{009}{租后评价}}
+  \ObjectRow{}{器材专员：运营人员}
+    {器材专员（\mbox{OP-03}）经办交付与验收，核对机身和配件，更新实物档案。}
+    {\UseCase{004}{交付}\\\UseCase{007}{归还验收}\\\UseCase{010}{器材档案}}
+  \ObjectRow{}{客服专员：客服}
+    {客服专员（\mbox{CS-02}）协调同型号换件，并核实李明对配送费提出的异议。}
+    {\UseCase{006}{异常履约方案}\\\UseCase{008}{付款}}
+  \ObjectRow{}{门店主管：管理人员}
+    {门店主管（\mbox{M-01}）审核外拍活动，发布 B30 的租赁报价，查阅经营报表。}
+    {\UseCase{001}{推广触达}\\\UseCase{011}{动态定价}\\\UseCase{012}{经营报表}}
+  \ObjectRow{实体对象}{R-001：订单}
+    {李明于 12 月 3 日 10 时签收，6 日 10 时交还，计租 72 小时。订单已完成。}
+    {\UseCase{003}{预约}\\\UseCase{005}{订单变更}\\\UseCase{008}{付款}}
+  \ObjectRow{}{Q-018：报价版本}
+    {B30 机身的日租金为 120 元，押金为 500 元，配送费为 20 元。}
+    {\UseCase{002}{租赁方案}\\\UseCase{011}{动态定价}}
+  \ObjectRow{}{B-023：实物档案}
+    {实际交付的 B30 微单机身随附电池和充电器。验收合格后，机身恢复可租。}
+    {\UseCase{004}{交付}\\\UseCase{007}{归还验收}\\\UseCase{010}{器材档案}}
+  \ObjectRow{}{S-02：档期占用}
+    {机身 \mbox{B-023} 从 12 月 3 日 8 时至 6 日 15 时占用档期，共 79 小时。验收合格后档期已释放。}
+    {\UseCase{003}{预约}\\\UseCase{005}{订单变更}\\\UseCase{007}{归还验收}}
+  \ObjectRow{}{I-01：归还/验收记录}
+    {12 月 6 日，李明于 10 时交还器材，机身于 13 时返库，15 时验收合格。}
+    {\UseCase{007}{归还验收}\\\UseCase{008}{付款}}
+  \ObjectRow{}{JS-01：结算单}
+    {租金 360 元，配送费 20 元，扣款 0 元。退还押金 500 元后，门店净收 380 元。}
+    {\UseCase{008}{付款}}
+\end{ObjectList}
+
+\clearpage
+\CaseContinuation{系统对象图}
+\pdfbookmark[3]{关系列表}{objects-part-2}
+\CaseLabel{（2）关系列表}
+
+表~\ref{tab:relations}~归纳四幅对象图与类图中的十四项关联及其多重性。类名下方的标注表示该端的多重性。以“租赁预约”为例，每笔订单属于一名顾客，一名顾客可以有零笔或多笔订单。
+
+\ListCaption{tab:relations}{摄影器材线上租赁信息系统关系列表}
+
+\begin{RelationList}
+  \RelationRow{\ClassEnd{管理人员}{1}}{报价发布}{\ClassEnd{报价版本}{0..*}}
+    {门店主管发布 B30 机身的报价 \mbox{Q-018}。}{\UseCasePair{011}{动态定价}}
+  \RelationRow{\ClassEnd{报价版本}{1..*}}{计价依据}{\ClassEnd{订单}{0..*}}
+    {订单 \mbox{R-001} 沿用报价 \mbox{Q-018}，换件后日租金仍为 120 元。}{\UseCasePair{003}{预约}}
+  \RelationRow{\ClassEnd{运营人员}{0..*}}{交付经办}{\ClassEnd{订单}{0..*}}
+    {器材专员按订单 \mbox{R-001} 备货，核对配件并登记签收时间。}{\UseCasePair{004}{交付}}
+  \RelationRow{\ClassEnd{运营人员}{0..*}}{档案维护}{\ClassEnd{实物档案}{0..*}}
+    {器材专员根据验收结果，将 \mbox{B-023} 的状态更新为“可租”。}{\UseCasePair{010}{器材档案}}
+  \RelationRow{\ClassEnd{顾客}{1}}{租赁预约}{\ClassEnd{订单}{0..*}}
+    {李明的预约对应订单 \mbox{R-001}，原定于 12 月 5 日 10 时归还。}{\UseCasePair{003}{预约}}
+  \RelationRow{\ClassEnd{订单}{0..1}}{预约档期}{\ClassEnd{档期占用}{0..*}}
+    {订单 \mbox{R-001} 续租一天，档期 \mbox{S-02} 延至 12 月 6 日 15 时。}{\UseCasePair{005}{订单变更}}
+  \RelationRow{\ClassEnd{档期占用}{0..*}}{占用时段}{\ClassEnd{实物档案}{1}}
+    {档期 \mbox{S-02} 对应机身 \mbox{B-023}，从备货到验收合格共 79 小时。}{\UseCasePair{007}{归还验收}}
+  \RelationRow{\ClassEnd{订单}{0..*}}{实租器材}{\ClassEnd{实物档案}{0..*}}
+    {订单 \mbox{R-001} 实际交付的机身为 \mbox{B-023}，型号为 B30。}{\UseCasePair{004}{交付}}
+  \RelationRow{\ClassEnd{客服}{0..*}}{换件协调}{\ClassEnd{订单}{0..*}}
+    {客服专员就订单 \mbox{R-001} 与李明协商，确认同型号换件方案。}{\UseCasePair{006}{异常履约方案}}
+  \RelationRow{\ClassEnd{订单}{1}}{费用结算}{\ClassEnd{结算单}{0..1}}
+    {订单 \mbox{R-001} 的结算单 \mbox{JS-01} 列明租金、配送费及押金退款。}{\UseCasePair{008}{付款}}
+  \RelationRow{\ClassEnd{订单}{1}}{归还记录}{\ClassEnd{归还/验收记录}{0..*}}
+    {记录 \mbox{I-01} 属于订单 \mbox{R-001}，载明交还、返库和验收时间。}{\UseCasePair{007}{归还验收}}
+  \RelationRow{\ClassEnd{实物档案}{1}}{验收对象}{\ClassEnd{归还/验收记录}{0..*}}
+    {记录 \mbox{I-01} 对应机身 \mbox{B-023}，机身及随附配件均验收合格。}{\UseCasePair{007}{归还验收}}
+  \RelationRow{\ClassEnd{客服}{0..*}}{异议初核}{\ClassEnd{结算单}{0..*}}
+    {客服专员核对报价和配送记录，确认 \mbox{JS-01} 中的配送费为 20 元。}{\UseCasePair{008}{付款}}
+  \RelationRow{\ClassEnd{结算单}{0..1}}{扣款依据}{\ClassEnd{归还/验收记录}{0..*}}
+    {记录 \mbox{I-01} 显示器材完好、配件齐全，结算单 \mbox{JS-01} 的扣款为 0 元。}{\UseCasePair{008}{付款}}
+\end{RelationList}
+
+\clearpage
+\CaseContinuation{系统对象图}
+\pdfbookmark[3]{简要描述}{objects-part-3}
+\CaseLabel{（3）简要描述}
+
+李明通过“周末外拍”活动预约了一台 B30 微单机身。原先预留的 \mbox{B-017} 未按时返库。客服专员征得李明同意后，门店改用同型号的 \mbox{B-023}。订单 \mbox{R-001} 沿用报价 \mbox{Q-018}，日租金为 120 元。
+
+对象图中，订单 \mbox{R-001} 通过“实租器材”关联实物档案 \mbox{B-023}。同一笔订单还关联档期 \mbox{S-02} 和验收记录 \mbox{I-01}，二者对应的实物编号均为 \mbox{B-023}。门店可据此核对交付、排期和验收记录中的实物编号是否一致。
+
+12 月 3 日 8 时，器材专员开始备货。李明于当天 10 时签收，续租一天后于 6 日 10 时交还，计租 72 小时。机身于 13 时返库，15 时验收合格。加上签收前 2 小时的备货和交还后 5 小时的运输与验收，机身共占用 79 小时。验收合格后，门店释放档期，机身恢复可租。
+
+李明对配送费提出异议。客服专员核对原报价和配送记录后，李明认可了 20 元配送费。结算单 \mbox{JS-01} 列明租金 360 元、配送费 20 元，扣款为 0 元。首付款 760 元与续租费 120 元合计 880 元，退还押金 500 元后，门店净收 380 元。
+
+\pdfbookmark[3]{功能域对象图}{objects-part-4}
+\CaseLabel{（4）功能域对象图}
+
+下列对象图按业务职责拆分为四个功能域，合并展示对象列表中的四个角色实例和六个业务实体实例。多个功能域引用同一对象时，实例标识和属性值保持一致，便于分别核对关联，表~\ref{tab:relations}~列出各域涉及的十四项关联。
+
+\clearpage
+\CaseContinuation{推广与预约对象图}
+\ReportLead{图示说明} 本图呈现顾客预约、报价版本、档期占用和实物档案之间的关系。订单留存主管发布的报价版本，档期记录指向具体实物。
+\ReportFigure{model-domain-01-object}{fig:objects-domain-01}{推广与预约功能域对象图}{145mm}
+
+\clearpage
+\CaseContinuation{交付与在租管理对象图}
+\ReportLead{图示说明} 本图呈现运营人员、客服及顾客处理订单交付时涉及的实物档案和档期记录。订单关联实际交付器材，客服参与换件协调。
+\ReportFigure{model-domain-02-object}{fig:objects-domain-02}{交付与在租管理功能域对象图}{145mm}
+
+\clearpage
+\CaseContinuation{归还与租后服务对象图}
+\ReportLead{图示说明} 本图汇集订单、器材、归还验收记录和结算单之间的关系。验收记录据实物编号关联返还器材，验收结果与费用异议处理共同支持结算核对。
+\ReportFigure{model-domain-03-object}{fig:objects-domain-03}{归还与租后服务功能域对象图}{145mm}
+
+\clearpage
+\CaseContinuation{运营管理对象图}
+\ReportLead{图示说明} 本图聚焦管理人员、运营人员以及报价、订单和实物档案的管理联系。共享对象沿用其他功能域中的相同实例标识，便于从运营职责核对报价发布与档案维护。
+\ReportFigure{model-domain-04-object}{fig:objects-domain-04}{运营管理功能域对象图}{145mm}
+
+\clearpage
+\subsection{系统类图}\label{sec:classes}
+
+四幅类图与前述对象图一一对应，分别呈现相应功能域中的角色类、业务实体类及其关联。跨域复用的类和关联按业务需要重复显示，类名、属性、操作与关联多重性保持一致。表~\ref{tab:relations}~汇总了十四项关联的对象说明。
+
+\CaseContinuation{推广与预约类图}
+\ReportLead{图示说明} 顾客、管理人员、报价版本、订单、档期与器材类共同支持选租和预约。订单留存采用的报价版本，档期占用对应单件实物。
+\ReportFigure{model-domain-01-class}{fig:classes-domain-01}{推广与预约功能域类图}{145mm}
+
+\clearpage
+\CaseContinuation{交付与在租管理类图}
+\ReportLead{图示说明} 本图描述运营人员、客服、订单、档期及器材类之间的履约经办、档案维护、换件协调和时段占用关系。
+\ReportFigure{model-domain-02-class}{fig:classes-domain-02}{交付与在租管理功能域类图}{145mm}
+
+\clearpage
+\CaseContinuation{归还与租后服务类图}
+\ReportLead{图示说明} 本图显示订单、归还验收、结算和客服处理之间的关联。验收记录对应实际器材与所属订单，结算单可依据验收结果核定扣款。
+\ReportFigure{model-domain-03-class}{fig:classes-domain-03}{归还与租后服务功能域类图}{145mm}
+
+\clearpage
+\CaseContinuation{运营管理类图}
+\ReportLead{图示说明} 本图呈现管理人员与报价版本、运营人员与实物档案及订单之间的关联，跨域重复类沿用同一组属性类型与操作名称。
+\ReportFigure{model-domain-04-class}{fig:classes-domain-04}{运营管理功能域类图}{145mm}
+
+\CaseLabel{（1）类、属性与操作}
+
+类框采用三栏结构，依次显示类名、属性和操作。“−”表示私有属性，“+”表示公有操作。顾客类提供查询报价、提交预约和确认费用等操作，订单记录租期、签收与交还时间及计租时长，档期占用则记录备货、运输和验收所占用的时长。示例中，二者分别为 72 小时和 79 小时。
+
+\CaseLabel{（2）关联与多重性}
+
+一笔订单关联一位顾客、所采用的报价版本及实际租用器材。每件实物可在不同时间段服务于多笔订单，但同一时段只允许一个有效占用。档期既可由订单租赁产生，也可由维修安排产生，因此订单端标注为 0..1。
+
+每条归还/验收记录对应一笔订单和一件实物。分批归还时，门店可以逐件登记与核验，再按订单汇总费用。一笔订单至多关联一张结算单，结算单记录根据验收结果核定的扣款。关联名称及多重性见表~\ref{tab:relations}。
+\clearpage
+
+
+\section{结论}
+
+本设计从摄影器材租赁中型号选租、实物排期、交接验收与费用核对等相互衔接的业务要求出发，完成参与角色、功能域及十二个核心用例的分析，并以顺序图、协作图、对象图、类图和核心状态图表达系统行为与数据关系。分析将顾客约定的租期与门店占用实物的档期分别记录，并以实物编号关联预约、交付清单、归还验收记录及交易流水。通过这一组织方式，可沿订单核查器材替换、时间调整和费用变更所涉及的原始记录。
+
+示例订单\mbox{R-001} 展示了不同业务记录之间的对应关系。原预留机身 \mbox{B-017} 无法按时返库后，门店经顾客确认改用同型号的 \mbox{B-023}。器材于 12 月 3 日 8 时进入备货档期，顾客于 10 时签收，续租一天后于 12 月 6 日 10 时交还，器材于 13 时返库并于 15 时通过验收。该机身总占用时长为 79 小时，扣除签收前的 2 小时备货和交还后 5 小时的运输、验收时间，租用时长为 72 小时。对象视图中的同一实物编号贯穿预约、交付、归还和验收记录，从而能够据此复核上述时长的计算依据。
+
+金额核对亦以订单记录为统一依据。示例订单的首付款为 760 元，续租补款为 120 元，合计 880 元，押金退款为 500 元，扣款为零，结算后净收 380 元，与 360 元租金加 20 元配送费相符。交易流水分别保留各笔收款与退款的信息，经营报表依照交易类别汇总金额，并以订单号核算成交笔数。对象模型、用例交互与这一组金额可以相互核对，共同说明设计中的实物档期、履约记录和费用计算能够沿同一订单保持对应。
+
+当前设计以版本化报价、明确的业务记录和可追溯的状态变化描述系统规则。后续实施可在保持原报价和交易记录可核验的基础上，接入正式支付渠道与其异步回调，并用并发预约、付款超时及分批归还场景检验数据一致性。若进一步扩展经营统计，还需为推广归因、库存利用率及退款口径制定一致的字段定义和计算周期。
+
+\clearpage
+
+\section{系统运行截图与功能说明}\label{sec:system-screenshots}
+
+本章图片取自本机运行的 LUMEN 演示程序，通过浏览器采集系统实际页面。前台图片覆盖视频首页、器材展厅、目录、型号详情、租赁方案和顾客中心，后台图片覆盖该演示账号可访问的 58 个菜单页面。截图保留页面原有内容，图注说明界面所呈现的业务信息。首页短片采用播放过程中的连续画面，其他截图按照顾客选租与门店作业的功能域编排。
+
+\subsection{首页短片与器材展厅}
+
+首页短片以镜头近景和深色背景建立视觉主题，并以器材列阵与品牌标识完成片头。以下画面取自短片播放时的 00:02、00:06 和 00:08 时点，用于呈现同一连续视频的镜头与转场。
+
+\newcommand{\FilmFrame}[2]{%
+  \begin{minipage}[t]{.315\linewidth}\centering
+    \includegraphics[width=\linewidth,height=36mm,keepaspectratio]{figures/screenshots/#1.png}\par
+    \vspace{2pt}\refstepcounter{figure}{\fontsize{8.3}{11}\selectfont\color{muted}图\,\thefigure\enspace #2\par}
+  \end{minipage}}
+\noindent
+\FilmFrame{home-video-first}{短片中的镜头特写}\hfill
+\FilmFrame{home-video-equipment}{器材列阵与动态光效}\hfill
+\FilmFrame{home-video-title}{短片片尾品牌画面}
+\par\vspace{5mm}
+
+展厅首页以单台相机作为主视觉，展示器材名称、年代、器材类别和参考售价。继续滚动可进入维修流程与光圈交互区域，并查看不同品类的器材目录。下列页面分别选取展厅首屏、维修与光圈展示，以及目录中的不同胶片相机状态。
+
+
+\newcommand{\GalleryCell}[2]{%
+  \begin{minipage}[t]{.48\linewidth}\centering
+    \includegraphics[width=\linewidth,height=46mm,keepaspectratio]{figures/screenshots/#1.png}\par
+    \vspace{2pt}\refstepcounter{figure}{\fontsize{8.3}{11}\selectfont\color{muted}图\,\thefigure\enspace #2\par}
+  \end{minipage}}
+\newcommand{\GalleryRow}[4]{%
+  \noindent\GalleryCell{#1}{#2}\hfill\GalleryCell{#3}{#4}\par\vspace{5mm}}
+\newcommand{\FeatureScreen}[2]{%
+  \par\addvspace{3pt}\Needspace{153mm}\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=.94\linewidth,height=132mm,keepaspectratio]{figures/screenshots/#1.png}\par
+  \vspace{3pt}\refstepcounter{figure}{\HeadingFont\fontsize{9.6}{13}\selectfont 图\,\thefigure\quad #2\par}
+  \end{minipage}\par}
+
+\GalleryRow{showroom-ranger}{展厅首屏·RANGER 35}
+  {showroom-workshop}{维修工坊、镜片检测与光圈图形}
+\GalleryRow{showroom-catalog}{展厅目录与现货一览}
+  {showroom-rangefinder}{旁轴及便携相机展示}
+\GalleryRow{showroom-slr}{单反与电影相机展示}
+  {showroom-medium-format}{中画幅相机展示}
+
+\subsection{顾客选租与服务记录}
+
+器材目录以型号卡片呈现图片、器材属性、参考租金和可租状态，并提供查询入口。型号详情汇集报价、租期、配送与归还方式、档期余量、技术参数、配件和顾客评价。以下两张型号页面截图分别呈现选租首屏和档期、规格及评价信息。
+
+\GalleryRow{customer-catalog}{顾客器材目录}
+  {customer-model-detail}{型号详情、报价及租期信息}
+\GalleryRow{customer-model-detail-availability}{可租档期、器材规格及租后评价}
+  {customer-rental-plan}{按用途和预算生成租赁方案}
+
+方案页面根据拍摄用途、租期、预算与取还方式生成可核对的器材组合。顾客选定组合后，可查看费用与档期，再按页面提示进入后续预约流程。上述截图展示演示程序提供的配置和比较功能，不执行正式付款。
+
+\subsection{个人中心与订单服务}
+
+个人中心分别提供我的订单、方案确认、租后评价、缺货登记、代办授权、通知消息和资料设置。订单详情页面保留订单状态、履约时间、实物及配件、变更进展、报价和资金流水，其余服务页面从同一账户入口进入。
+
+\FeatureScreen{customer-orders}{顾客个人中心与订单服务总览}
+
+\GalleryRow{customer-order-detail}{订单进度、实物与费用明细}
+  {customer-plan-review}{方案确认}
+\GalleryRow{customer-reviews}{租后评价}
+  {customer-demands}{缺货登记}
+\GalleryRow{customer-authorizations}{代办授权}
+  {customer-notifications}{账户通知}
+\GalleryRow{customer-profile}{个人资料与账户设置}
+  {customer-login}{顾客登录页面}
+
+\subsection{运营后台工作台与核心作业}
+
+运营工作台、甘特图、订单处理、履约、结算、经营报表和系统管理各自对应可访问菜单。精选截图展示跨模块数据概览和典型作业页面，后续菜单图集补充其余业务入口与列表。图中所见时间轴、表单、查询项和记录信息均来自演示程序的当前运行页面。
+
+\subsubsection{运营后台工作台}
+
+工作台汇集经营概览、订单与收入变化及当班待办。管理页面保留一致的左侧业务导航、查询条件和数据表布局，使管理人员可由工作台进入相应订单、设备、服务和统计模块。
+
+\GalleryRow{admin-dashboard}{经营工作台、趋势与待办}
+  {admin-schedule-gantt}{器材实物档期甘特图}
+
+
+\subsubsection{档期与实物占用}
+
+档期甘特图以器材实物编号为行，按日期展示已确认租赁、在用订单、临时占用和维修封锁。颜色、时段条及重叠标识对应实际页面图例，帮助核对档期和必要缓冲。
+
+
+\subsubsection{订单与履约任务}
+
+后台订单列表集中显示顾客、来源、交付方式、约定租期、金额及处理状态。详情面板进一步列出订单进度、交易记录、交付清单和变更信息，履约看板承接待备货、交付与归还工作。
+
+\GalleryRow{admin-orders}{订单查询与处理列表}
+  {admin-orders-detail}{订单进度、费用及资金流水}
+\GalleryRow{admin-fulfillment-tasks}{履约任务看板}
+  {admin-fulfillment-deliveries}{逐件交付管理}
+
+
+\subsubsection{付款与费用结算}
+
+财务页面将报价版本、订单、结算单、支付单、交易流水、退款及交易核查按记录类型组织。结算列表同时显示计租时长、租金、附加费用、押金、已收、应退、待补和净收款，便于沿订单复核费用。
+
+\FeatureScreen{admin-finance-settlements}{结算单、计租时长及资金核对}
+
+
+\subsubsection{经营分析与系统设置}
+
+经营报表按经营总览、推广、收支、器材利用和缺货主题组织。系统设置页面覆盖账号角色、菜单、部门、参数、字典与审计日志等管理入口。
+
+\GalleryRow{admin-reports-overview}{经营数据概览}
+  {admin-system-users}{后台用户与权限入口}
+
+
+\subsection{后台菜单页面索引}
+
+后台菜单图集按推广、器材、档期、订单、履约、客服、财务、评价、经营报表和系统管理分组。图集缩略图保留每个菜单对应页面的实有内容，工作台、档期甘特图、订单、履约看板、结算单、经营总览与用户管理已在前述核心作业中呈现。以下图片完整覆盖本次实机账号中可用的后台菜单入口。
+
+\newcommand{\MenuScreen}[2]{%
+  \begin{minipage}[t]{.48\linewidth}\centering
+    \includegraphics[width=\linewidth,height=43mm,keepaspectratio]{figures/screenshots/#1.png}\par
+    \vspace{2pt}\refstepcounter{figure}{\fontsize{8.3}{11}\selectfont\color{muted}图\,\thefigure\enspace #2\par}
+  \end{minipage}}
+\newcommand{\MenuPair}[4]{%
+  \noindent\MenuScreen{#1}{#2}\hfill\MenuScreen{#3}{#4}\par\vspace{4mm}}
+
+\clearpage
+\subsubsection{推广管理}
+
+展示活动审核、渠道与链接维护以及访问归因的页面。 菜单页面截图如下。
+
+\MenuPair{admin-marketing-campaigns}{活动管理}
+  {admin-marketing-channels}{投放渠道}
+\MenuPair{admin-marketing-links}{投放链接}
+  {admin-marketing-visits}{访问记录}
+
+\clearpage
+\subsubsection{器材档案}
+
+覆盖型号和实物档案、分类品牌、标准及实物配件、缺陷维修、卡口适配和变更记录。 菜单页面截图如下。
+
+\MenuPair{admin-equipment-models}{型号管理}
+  {admin-equipment-units}{实物档案}
+\MenuPair{admin-equipment-categories}{器材分类}
+  {admin-equipment-brands}{品牌}
+\MenuPair{admin-equipment-accessory-defs}{标准配件}
+  {admin-equipment-unit-accessories}{实物配件}
+
+\clearpage
+\subsubsection{器材档案（续）}
+
+覆盖型号和实物档案、分类品牌、标准及实物配件、缺陷维修、卡口适配和变更记录。 菜单页面截图如下。
+
+\MenuPair{admin-equipment-defects}{瑕疵记录}
+  {admin-equipment-maintenance}{维修记录}
+\MenuPair{admin-equipment-mount-compat}{卡口适配}
+  {admin-equipment-unit-change-logs}{档案变更}
+
+\clearpage
+\subsubsection{档期管理}
+
+核查实物占用、时间重叠与备货及验收缓冲策略。 菜单页面截图如下。
+
+\MenuPair{admin-schedule-occupancies}{占用记录}
+  {admin-schedule-conflicts}{冲突记录}
+\MenuScreen{admin-schedule-buffer-policies}{缓冲策略}
+\par\vspace{4mm}
+
+\subsubsection{评价管理}
+
+汇总顾客评价与用途分布。菜单页面截图如下。
+
+\MenuPair{admin-reviews}{评价列表}
+  {admin-reviews-stats}{用途统计}
+
+\clearpage
+\subsubsection{订单管理}
+
+汇集订单变更、换件、缺货登记和代办授权的处理入口。 菜单页面截图如下。
+
+\MenuPair{admin-orders-change-requests}{变更申请}
+  {admin-orders-swap-records}{换件记录}
+\MenuPair{admin-orders-demands}{缺货需求}
+  {admin-orders-authorizations}{代办授权}
+
+\clearpage
+\subsubsection{履约作业}
+
+呈现交付任务、逐件归还验收、交接异常及待还事项。 菜单页面截图如下。
+
+\MenuPair{admin-fulfillment-deliveries}{交付管理}
+  {admin-fulfillment-returns}{归还验收}
+\MenuPair{admin-fulfillment-inspections}{验收记录}
+  {admin-fulfillment-handover-exceptions}{交接异常}
+\MenuScreen{admin-fulfillment-pending-items}{待还异常项}
+\par\vspace{4mm}
+
+\clearpage
+\subsubsection{客服中心}
+
+呈现履约异常工单、特殊减免审批和费用异议处理。 菜单页面截图如下。
+
+\MenuPair{admin-service-tickets}{异常待办}
+  {admin-service-waivers}{减免审批}
+\MenuScreen{admin-service-disputes}{费用异议}
+\par\vspace{4mm}
+
+\clearpage
+\subsubsection{财务结算}
+
+覆盖报价版本、结算、交易、支付、资金归类、退款及交易核查。 菜单页面截图如下。
+
+\MenuPair{admin-finance-quotes}{报价版本}
+  {admin-finance-transactions}{交易流水}
+\MenuPair{admin-finance-payment-orders}{支付单}
+  {admin-finance-fund-allocations}{资金分类}
+\MenuPair{admin-finance-refunds}{退款单}
+  {admin-finance-reconciliation}{交易核查}
+
+\clearpage
+\subsubsection{经营报表}
+
+分别查看经营总览、推广成效、资金收支、器材利用和缺货分析。 菜单页面截图如下。
+
+\MenuPair{admin-reports-promotion}{推广成效}
+  {admin-reports-finance}{资金收支}
+\MenuPair{admin-reports-utilization}{器材利用}
+  {admin-reports-shortage}{缺货分析}
+
+\clearpage
+\subsubsection{系统管理}
+
+查看用户、角色、菜单、部门、系统参数、字典、文件和运行日志管理页面。 菜单页面截图如下。
+
+\MenuPair{admin-system-roles}{角色权限}
+  {admin-system-menus}{菜单管理}
+\MenuPair{admin-system-depts}{部门管理}
+  {admin-system-configs}{系统配置}
+\MenuPair{admin-system-dict-types}{字典类型}
+  {admin-system-dict-items}{字典项}
+
+\clearpage
+\subsubsection{系统管理（续）}
+
+查看用户、角色、菜单、部门、系统参数、字典、文件和运行日志管理页面。 菜单页面截图如下。
+
+\MenuPair{admin-system-operation-logs}{操作日志}
+  {admin-system-login-logs}{登录日志}
+\MenuPair{admin-system-state-logs}{状态日志}
+  {admin-system-files}{文件管理}
+
+本章页面共同呈现器材展示、报价和档期核对、预约、逐件履约、订单变更、归还验收、费用核对及运营管理等主要功能，并保留顾客和门店人员各自的使用入口。正文的用例交互图和四个功能域的对象、类图说明了这些页面所对应的业务过程与数据关系。
+
+\end{document}

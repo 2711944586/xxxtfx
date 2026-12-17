@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 618.50 446.00" width="618.50" height="446.00">
+  <title id="diagram-title">UC-012 经营报表协作图</title>
+  <g id="object-network" transform="translate(7.000 439.000)">
+    <g id="links">
+      <path d="M 303.0 -393.78 L 303.0 -315.14" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="管理人员 / 报表界面"/>
+      <path d="M 303.0 -276.66 L 303.0 -213.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="报表界面 / 统计控制器"/>
+      <path d="M 249.93 -183.76 L 183.8 -183.76 L 183.8 -158.08 L 66.65 -158.08 L 66.65 -111.11" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="统计控制器 / 访问记录"/>
+      <path d="M 249.78 -175.91 L 249.78 -163.08 L 188.8 -163.08 L 188.8 -111.11 L 181.74 -111.11" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="统计控制器 / 订单"/>
+      <path d="M 303.0 -174.66 L 303.0 -111.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="统计控制器 / 交易流水"/>
+      <path d="M 356.0 -175.5 L 408.8 -175.5 L 408.8 -107.08000000000001 L 372.8 -107.08000000000001 L 372.8 -73.0 L 254.93 -73.0 L 254.93 -35.6 L 106.28 -35.6 L 106.28 -29.05" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="统计控制器 / 档期占用"/>
+      <path d="M 356.35 -179.07 L 356.35 -168.08 L 437.0 -168.08 L 437.0 -143.08 L 476.8 -143.08 L 476.8 -116.23 L 521.2 -116.23 L 521.2 -38.42 L 533.52 -38.42" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="统计控制器 / 需求登记"/>
+    </g>
+    <g id="edge-messages">
+      <g data-link="管理人员 / 报表界面">
+        <rect x="303.32" y="-374.375" width="105.7833" height="11.87" fill="white"/>
+        <rect x="303.32" y="-360.725" width="56.96" height="11.87" fill="white"/>
+        <rect x="303.32" y="-347.075" width="63.097" height="11.87" fill="white"/>
+        <text x="304.5" y="-364.82" font-size="10.92" fill="#19232c" data-number="1" data-line="0">1：选择期间、型号、</text>
+        <text x="304.5" y="-351.17" font-size="10.92" fill="#19232c" data-number="1" data-line="1">渠道及指标</text>
+        <text x="304.5" y="-337.52" font-size="10.92" fill="#19232c" data-number="9" data-line="0">9：查看明细</text>
+      </g>
+      <g data-link="报表界面 / 统计控制器">
+        <rect x="303.32" y="-258.55" width="63.0534" height="11.87" fill="white"/>
+        <rect x="303.32" y="-244.9" width="84.8934" height="11.87" fill="white"/>
+        <text x="304.5" y="-248.995" font-size="10.92" fill="#19232c" data-number="2" data-line="0">2：请求统计</text>
+        <text x="304.5" y="-235.345" font-size="10.92" fill="#19232c" data-number="8" data-line="0">8：返回统计结果</text>
+      </g>
+      <g data-link="统计控制器 / 访问记录">
+        <rect x="102.32" y="-156.55" width="63.0424" height="11.87" fill="white"/>
+        <rect x="102.32" y="-142.9" width="46.04" height="11.87" fill="white"/>
+        <text x="103.5" y="-146.995" font-size="10.92" fill="#19232c" data-number="3" data-line="0">3：读取有效</text>
+        <text x="103.5" y="-133.345" font-size="10.92" fill="#19232c" data-number="3" data-line="1">访问记录</text>
+      </g>
+      <g data-link="统计控制器 / 订单">
+        <rect x="194.32" y="-156.55" width="73.9406" height="11.87" fill="white"/>
+        <rect x="194.32" y="-142.9" width="56.96" height="11.87" fill="white"/>
+        <text x="195.5" y="-146.995" font-size="10.92" fill="#19232c" data-number="4" data-line="0">4：按渠道统计</text>
+        <text x="195.5" y="-133.345" font-size="10.92" fill="#19232c" data-number="4" data-line="1">订单与退款</text>
+      </g>
+      <g data-link="统计控制器 / 交易流水">
+        <rect x="303.32" y="-156.55" width="95.8134" height="11.87" fill="white"/>
+        <rect x="303.32" y="-142.9" width="56.96" height="11.87" fill="white"/>
+        <text x="304.5" y="-146.995" font-size="10.92" fill="#19232c" data-number="5" data-line="0">5：按入账时间统计</text>
+        <text x="304.5" y="-133.345" font-size="10.92" fill="#19232c" data-number="5" data-line="1">租金及押金</text>
+      </g>
+      <g data-link="统计控制器 / 档期占用">
+        <rect x="395.32" y="-105.55" width="63.0534" height="11.87" fill="white"/>
+        <rect x="395.32" y="-91.9" width="56.96" height="11.87" fill="white"/>
+        <text x="396.5" y="-95.995" font-size="10.92" fill="#19232c" data-number="6" data-line="0">6：统计出租</text>
+        <text x="396.5" y="-82.345" font-size="10.92" fill="#19232c" data-number="6" data-line="1">与维修时长</text>
+      </g>
+      <g data-link="统计控制器 / 需求登记">
+        <rect x="521.32" y="-105.55" width="62.9551" height="11.87" fill="white"/>
+        <rect x="521.32" y="-91.9" width="56.96" height="11.87" fill="white"/>
+        <text x="522.5" y="-95.995" font-size="10.92" fill="#19232c" data-number="7" data-line="0">7：统计缺货</text>
+        <text x="522.5" y="-82.345" font-size="10.92" fill="#19232c" data-number="7" data-line="1">及后续选择</text>
+      </g>
+    </g>
+    <g id="participants">
+      <g transform="translate(303.00 -420.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+        <circle cy="-6" r="3.5"/>
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      </g>
+      <g data-object="管理人员">
+        <text x="303" y="-398.6267" font-size="10.944" text-anchor="middle" fill="#19232c">：管理人员</text>
+        <path d="M 275.640 -396.274 H 330.360" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="250.08" y="-311.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="报表界面">
+        <text x="303" y="-292.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：报表界面</text>
+        <path d="M 275.640 -290.254 H 330.360" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="250.08" y="-209.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="统计控制器">
+        <text x="303" y="-190.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：统计控制器</text>
+        <path d="M 270.168 -188.254 H 335.832" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="0.08" y="-107.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="访问记录">
+        <text x="53" y="-88.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：访问记录</text>
+        <path d="M 25.640 -86.254 H 80.360" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="124.08" y="-107.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="订单">
+        <text x="177" y="-88.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：订单</text>
+        <path d="M 160.584 -86.254 H 193.416" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="250.08" y="-107.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="交易流水">
+        <text x="303" y="-88.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：交易流水</text>
+        <path d="M 275.640 -86.254 H 330.360" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="0.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="档期占用">
+        <text x="53" y="-15.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：档期占用</text>
+        <path d="M 25.640 -13.254 H 80.360" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+      <rect x="487.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <g data-object="需求登记">
+        <text x="540" y="-15.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：需求登记</text>
+        <path d="M 512.640 -13.254 H 567.360" stroke="#19232c" stroke-width="0.63"/>
+      </g>
+    </g>
+  </g>
+</svg>

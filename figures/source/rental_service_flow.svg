@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="216" viewBox="0 0 660 216" role="img" aria-labelledby="title desc">
+  <title id="title">租赁业务流程与交接记录</title>
+  <desc id="desc">按选租预约、备货交付、归还验收和费用结算的顺序列出交接记录。履约异常和费用异议由客服先受理。</desc>
+  <defs>
+    <marker id="next" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#475764" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="case" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#a34163" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#475764" stroke-width="1.3" marker-end="url(#next)">
+    <path d="M 151 63 H 173"/><path d="M 316 63 H 338"/><path d="M 481 63 H 503"/>
+  </g>
+  <g fill="none" stroke="#a34163" stroke-width="1.15" marker-end="url(#case)">
+    <path d="M 245 116 V 153"/><path d="M 543 116 V 153"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, SimHei, sans-serif">
+    <g transform="translate(9 10)">
+      <rect width="142" height="106" rx="7" fill="#fbf8ed" stroke="#a59478" stroke-width="1"/>
+      <path d="M 14 40 H 128" stroke="#d7cbb6"/>
+      <text x="71" y="27.4368" font-size="14.24" fill="#19232c" text-anchor="middle">选租与预约</text>
+      <text x="71" y="64.5424" font-size="11.57" fill="#475764" text-anchor="middle">核对组合和档期</text>
+      <text x="71" y="86.5424" font-size="11.57" fill="#475764" text-anchor="middle">确认订单及报价</text>
+    </g>
+    <g transform="translate(174 10)">
+      <rect width="142" height="106" rx="7" fill="#fbf8ed" stroke="#a59478" stroke-width="1"/>
+      <path d="M 14 40 H 128" stroke="#d7cbb6"/>
+      <text x="71" y="27.4368" font-size="14.24" fill="#19232c" text-anchor="middle">备货与交付</text>
+      <text x="71" y="64.5424" font-size="11.57" fill="#475764" text-anchor="middle">复核实物及配件</text>
+      <text x="71" y="86.5424" font-size="11.57" fill="#475764" text-anchor="middle">保存清单和签收</text>
+    </g>
+    <g transform="translate(339 10)">
+      <rect width="142" height="106" rx="7" fill="#fbf8ed" stroke="#a59478" stroke-width="1"/>
+      <path d="M 14 40 H 128" stroke="#d7cbb6"/>
+      <text x="71" y="27.4368" font-size="14.24" fill="#19232c" text-anchor="middle">归还与验收</text>
+      <text x="71" y="64.5424" font-size="11.57" fill="#475764" text-anchor="middle">逐件登记实收</text>
+      <text x="71" y="86.5424" font-size="11.57" fill="#475764" text-anchor="middle">保存验收结果</text>
+    </g>
+    <g transform="translate(504 10)">
+      <rect width="142" height="106" rx="7" fill="#fbf8ed" stroke="#a59478" stroke-width="1"/>
+      <path d="M 14 40 H 128" stroke="#d7cbb6"/>
+      <text x="71" y="27.4368" font-size="14.24" fill="#19232c" text-anchor="middle">费用结算</text>
+      <text x="71" y="64.5424" font-size="11.57" fill="#475764" text-anchor="middle">确认费用明细</text>
+      <text x="71" y="86.5424" font-size="11.57" fill="#475764" text-anchor="middle">核实收退款流水</text>
+    </g>
+    <g transform="translate(139 154)">
+      <rect width="216" height="52" rx="7" fill="#faeff3" stroke="#a34163" stroke-width=".9"/>
+      <text x="108" y="20.5072" font-size="12.46" text-anchor="middle" fill="#76324a">履约异常由客服先受理</text>
+      <text x="108" y="39.5952" font-size="10.235" text-anchor="middle" fill="#475764">核对受影响订单，协调换件或变更</text>
+    </g>
+    <g transform="translate(435 154)">
+      <rect width="216" height="52" rx="7" fill="#faeff3" stroke="#a34163" stroke-width=".9"/>
+      <text x="108" y="20.5072" font-size="12.46" text-anchor="middle" fill="#76324a">费用异议由客服先受理</text>
+      <text x="108" y="39.5952" font-size="10.235" text-anchor="middle" fill="#475764">客服先核对，未解决时转复核</text>
+    </g>
+  </g>
+</svg>

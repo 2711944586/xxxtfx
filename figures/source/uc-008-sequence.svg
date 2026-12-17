@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 690.00 384.60" width="690.00" height="384.60">
+  <title id="diagram-title">UC-008 付款顺序图</title>
+  <g id="lifelines">
+    <path d="M 39.30 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="顾客"/>
+    <path d="M 107.23 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="客服"/>
+    <path d="M 175.17 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="管理人员"/>
+    <path d="M 243.10 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="结算界面"/>
+    <path d="M 311.03 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="结算控制器"/>
+    <path d="M 378.97 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="归还/验收记录"/>
+    <path d="M 446.90 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单"/>
+    <path d="M 514.83 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="结算单"/>
+    <path d="M 582.77 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="支付渠道"/>
+    <path d="M 650.70 47 V 378.60" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="交易流水"/>
+  </g>
+  <g id="participants">
+    <g transform="translate(39.30 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+      <circle cy="-6" r="3.5"/>
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+    </g>
+    <g data-object="顾客">
+      <text x="39.3" y="42.3839" font-size="10.8324" text-anchor="middle" fill="#19232c">：顾客</text>
+      <path d="M 23.051 44.713 H 55.549" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <g transform="translate(107.23 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+      <circle cy="-6" r="3.5"/>
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+    </g>
+    <g data-object="客服">
+      <text x="107.233" y="42.3839" font-size="10.8324" text-anchor="middle" fill="#19232c">：客服</text>
+      <path d="M 90.984 44.713 H 123.482" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <g transform="translate(175.17 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
+      <circle cy="-6" r="3.5"/>
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+    </g>
+    <g data-object="管理人员">
+      <text x="175.167" y="42.3839" font-size="10.8324" text-anchor="middle" fill="#19232c">：管理人员</text>
+      <path d="M 148.086 44.713 H 202.248" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <rect x="211.8" y="10" width="62.6" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <g data-object="结算界面">
+      <text x="243.1" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：结算界面</text>
+      <path d="M 216.019 33.687 H 270.181" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <rect x="279.733" y="10" width="62.6" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <g data-object="结算控制器">
+      <text x="311.033" y="30.9553" font-size="9.5333" text-anchor="middle" fill="#19232c">：结算控制器</text>
+      <path d="M 282.433 33.005 H 339.633" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <rect x="345.6" y="10" width="72.5" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <g data-object="归还/验收记录">
+      <text x="381.85" y="30.8293" font-size="9.1268" text-anchor="middle" fill="#19232c">：归还/验收记录</text>
+      <path d="M 348.300 32.792 H 415.400" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <rect x="421.35" y="10" width="51.5" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <g data-object="订单">
+      <text x="447.1" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：订单</text>
+      <path d="M 430.851 33.687 H 463.349" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <rect x="483.533" y="10" width="62.6" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <g data-object="结算单">
+      <text x="514.833" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：结算单</text>
+      <path d="M 493.168 33.687 H 536.498" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <rect x="551.467" y="10" width="62.6" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <g data-object="支付渠道">
+      <text x="582.767" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：支付渠道</text>
+      <path d="M 555.686 33.687 H 609.848" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+    <rect x="619.4" y="10" width="62.6" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <g data-object="交易流水">
+      <text x="650.7" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：交易流水</text>
+      <path d="M 623.619 33.687 H 677.781" stroke="#19232c" stroke-width="0.63"/>
+    </g>
+  </g>
+  <g id="activations">
+    <rect x="36.3" y="162.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客"/>
+    <rect x="36.3" y="198.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客"/>
+    <rect x="104.233" y="139.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="客服"/>
+    <rect x="104.233" y="198.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="客服"/>
+    <rect x="172.167" y="235.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="管理人员"/>
+    <rect x="240.1" y="139.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算界面"/>
+    <rect x="240.1" y="162.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算界面"/>
+    <rect x="240.1" y="235.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算界面"/>
+    <rect x="240.1" y="258.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算界面"/>
+    <rect x="308.033" y="82.4" width="6" height="48" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算控制器"/>
+    <rect x="308.033" y="258.2" width="6" height="118.4" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算控制器"/>
+    <rect x="375.967" y="101.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还/验收记录"/>
+    <rect x="443.9" y="82.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单"/>
+    <rect x="443.9" y="366.6" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单"/>
+    <rect x="511.833" y="120.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算单"/>
+    <rect x="511.833" y="277.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="结算单"/>
+    <rect x="579.767" y="296.2" width="6" height="29" fill="white" stroke="#a84164" stroke-width="0.86" data-object="支付渠道"/>
+    <rect x="647.7" y="334.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="交易流水"/>
+  </g>
+  <g id="messages">
+    <g data-number="1" data-sender="结算控制器" data-receiver="订单" data-kind="call">
+      <path d="M 314.03 82.40 H 443.90" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 437.90 79.40 L 443.90 82.40 L 437.90 85.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="328.3482" y="53.1767" width="101.2375" height="13.2822" fill="white"/>
+      <text x="378.967" y="63.8025" font-size="11.5497" text-anchor="middle" fill="#19232c">1：读取订单原约定</text>
+      <rect x="348.3927" y="66.6767" width="61.1485" height="13.2822" fill="white"/>
+      <text x="378.967" y="77.3025" font-size="11.5497" text-anchor="middle" fill="#19232c">与交接记录</text>
+    </g>
+    <g data-number="2" data-sender="结算控制器" data-receiver="归还/验收记录" data-kind="call">
+      <path d="M 314.03 101.40 H 375.97" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 369.97 98.40 L 375.97 101.40 L 369.97 104.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="299.6537" y="85.6767" width="90.6926" height="13.2822" fill="white"/>
+      <text x="345" y="96.3025" font-size="11.5497" text-anchor="middle" fill="#19232c">2：读取验收明细</text>
+    </g>
+    <g data-number="3" data-sender="结算控制器" data-receiver="结算单" data-kind="call">
+      <path d="M 314.03 120.40 H 511.83" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 505.83 117.40 L 511.83 120.40 L 505.83 123.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="367.5925" y="104.6767" width="90.6811" height="13.2822" fill="white"/>
+      <text x="412.933" y="115.3025" font-size="11.5497" text-anchor="middle" fill="#19232c">3：生成结算草案</text>
+    </g>
+    <g data-number="4" data-sender="客服" data-receiver="结算界面" data-kind="call">
+      <path d="M 110.23 139.40 H 240.10" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 234.10 136.40 L 240.10 139.40 L 234.10 142.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="112.5135" y="123.6767" width="125.3071" height="13.2822" fill="white"/>
+      <text x="175.167" y="134.3025" font-size="11.5497" text-anchor="middle" fill="#19232c">4：核对交付与验收依据</text>
+    </g>
+    <g data-number="5" data-sender="顾客" data-receiver="结算界面" data-kind="call">
+      <path d="M 42.30 162.40 H 240.10" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 234.10 159.40 L 240.10 162.40 L 234.10 165.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="78.5291" y="146.6767" width="125.3417" height="13.2822" fill="white"/>
+      <text x="141.2" y="157.3025" font-size="11.5497" text-anchor="middle" fill="#19232c">5：查看并确认结算明细</text>
+    </g>
+    <g data-number="5a" data-sender="顾客" data-receiver="客服" data-kind="call">
+      <path d="M 42.30 198.80 H 104.23" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 98.23 195.80 L 104.23 198.80 L 98.23 201.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="38.0555" y="169.5767" width="70.4229" height="13.2822" fill="white"/>
+      <text x="73.267" y="180.2025" font-size="11.5497" text-anchor="middle" fill="#19232c">5a：[有异议]</text>
+      <rect x="48.4676" y="183.0767" width="49.5988" height="13.2822" fill="white"/>
+      <text x="73.267" y="193.7025" font-size="11.5497" text-anchor="middle" fill="#19232c">提出异议</text>
+    </g>
+    <g data-number="6" data-sender="管理人员" data-receiver="结算界面" data-kind="call">
+      <path d="M 178.17 235.20 H 240.10" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 234.10 232.20 L 240.10 235.20 L 234.10 238.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="154.0387" y="205.9767" width="110.1885" height="13.2822" fill="white"/>
+      <text x="209.133" y="216.6025" font-size="11.5497" text-anchor="middle" fill="#19232c">6：[客服初核未解决]</text>
+      <rect x="184.3336" y="219.4767" width="49.5988" height="13.2822" fill="white"/>
+      <text x="209.133" y="230.1025" font-size="11.5497" text-anchor="middle" fill="#19232c">复核异议</text>
+    </g>
+    <g data-number="7" data-sender="结算界面" data-receiver="结算控制器" data-kind="call">
+      <path d="M 246.10 258.20 H 308.03" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 302.03 255.20 L 308.03 258.20 L 302.03 261.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="231.7727" y="242.4767" width="90.5887" height="13.2822" fill="white"/>
+      <text x="277.067" y="253.1025" font-size="11.5497" text-anchor="middle" fill="#19232c">7：提交顾客确认</text>
+    </g>
+    <g data-number="8" data-sender="结算控制器" data-receiver="结算单" data-kind="call">
+      <path d="M 314.03 277.20 H 511.83" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 505.83 274.20 L 511.83 277.20 L 505.83 280.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="356.037" y="261.4767" width="113.792" height="13.2822" fill="white"/>
+      <text x="412.933" y="272.1025" font-size="11.5497" text-anchor="middle" fill="#19232c">8：生成已确认结算单</text>
+    </g>
+    <g data-number="9" data-sender="结算控制器" data-receiver="支付渠道" data-kind="call">
+      <path d="M 314.03 296.20 H 579.77" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 573.77 293.20 L 579.77 296.20 L 573.77 299.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="367.2049" y="280.4767" width="159.3902" height="13.2822" fill="white"/>
+      <text x="446.9" y="291.1025" font-size="11.5497" text-anchor="middle" fill="#19232c">9：[有应收或应退] 办理收退款</text>
+    </g>
+    <g data-number="10" data-sender="支付渠道" data-receiver="结算控制器" data-kind="return">
+      <path d="M 579.77 315.20 H 314.03" stroke="#76324a" stroke-width="1.46" fill="none" stroke-dasharray="7.5 4.5" stroke-linecap="butt"/>
+      <path d="M 321.23 311.40 L 314.03 315.20 L 321.23 319.00" stroke="#76324a" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="393.0647" y="299.4767" width="107.6707" height="13.2822" fill="white"/>
+      <text x="446.9" y="310.1025" font-size="11.5497" text-anchor="middle" fill="#19232c">10：返回收退款结果</text>
+    </g>
+    <g data-number="11" data-sender="结算控制器" data-receiver="交易流水" data-kind="call">
+      <path d="M 314.03 334.20 H 647.70" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 641.70 331.20 L 647.70 334.20 L 641.70 337.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="415.9786" y="318.4767" width="129.7768" height="13.2822" fill="white"/>
+      <text x="480.867" y="329.1025" font-size="11.5497" text-anchor="middle" fill="#19232c">11：核实并登记交易流水</text>
+    </g>
+    <g data-number="12" data-sender="结算控制器" data-receiver="订单" data-kind="call">
+      <path d="M 314.03 366.60 H 443.90" stroke="#a84164" stroke-width="1.04" fill="none"/>
+      <path d="M 437.90 363.60 L 443.90 366.60 L 437.90 369.60" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="315.3779" y="337.3767" width="127.1781" height="13.2822" fill="white"/>
+      <text x="378.967" y="348.0025" font-size="11.5497" text-anchor="middle" fill="#19232c">12：[异议与款项已处理]</text>
+      <rect x="348.3927" y="350.8767" width="61.1485" height="13.2822" fill="white"/>
+      <text x="378.967" y="361.5025" font-size="11.5497" text-anchor="middle" fill="#19232c">转为已完成</text>
+    </g>
+  </g>
+</svg>
