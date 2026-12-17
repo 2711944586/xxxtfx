@@ -1,130 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 640.00 269.80" width="640.00" height="269.80">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 640 324.3886" width="640.00" height="324.3886">
   <title id="diagram-title">UC-012 经营报表顺序图</title>
   <g id="lifelines">
-    <path d="M 44.62 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="管理人员"/>
-    <path d="M 123.30 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="报表界面"/>
-    <path d="M 201.98 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="统计控制器"/>
-    <path d="M 280.66 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="访问记录"/>
-    <path d="M 359.34 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单"/>
-    <path d="M 438.02 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="交易流水"/>
-    <path d="M 516.70 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用"/>
-    <path d="M 595.38 47 V 263.80" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="需求登记"/>
+    <path d="M 44.62 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="管理人员" />
+    <path d="M 123.30 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="报表界面" />
+    <path d="M 201.98 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="统计控制器" />
+    <path d="M 280.66 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="访问记录" />
+    <path d="M 359.34 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单" />
+    <path d="M 438.02 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="交易流水" />
+    <path d="M 516.70 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用" />
+    <path d="M 595.38 47 V 318.3886" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="需求登记" />
   </g>
   <g id="participants">
     <g transform="translate(44.62 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-      <circle cy="-6" r="3.5"/>
-      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      <circle cy="-6" r="3.5" />
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
     </g>
     <g data-object="管理人员">
       <text x="44.625" y="42.3839" font-size="10.8324" text-anchor="middle" fill="#19232c">：管理人员</text>
-      <path d="M 17.544 44.713 H 71.706" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 17.544 44.713 H 71.706" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="86.679" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="86.679" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="报表界面">
       <text x="123.304" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：报表界面</text>
-      <path d="M 96.223 33.687 H 150.385" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 96.223 33.687 H 150.385" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="165.357" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="165.357" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="统计控制器">
       <text x="201.982" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：统计控制器</text>
-      <path d="M 169.485 33.687 H 234.479" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 169.485 33.687 H 234.479" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="244.036" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="244.036" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="访问记录">
       <text x="280.661" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：访问记录</text>
-      <path d="M 253.580 33.687 H 307.742" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 253.580 33.687 H 307.742" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="322.714" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="322.714" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="订单">
       <text x="359.339" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：订单</text>
-      <path d="M 343.090 33.687 H 375.588" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 343.090 33.687 H 375.588" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="401.393" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="401.393" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="交易流水">
       <text x="438.018" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：交易流水</text>
-      <path d="M 410.937 33.687 H 465.099" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 410.937 33.687 H 465.099" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="480.071" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="480.071" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="档期占用">
       <text x="516.696" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：档期占用</text>
-      <path d="M 489.615 33.687 H 543.777" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 489.615 33.687 H 543.777" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="558.75" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="558.75" y="10" width="73.25" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="需求登记">
       <text x="595.375" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：需求登记</text>
-      <path d="M 568.294 33.687 H 622.456" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 568.294 33.687 H 622.456" stroke="#19232c" stroke-width="0.63" />
     </g>
   </g>
   <g id="activations">
-    <rect x="41.625" y="82.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="管理人员"/>
-    <rect x="41.625" y="251.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="管理人员"/>
-    <rect x="120.304" y="82.4" width="6" height="156.4" fill="white" stroke="#a84164" stroke-width="0.86" data-object="报表界面"/>
-    <rect x="120.304" y="251.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="报表界面"/>
-    <rect x="198.982" y="101.4" width="6" height="137.4" fill="white" stroke="#a84164" stroke-width="0.86" data-object="统计控制器"/>
-    <rect x="277.661" y="133.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="访问记录"/>
-    <rect x="356.339" y="152.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单"/>
-    <rect x="435.018" y="171.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="交易流水"/>
-    <rect x="513.696" y="190.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用"/>
-    <rect x="592.375" y="209.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="需求登记"/>
+    <rect x="41.625" y="83.4765" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="管理人员" />
+    <rect x="41.625" y="306.3886" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="管理人员" />
+    <rect x="120.304" y="83.4765" width="6" height="207.7775" fill="white" stroke="#a84164" stroke-width="0.86" data-object="报表界面" />
+    <rect x="120.304" y="306.3886" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="报表界面" />
+    <rect x="198.982" y="109.453" width="6" height="181.801" fill="white" stroke="#a84164" stroke-width="0.86" data-object="统计控制器" />
+    <rect x="277.661" y="148.9295" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="访问记录" />
+    <rect x="356.339" y="174.906" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单" />
+    <rect x="435.018" y="200.8825" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="交易流水" />
+    <rect x="513.696" y="226.8591" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用" />
+    <rect x="592.375" y="252.8356" width="6" height="14.0929" fill="white" stroke="#a84164" stroke-width="0.86" data-object="需求登记" />
   </g>
   <g id="messages">
     <g data-number="1" data-sender="管理人员" data-receiver="报表界面" data-kind="call">
-      <path d="M 47.62 82.40 H 120.30" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 114.30 79.40 L 120.30 82.40 L 114.30 85.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="29.2595" y="53.4585" width="109.4089" height="12.872" fill="white"/>
-      <text x="83.964" y="63.7561" font-size="11.193" text-anchor="middle" fill="#19232c">1：选择期间、型号、</text>
-      <rect x="54.2815" y="66.9585" width="59.365" height="12.872" fill="white"/>
-      <text x="83.964" y="77.2561" font-size="11.193" text-anchor="middle" fill="#19232c">渠道及指标</text>
+      <path d="M 47.62 83.4765 H 120.30" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 114.30 80.4765 L 120.30 83.4765 L 114.30 86.4765" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="29.7595" y="49.8" width="108.4089" height="14.3765" fill="white" />
+      <text x="83.964" y="60.7379" font-size="11.193" text-anchor="middle" fill="#19232c">1：选择期间、型号、</text>
+      <rect x="54.7815" y="63.3" width="58.365" height="14.3765" fill="white" />
+      <text x="83.964" y="74.2379" font-size="11.193" text-anchor="middle" fill="#19232c">渠道及指标</text>
     </g>
     <g data-number="2" data-sender="报表界面" data-receiver="统计控制器" data-kind="call">
-      <path d="M 126.30 101.40 H 198.98" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 192.98 98.40 L 198.98 101.40 L 192.98 104.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="129.8377" y="85.9585" width="65.6107" height="12.872" fill="white"/>
-      <text x="162.643" y="96.2561" font-size="11.193" text-anchor="middle" fill="#19232c">2：请求统计</text>
+      <path d="M 126.30 109.453 H 198.98" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 192.98 106.453 L 198.98 109.453 L 192.98 112.453" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="130.3377" y="89.2765" width="64.6107" height="14.3765" fill="white" />
+      <text x="162.643" y="100.2144" font-size="11.193" text-anchor="middle" fill="#19232c">2：请求统计</text>
     </g>
     <g data-number="3" data-sender="统计控制器" data-receiver="访问记录" data-kind="call">
-      <path d="M 204.98 133.80 H 277.66" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 271.66 130.80 L 277.66 133.80 L 271.66 136.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="208.5212" y="104.8585" width="65.5995" height="12.872" fill="white"/>
-      <text x="241.321" y="115.1561" font-size="11.193" text-anchor="middle" fill="#19232c">3：读取有效</text>
-      <rect x="217.235" y="118.3585" width="48.172" height="12.872" fill="white"/>
-      <text x="241.321" y="128.6561" font-size="11.193" text-anchor="middle" fill="#19232c">访问记录</text>
+      <path d="M 204.98 148.9295 H 277.66" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 271.66 145.9295 L 277.66 148.9295 L 271.66 151.9295" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="209.0212" y="115.253" width="64.5995" height="14.3765" fill="white" />
+      <text x="241.321" y="126.1909" font-size="11.193" text-anchor="middle" fill="#19232c">3：读取有效</text>
+      <rect x="217.735" y="128.753" width="47.172" height="14.3765" fill="white" />
+      <text x="241.321" y="139.6909" font-size="11.193" text-anchor="middle" fill="#19232c">访问记录</text>
     </g>
     <g data-number="4" data-sender="统计控制器" data-receiver="订单" data-kind="call">
-      <path d="M 204.98 152.80 H 356.34" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 350.34 149.80 L 356.34 152.80 L 350.34 155.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="214.2934" y="137.3585" width="132.7351" height="12.872" fill="white"/>
-      <text x="280.661" y="147.6561" font-size="11.193" text-anchor="middle" fill="#19232c">4：按渠道统计订单与退款</text>
+      <path d="M 204.98 174.906 H 356.34" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 350.34 171.906 L 356.34 174.906 L 350.34 177.906" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="214.7934" y="154.7295" width="131.7351" height="14.3765" fill="white" />
+      <text x="280.661" y="165.6674" font-size="11.193" text-anchor="middle" fill="#19232c">4：按渠道统计订单与退款</text>
     </g>
     <g data-number="5" data-sender="统计控制器" data-receiver="交易流水" data-kind="call">
-      <path d="M 204.98 171.80 H 435.02" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 429.02 168.80 L 435.02 171.80 L 429.02 174.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="242.4227" y="156.3585" width="155.1547" height="12.872" fill="white"/>
-      <text x="320" y="166.6561" font-size="11.193" text-anchor="middle" fill="#19232c">5：按入账时间统计租金及押金</text>
+      <path d="M 204.98 200.8825 H 435.02" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 429.02 197.8825 L 435.02 200.8825 L 429.02 203.8825" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="242.9227" y="180.706" width="154.1547" height="14.3765" fill="white" />
+      <text x="320" y="191.6439" font-size="11.193" text-anchor="middle" fill="#19232c">5：按入账时间统计租金及押金</text>
     </g>
     <g data-number="6" data-sender="统计控制器" data-receiver="档期占用" data-kind="call">
-      <path d="M 204.98 190.80 H 513.70" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 507.70 187.80 L 513.70 190.80 L 507.70 193.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="298.5512" y="175.3585" width="121.5757" height="12.872" fill="white"/>
-      <text x="359.339" y="185.6561" font-size="11.193" text-anchor="middle" fill="#19232c">6：统计出租与维修时长</text>
+      <path d="M 204.98 226.8591 H 513.70" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 507.70 223.8591 L 513.70 226.8591 L 507.70 229.8591" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="299.0512" y="206.6825" width="120.5757" height="14.3765" fill="white" />
+      <text x="359.339" y="217.6205" font-size="11.193" text-anchor="middle" fill="#19232c">6：统计出租与维修时长</text>
     </g>
     <g data-number="7" data-sender="统计控制器" data-receiver="需求登记" data-kind="call">
-      <path d="M 204.98 209.80 H 592.38" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 586.38 206.80 L 592.38 209.80 L 586.38 212.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="337.9415" y="194.3585" width="121.475" height="12.872" fill="white"/>
-      <text x="398.679" y="204.6561" font-size="11.193" text-anchor="middle" fill="#19232c">7：统计缺货及后续选择</text>
+      <path d="M 204.98 252.8356 H 592.38" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 586.38 249.8356 L 592.38 252.8356 L 586.38 255.8356" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="338.4415" y="232.6591" width="120.475" height="14.3765" fill="white" />
+      <text x="398.679" y="243.597" font-size="11.193" text-anchor="middle" fill="#19232c">7：统计缺货及后续选择</text>
     </g>
     <g data-number="8" data-sender="统计控制器" data-receiver="报表界面" data-kind="return">
-      <path d="M 198.98 228.80 H 126.30" stroke="#76324a" stroke-width="1.46" fill="none" stroke-dasharray="7.5 4.5" stroke-linecap="butt"/>
-      <path d="M 133.50 225.00 L 126.30 228.80 L 133.50 232.60" stroke="#76324a" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="118.6447" y="213.3585" width="87.9967" height="12.872" fill="white"/>
-      <text x="162.643" y="223.6561" font-size="11.193" text-anchor="middle" fill="#19232c">8：返回统计结果</text>
+      <path d="M 198.98 279.6121 H 126.30" stroke="#76324a" stroke-width="1.46" fill="none" stroke-dasharray="7.5 4.5" stroke-linecap="butt" />
+      <path d="M 133.50 275.8121 L 126.30 279.6121 L 133.50 283.4121" stroke="#76324a" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="119.1447" y="258.6356" width="86.9967" height="14.3765" fill="white" />
+      <text x="162.643" y="269.5735" font-size="11.193" text-anchor="middle" fill="#19232c">8：返回统计结果</text>
     </g>
     <g data-number="9" data-sender="管理人员" data-receiver="报表界面" data-kind="call">
-      <path d="M 47.62 251.80 H 120.30" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 114.30 248.80 L 120.30 251.80 L 114.30 254.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="51.1363" y="236.3585" width="65.6555" height="12.872" fill="white"/>
-      <text x="83.964" y="246.6561" font-size="11.193" text-anchor="middle" fill="#19232c">9：查看明细</text>
+      <path d="M 47.62 306.3886 H 120.30" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 114.30 303.3886 L 120.30 306.3886 L 114.30 309.3886" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="51.6363" y="286.2121" width="64.6555" height="14.3765" fill="white" />
+      <text x="83.964" y="297.15" font-size="11.193" text-anchor="middle" fill="#19232c">9：查看明细</text>
     </g>
   </g>
 </svg>

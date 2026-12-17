@@ -2,23 +2,18 @@
   <title id="diagram-title">UC-003 预约协作图</title>
   <g id="object-network" transform="translate(7.500 506.000)">
     <g id="links">
-      <path d="M 389.17 -460.84 L 389.17 -352.12 L 420.39 -352.12" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 订单界面"/>
-      <path d="M 513.37 -460.84 L 504.8 -460.84 L 504.8 -352.32 L 474.98 -352.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营人员 / 订单界面"/>
-      <path d="M 434.11 -313.66 L 368.77 -250.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 预约控制器"/>
-      <path d="M 484.57 -313.88 L 518.37 -313.88 L 518.37 -225.24 L 548.0 -225.24 L 548.0 -122.42 L 555.56 -122.42" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 支付渠道"/>
-      <path d="M 296.88 -218.73 L 238.8 -218.73 L 238.8 -195.0 L 170.64 -195.0 L 170.64 -122.42" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 档期占用"/>
-      <path d="M 296.89 -219.5 L 296.89 -213.73 L 233.8 -213.73 L 233.8 -200.0 L 165.64 -200.0 L 165.64 -181.74 L 112.8 -181.74 L 112.8 -36.92 L 113.7 -36.92" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 订单"/>
-      <path d="M 386.75 -211.88 L 386.75 -200.0 L 439.11 -200.0 L 439.11 -133.08 L 517.33 -133.08 L 517.33 -122.04" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 支付渠道"/>
-      <path d="M 372.26 -211.88 L 398.8 -211.88 L 398.8 -38.07 L 405.55 -38.07" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 交易流水"/>
-      <path d="M 321.02 -211.88 L 293.2 -211.88 L 293.2 -122.42" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 任务"/>
+      <path d="M 389.17 -460.84 L 389.17 -352.12 L 420.39 -352.12" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 订单界面" />
+      <path d="M 513.37 -460.84 L 504.8 -460.84 L 504.8 -352.32 L 474.98 -352.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营人员 / 订单界面" />
+      <path d="M 434.11 -313.66 L 368.77 -250.23" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 预约控制器" />
+      <path d="M 484.57 -313.88 L 518.37 -313.88 L 518.37 -225.24 L 548.0 -225.24 L 548.0 -122.42 L 555.56 -122.42" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 支付渠道" />
+      <path d="M 296.88 -218.73 L 238.8 -218.73 L 238.8 -195.0 L 170.64 -195.0 L 170.64 -122.42" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 档期占用" />
+      <path d="M 296.89 -219.5 L 296.89 -213.73 L 233.8 -213.73 L 233.8 -200.0 L 165.64 -200.0 L 165.64 -181.74 L 112.8 -181.74 L 112.8 -36.92 L 113.7 -36.92" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 订单" />
+      <path d="M 386.75 -211.88 L 386.75 -200.0 L 439.11 -200.0 L 439.11 -133.08 L 517.33 -133.08 L 517.33 -122.04" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 支付渠道" />
+      <path d="M 372.26 -211.88 L 398.8 -211.88 L 398.8 -38.07 L 405.55 -38.07" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 交易流水" />
+      <path d="M 321.02 -211.88 L 293.2 -211.88 L 293.2 -122.42" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="预约控制器 / 任务" />
     </g>
     <g id="edge-messages">
-      <g data-link="顾客 / 订单界面">
-        <rect x="390.32" y="-440.025" width="94.8633" height="11.87" fill="white"/>
-        <rect x="390.32" y="-426.375" width="41.2134" height="11.87" fill="white"/>
-        <rect x="390.32" y="-412.725" width="78.8" height="11.87" fill="white"/>
-        <rect x="390.32" y="-399.075" width="68.1858" height="11.87" fill="white"/>
-        <rect x="390.32" y="-385.425" width="56.96" height="11.87" fill="white"/>
+      <g data-link="顾客 / 订单界面" transform="translate(3 1)">
         <text x="391.5" y="-430.47" font-size="10.92" fill="#19232c" data-number="1" data-line="0">1：核对清单与费用</text>
         <text x="391.5" y="-416.82" font-size="10.92" fill="#19232c" data-number="6" data-line="0">6：确认</text>
         <text x="391.5" y="-403.17" font-size="10.92" fill="#19232c" data-number="6" data-line="1">应付金额并付款</text>
@@ -26,105 +21,89 @@
         <text x="391.5" y="-375.87" font-size="10.92" fill="#19232c" data-number="13" data-line="1">预约已确认</text>
       </g>
       <g data-link="运营人员 / 订单界面">
-        <rect x="508.82" y="-420.05" width="64.7787" height="11.87" fill="white"/>
-        <rect x="508.82" y="-406.4" width="46.04" height="11.87" fill="white"/>
         <text x="510" y="-410.495" font-size="10.92" fill="#19232c" data-number="1a" data-line="0">1a：[经授权]</text>
         <text x="510" y="-396.845" font-size="10.92" fill="#19232c" data-number="1a" data-line="1">代办预约</text>
       </g>
-      <g data-link="订单界面 / 预约控制器">
-        <rect x="417.32" y="-295.55" width="63.0534" height="11.87" fill="white"/>
-        <rect x="417.32" y="-281.9" width="84.8934" height="11.87" fill="white"/>
+      <g data-link="订单界面 / 预约控制器" transform="translate(3 1)">
         <text x="418.5" y="-285.995" font-size="10.92" fill="#19232c" data-number="2" data-line="0">2：提交预约</text>
         <text x="418.5" y="-272.345" font-size="10.92" fill="#19232c" data-number="5" data-line="0">5：返回付款期限</text>
       </g>
-      <g data-link="订单界面 / 支付渠道">
-        <rect x="537.32" y="-237.225" width="62.9551" height="11.87" fill="white"/>
+      <g data-link="订单界面 / 支付渠道" transform="translate(0 -5)">
         <text x="538.5" y="-227.67" font-size="10.92" fill="#19232c" data-number="7" data-line="0">7：发起支付</text>
       </g>
       <g data-link="预约控制器 / 档期占用">
-        <rect x="185.32" y="-192.375" width="73.9624" height="11.87" fill="white"/>
-        <rect x="185.32" y="-178.725" width="67.88" height="11.87" fill="white"/>
-        <rect x="185.32" y="-165.075" width="90.0258" height="11.87" fill="white"/>
         <text x="186.5" y="-182.82" font-size="10.92" fill="#19232c" data-number="3" data-line="0">3：核对档期并</text>
         <text x="186.5" y="-169.17" font-size="10.92" fill="#19232c" data-number="3" data-line="1">预留整套器材</text>
         <text x="186.5" y="-155.52" font-size="10.92" fill="#19232c" data-number="10" data-line="0">10：确认器材预留</text>
       </g>
-      <g data-link="预约控制器 / 订单">
-        <rect x="0.32" y="-130.2" width="95.7806" height="11.87" fill="white"/>
-        <rect x="0.32" y="-116.55" width="78.8" height="11.87" fill="white"/>
-        <rect x="0.32" y="-102.9" width="45.4066" height="11.87" fill="white"/>
-        <rect x="0.32" y="-89.25" width="67.88" height="11.87" fill="white"/>
+      <g data-link="预约控制器 / 订单" transform="translate(12 1)">
         <text x="1.5" y="-120.645" font-size="10.92" fill="#19232c" data-number="4" data-line="0">4：生成待支付订单</text>
         <text x="1.5" y="-106.995" font-size="10.92" fill="#19232c" data-number="4" data-line="1">并保留报价版本</text>
         <text x="1.5" y="-93.345" font-size="10.92" fill="#19232c" data-number="11" data-line="0">11：转为</text>
         <text x="1.5" y="-79.695" font-size="10.92" fill="#19232c" data-number="11" data-line="1">已确认待备货</text>
       </g>
-      <g data-link="预约控制器 / 支付渠道">
-        <rect x="449.32" y="-178.725" width="84.8934" height="11.87" fill="white"/>
+      <g data-link="预约控制器 / 支付渠道" transform="translate(-6 1)">
         <text x="450.5" y="-169.17" font-size="10.92" fill="#19232c" data-number="8" data-line="0">8：返回支付结果</text>
       </g>
       <g data-link="预约控制器 / 交易流水">
-        <rect x="403.32" y="-116.55" width="74.017" height="11.87" fill="white"/>
-        <rect x="403.32" y="-102.9" width="46.04" height="11.87" fill="white"/>
         <text x="404.5" y="-106.995" font-size="10.92" fill="#19232c" data-number="9" data-line="0">9：核实并登记</text>
         <text x="404.5" y="-93.345" font-size="10.92" fill="#19232c" data-number="9" data-line="1">交易流水</text>
       </g>
-      <g data-link="预约控制器 / 任务">
-        <rect x="294.32" y="-178.725" width="90.0367" height="11.87" fill="white"/>
+      <g data-link="预约控制器 / 任务" transform="translate(3 1)">
         <text x="295.5" y="-169.17" font-size="10.92" fill="#19232c" data-number="12" data-line="0">12：生成备货任务</text>
       </g>
     </g>
     <g id="participants">
       <g transform="translate(389.00 -487.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-        <circle cy="-6" r="3.5"/>
-        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+        <circle cy="-6" r="3.5" />
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
       </g>
       <g data-object="顾客">
         <text x="389" y="-465.6267" font-size="10.944" text-anchor="middle" fill="#19232c">：顾客</text>
-        <path d="M 372.584 -463.274 H 405.416" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 372.584 -463.274 H 405.416" stroke="#19232c" stroke-width="0.63" />
       </g>
       <g transform="translate(517.00 -487.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-        <circle cy="-6" r="3.5"/>
-        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+        <circle cy="-6" r="3.5" />
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
       </g>
       <g data-object="运营人员">
         <text x="517" y="-465.6267" font-size="10.944" text-anchor="middle" fill="#19232c">：运营人员</text>
-        <path d="M 489.640 -463.274 H 544.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 489.640 -463.274 H 544.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="400.08" y="-348.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="400.08" y="-348.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="订单界面">
         <text x="453" y="-329.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：订单界面</text>
-        <path d="M 425.640 -327.254 H 480.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 425.640 -327.254 H 480.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="297.08" y="-246.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="297.08" y="-246.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="预约控制器">
         <text x="350" y="-227.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：预约控制器</text>
-        <path d="M 317.168 -225.254 H 382.832" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 317.168 -225.254 H 382.832" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="114.08" y="-118.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="114.08" y="-118.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="档期占用">
         <text x="167" y="-99.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：档期占用</text>
-        <path d="M 139.640 -97.254 H 194.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 139.640 -97.254 H 194.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="114.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="114.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="订单">
         <text x="167" y="-15.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：订单</text>
-        <path d="M 150.584 -13.254 H 183.416" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 150.584 -13.254 H 183.416" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="506.08" y="-118.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="506.08" y="-118.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="支付渠道">
         <text x="559" y="-99.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：支付渠道</text>
-        <path d="M 531.640 -97.254 H 586.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 531.640 -97.254 H 586.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="354.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="354.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="交易流水">
         <text x="407" y="-15.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：交易流水</text>
-        <path d="M 379.640 -13.254 H 434.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 379.640 -13.254 H 434.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="240.08" y="-118.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="240.08" y="-118.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="任务">
         <text x="293" y="-99.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：任务</text>
-        <path d="M 276.584 -97.254 H 309.416" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 276.584 -97.254 H 309.416" stroke="#19232c" stroke-width="0.63" />
       </g>
     </g>
   </g>

@@ -358,6 +358,8 @@
 % 用例分析与交互设计
 \section{用例分析与交互设计}\label{sec:case-analysis}
 
+\begingroup
+\setlength{\parskip}{1.2pt}
 \subsection{推广触达（UC-001）}\label{sec:uc-001}
 
 \CaseLabel{（1）用例说明}
@@ -390,8 +392,9 @@
 
 运营人员提交活动资料，活动控制器校验后保存待审核版本。管理人员审核通过后，系统发布该版本。顾客在有效期内访问活动链接时，系统记录来源并显示选租页面。
 
-\ReportFigure{uc-001-sequence}{fig:uc-001-sequence}{UC-001 推广触达顺序图}{87mm}
+\ReportFigure{uc-001-sequence}{fig:uc-001-sequence}{UC-001 推广触达顺序图}{97mm}
 \end{ReportFigureBlock}
+\endgroup
 
 \clearpage
 
@@ -459,7 +462,7 @@
 
 顾客提交拍摄用途、预算及租期后，方案控制器依次核对器材适配性、可用档期与报价，生成候选组合及费用明细。顾客可在缺货时登记需求，或选定可租的组合进入预约。
 
-\ReportFigure{uc-002-sequence}{fig:uc-002-sequence}{UC-002 租赁方案顺序图}{95mm}
+\ReportFigure{uc-002-sequence}{fig:uc-002-sequence}{UC-002 租赁方案顺序图}{109mm}
 \end{ReportFigureBlock}
 
 \clearpage
@@ -497,6 +500,8 @@
 
 \clearpage
 
+\begingroup
+\setlength{\parskip}{1.2pt}
 \subsection{预约（UC-003）}\label{sec:uc-003}
 
 \CaseLabel{（1）用例说明}
@@ -529,8 +534,9 @@
 
 顾客或经授权的运营人员提交预约后，预约控制器复核档期并预留器材，订单记录报价及付款期限。控制器核实到账金额和预留状态后，确认订单并生成备货任务。
 
-\ReportFigure{uc-003-sequence}{fig:uc-003-sequence}{UC-003 预约顺序图}{95mm}
+\ReportFigure{uc-003-sequence}{fig:uc-003-sequence}{UC-003 预约顺序图}{112mm}
 \end{ReportFigureBlock}
+\endgroup
 
 \clearpage
 
@@ -573,6 +579,8 @@
 
 \clearpage
 
+\begingroup
+\setlength{\parskip}{1.2pt}
 \subsection{交付（UC-004）}\label{sec:uc-004}
 
 \CaseLabel{（1）用例说明}
@@ -605,8 +613,9 @@
 
 运营人员通过运营终端提交装箱记录，交付控制器核对实物编号与预留记录，生成交付清单。顾客逐件签收后，控制器据此更新订单状态。该清单同时作为归还验收的依据。
 
-\ReportFigure{uc-004-sequence}{fig:uc-004-sequence}{UC-004 交付顺序图}{95mm}
+\ReportFigure{uc-004-sequence}{fig:uc-004-sequence}{UC-004 交付顺序图}{109mm}
 \end{ReportFigureBlock}
+\endgroup
 
 \clearpage
 
@@ -642,6 +651,8 @@
 
 \clearpage
 
+\begingroup
+\setlength{\parskip}{1.2pt}
 \subsection{订单变更（UC-005）}\label{sec:uc-005}
 
 \CaseLabel{（1）用例说明}
@@ -674,8 +685,9 @@
 
 变更控制器按原订单核对新租期与可用档期，并计算差额。顾客确认方案后，系统预留新增时段或器材，核实应补款项。订单和交接任务更新完成后，系统释放被替换的预留。
 
-\ReportFigure{uc-005-sequence}{fig:uc-005-sequence}{UC-005 订单变更顺序图}{95mm}
+\ReportFigure{uc-005-sequence}{fig:uc-005-sequence}{UC-005 订单变更顺序图}{110mm}
 \end{ReportFigureBlock}
+\endgroup
 
 \clearpage
 
@@ -711,6 +723,8 @@
 
 \clearpage
 
+\begingroup
+\setlength{\parskip}{1.2pt}
 \subsection{异常履约方案（UC-006）}\label{sec:uc-006}
 
 \CaseLabel{（1）用例说明}
@@ -743,8 +757,9 @@
 
 客服受理异常后，异常协调控制器依据实物编号和预计恢复时间定位受影响的订单。运营人员核实替代器材，管理人员审批特殊减免。顾客确认方案后，系统复核档期，办理换件或订单变更。
 
-\ReportFigure{uc-006-sequence}{fig:uc-006-sequence}{UC-006 异常履约方案顺序图}{95mm}
+\ReportFigure{uc-006-sequence}{fig:uc-006-sequence}{UC-006 异常履约方案顺序图}{108mm}
 \end{ReportFigureBlock}
+\endgroup
 
 \clearpage
 
@@ -780,6 +795,8 @@
 
 \clearpage
 
+\begingroup
+\setlength{\parskip}{1.2pt}
 \subsection{归还验收（UC-007）}\label{sec:uc-007}
 
 \CaseLabel{（1）用例说明}
@@ -814,8 +831,9 @@
 
 顾客预约上门取回后，归还控制器生成取回任务。运营人员记录交还和返库时间，按交付清单逐件验收。控制器依据单件验收结果更新器材状态，依据全部明细的处理结果更新订单。
 
-\ReportFigure{uc-007-sequence}{fig:uc-007-sequence}{UC-007 归还验收顺序图}{95mm}
+\ReportFigure{uc-007-sequence}{fig:uc-007-sequence}{UC-007 归还验收顺序图}{106mm}
 \end{ReportFigureBlock}
+\endgroup
 
 \clearpage
 
@@ -884,7 +902,7 @@
 
 结算控制器核算费用，客服核对计费依据，顾客确认明细。客服受理并初核费用异议，未解决的项目由管理人员复核。顾客确认后，系统生成结算单，款项结清后更新订单。
 
-\ReportFigure{uc-008-sequence}{fig:uc-008-sequence}{UC-008 付款顺序图}{95mm}
+\ReportFigure{uc-008-sequence}{fig:uc-008-sequence}{UC-008 付款顺序图}{109mm}
 \end{ReportFigureBlock}
 
 \clearpage
@@ -1122,7 +1140,7 @@
 
 管理人员提交报价后，报价控制器校验收费项目、适用条件和生效区间。校验通过的报价经管理人员确认后发布。系统在指定日期启用新版本，并向选租界面返回适用的价格。
 
-\ReportFigure{uc-011-sequence}{fig:uc-011-sequence}{UC-011 动态定价顺序图}{95mm}
+\ReportFigure{uc-011-sequence}{fig:uc-011-sequence}{UC-011 动态定价顺序图}{99mm}
 \end{ReportFigureBlock}
 
 \clearpage

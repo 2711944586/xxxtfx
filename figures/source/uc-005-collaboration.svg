@@ -2,131 +2,109 @@
   <title id="diagram-title">UC-005 订单变更协作图</title>
   <g id="object-network" transform="translate(7.500 506.000)">
     <g id="links">
-      <path d="M 389.23 -460.85 L 389.23 -382.12 L 420.39 -382.12" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 订单界面"/>
-      <path d="M 512.01 -460.85 L 474.98 -382.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营人员 / 订单界面"/>
-      <path d="M 435.57 -343.78 L 435.57 -326.58 L 398.8 -326.58 L 398.8 -283.73999999999995 L 360.35 -283.73999999999995 L 360.35 -265.14" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 变更控制器"/>
-      <path d="M 485.09 -343.88 L 517.01 -343.88 L 517.01 -270.14 L 543.2 -270.14 L 543.2 -194.58 L 565.96 -194.58 L 565.96 -129.57" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 支付渠道"/>
-      <path d="M 289.69 -231.77 L 202.0 -231.77 L 202.0 -166.74 L 173.42 -166.74 L 173.42 -129.57" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 订单"/>
-      <path d="M 289.72 -233.35 L 289.72 -226.77 L 197.0 -226.77 L 197.0 -196.74 L 112.8 -196.74 L 112.8 -36.92 L 113.7 -36.92" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 档期占用"/>
-      <path d="M 379.75 -226.88 L 536.89 -129.54" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 支付渠道"/>
-      <path d="M 365.26 -226.88 L 390.2 -226.88 L 390.2 -38.22 L 398.66 -38.22" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 交易流水"/>
-      <path d="M 314.02 -226.88 L 314.02 -221.77 L 287.2 -221.77 L 287.2 -129.61 L 289.65 -129.61" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 任务"/>
+      <path d="M 389.23 -460.85 L 389.23 -382.12 L 420.39 -382.12" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="顾客 / 订单界面" />
+      <path d="M 512.01 -460.85 L 474.98 -382.32" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="运营人员 / 订单界面" />
+      <path d="M 435.57 -343.78 L 435.57 -326.58 L 398.8 -326.58 L 398.8 -283.73999999999995 L 360.35 -283.73999999999995 L 360.35 -265.14" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 变更控制器" />
+      <path d="M 485.09 -343.88 L 517.01 -343.88 L 517.01 -270.14 L 543.2 -270.14 L 543.2 -194.58 L 565.96 -194.58 L 565.96 -129.57" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="订单界面 / 支付渠道" />
+      <path d="M 289.69 -231.77 L 202.0 -231.77 L 202.0 -166.74 L 173.42 -166.74 L 173.42 -129.57" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 订单" />
+      <path d="M 289.72 -233.35 L 289.72 -226.77 L 197.0 -226.77 L 197.0 -196.74 L 112.8 -196.74 L 112.8 -36.92 L 113.7 -36.92" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 档期占用" />
+      <path d="M 379.75 -226.88 L 536.89 -129.54" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 支付渠道" />
+      <path d="M 365.26 -226.88 L 390.2 -226.88 L 390.2 -38.22 L 398.66 -38.22" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 交易流水" />
+      <path d="M 314.02 -226.88 L 314.02 -221.77 L 287.2 -221.77 L 287.2 -129.61 L 289.65 -129.61" fill="none" stroke="#a84164" stroke-width="1.05" stroke-linejoin="miter" data-link="变更控制器 / 任务" />
     </g>
     <g id="edge-messages">
-      <g data-link="顾客 / 订单界面">
-        <rect x="390.32" y="-441.375" width="94.8633" height="11.87" fill="white"/>
-        <rect x="390.32" y="-427.725" width="56.96" height="11.87" fill="white"/>
-        <rect x="390.32" y="-414.075" width="63.0534" height="11.87" fill="white"/>
+      <g data-link="顾客 / 订单界面" transform="translate(3 -17)">
         <text x="391.5" y="-431.82" font-size="10.92" fill="#19232c" data-number="1" data-line="0">1：申请改期或续租</text>
         <text x="391.5" y="-418.17" font-size="10.92" fill="#19232c" data-number="1" data-line="1">并填新时段</text>
         <text x="391.5" y="-404.52" font-size="10.92" fill="#19232c" data-number="6" data-line="0">6：确认变更</text>
       </g>
       <g data-link="运营人员 / 订单界面">
-        <rect x="506.82" y="-435.05" width="64.7787" height="11.87" fill="white"/>
-        <rect x="506.82" y="-421.4" width="46.04" height="11.87" fill="white"/>
         <text x="508" y="-425.495" font-size="10.92" fill="#19232c" data-number="1a" data-line="0">1a：[经授权]</text>
         <text x="508" y="-411.845" font-size="10.92" fill="#19232c" data-number="1a" data-line="1">代办变更</text>
       </g>
-      <g data-link="订单界面 / 变更控制器">
-        <rect x="418.32" y="-324.375" width="84.8934" height="11.87" fill="white"/>
-        <rect x="418.32" y="-310.725" width="63.0534" height="11.87" fill="white"/>
-        <rect x="418.32" y="-297.075" width="56.96" height="11.87" fill="white"/>
+      <g data-link="订单界面 / 变更控制器" transform="translate(0 1)">
         <text x="419.5" y="-314.82" font-size="10.92" fill="#19232c" data-number="2" data-line="0">2：提交变更申请</text>
         <text x="419.5" y="-301.17" font-size="10.92" fill="#19232c" data-number="5" data-line="0">5：返回方案</text>
         <text x="419.5" y="-287.52" font-size="10.92" fill="#19232c" data-number="5" data-line="1">及费用差额</text>
       </g>
-      <g data-link="订单界面 / 支付渠道">
-        <rect x="543.32" y="-259.55" width="70.5663" height="11.87" fill="white"/>
-        <rect x="543.32" y="-245.9" width="46.04" height="11.87" fill="white"/>
+      <g data-link="订单界面 / 支付渠道" transform="translate(3 1)">
         <text x="544.5" y="-249.995" font-size="10.92" fill="#19232c" data-number="8" data-line="0">8：[需要补款]</text>
         <text x="544.5" y="-236.345" font-size="10.92" fill="#19232c" data-number="8" data-line="1">发起补款</text>
       </g>
-      <g data-link="变更控制器 / 订单">
-        <rect x="202.32" y="-207.375" width="63.0424" height="11.87" fill="white"/>
-        <rect x="202.32" y="-193.725" width="56.96" height="11.87" fill="white"/>
-        <rect x="202.32" y="-180.075" width="67.2466" height="11.87" fill="white"/>
+      <g data-link="变更控制器 / 订单" transform="translate(3 1)">
         <text x="203.5" y="-197.82" font-size="10.92" fill="#19232c" data-number="3" data-line="0">3：核对订单</text>
         <text x="203.5" y="-184.17" font-size="10.92" fill="#19232c" data-number="3" data-line="1">归属与状态</text>
         <text x="203.5" y="-170.52" font-size="10.92" fill="#19232c" data-number="11" data-line="0">11：更新订单</text>
       </g>
-      <g data-link="变更控制器 / 档期占用">
-        <rect x="0.32" y="-144.025" width="73.9406" height="11.87" fill="white"/>
-        <rect x="0.32" y="-130.375" width="56.96" height="11.87" fill="white"/>
-        <rect x="0.32" y="-116.725" width="84.7951" height="11.87" fill="white"/>
-        <rect x="0.32" y="-103.075" width="68.1858" height="11.87" fill="white"/>
-        <rect x="0.32" y="-89.425" width="46.04" height="11.87" fill="white"/>
+      <g data-link="变更控制器 / 档期占用" transform="translate(24 1)">
         <text x="1.5" y="-134.47" font-size="10.92" fill="#19232c" data-number="4" data-line="0">4：核对新租期</text>
         <text x="1.5" y="-120.82" font-size="10.92" fill="#19232c" data-number="4" data-line="1">与取还时间</text>
         <text x="1.5" y="-107.17" font-size="10.92" fill="#19232c" data-number="7" data-line="0">7：预留新增器材</text>
         <text x="1.5" y="-93.52" font-size="10.92" fill="#19232c" data-number="13" data-line="0">13：释放替换</text>
         <text x="1.5" y="-79.87" font-size="10.92" fill="#19232c" data-number="13" data-line="1">下的器材</text>
       </g>
-      <g data-link="变更控制器 / 支付渠道">
-        <rect x="455.32" y="-193.725" width="84.937" height="11.87" fill="white"/>
+      <g data-link="变更控制器 / 支付渠道" transform="translate(0 -5)">
         <text x="456.5" y="-184.17" font-size="10.92" fill="#19232c" data-number="9" data-line="0">9：返回补款结果</text>
       </g>
-      <g data-link="变更控制器 / 交易流水">
-        <rect x="396.32" y="-124.05" width="79.1058" height="11.87" fill="white"/>
-        <rect x="396.32" y="-110.4" width="46.04" height="11.87" fill="white"/>
+      <g data-link="变更控制器 / 交易流水" transform="translate(-3 1)">
         <text x="397.5" y="-114.495" font-size="10.92" fill="#19232c" data-number="10" data-line="0">10：核实并登记</text>
         <text x="397.5" y="-100.845" font-size="10.92" fill="#19232c" data-number="10" data-line="1">补款流水</text>
       </g>
-      <g data-link="变更控制器 / 任务">
-        <rect x="287.32" y="-193.725" width="90.0367" height="11.87" fill="white"/>
+      <g data-link="变更控制器 / 任务" transform="translate(3 1)">
         <text x="288.5" y="-184.17" font-size="10.92" fill="#19232c" data-number="12" data-line="0">12：更新交接任务</text>
       </g>
     </g>
     <g id="participants">
       <g transform="translate(389.00 -487.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-        <circle cy="-6" r="3.5"/>
-        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+        <circle cy="-6" r="3.5" />
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
       </g>
       <g data-object="顾客">
         <text x="389" y="-465.6267" font-size="10.944" text-anchor="middle" fill="#19232c">：顾客</text>
-        <path d="M 372.584 -463.274 H 405.416" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 372.584 -463.274 H 405.416" stroke="#19232c" stroke-width="0.63" />
       </g>
       <g transform="translate(517.00 -487.40) scale(0.79)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-        <circle cy="-6" r="3.5"/>
-        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+        <circle cy="-6" r="3.5" />
+        <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
       </g>
       <g data-object="运营人员">
         <text x="517" y="-465.6267" font-size="10.944" text-anchor="middle" fill="#19232c">：运营人员</text>
-        <path d="M 489.640 -463.274 H 544.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 489.640 -463.274 H 544.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="400.08" y="-378.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="400.08" y="-378.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="订单界面">
         <text x="453" y="-359.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：订单界面</text>
-        <path d="M 425.640 -357.254 H 480.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 425.640 -357.254 H 480.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="290.08" y="-261.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="290.08" y="-261.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="变更控制器">
         <text x="343" y="-242.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：变更控制器</text>
-        <path d="M 310.168 -240.254 H 375.832" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 310.168 -240.254 H 375.832" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="114.08" y="-125.9" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="114.08" y="-125.9" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="订单">
         <text x="167" y="-107.1074" font-size="10.944" text-anchor="middle" fill="#19232c">：订单</text>
-        <path d="M 150.584 -104.754 H 183.416" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 150.584 -104.754 H 183.416" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="114.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="114.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="档期占用">
         <text x="167" y="-15.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：档期占用</text>
-        <path d="M 139.640 -13.254 H 194.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 139.640 -13.254 H 194.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="517.08" y="-125.9" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="517.08" y="-125.9" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="支付渠道">
         <text x="570" y="-107.1074" font-size="10.944" text-anchor="middle" fill="#19232c">：支付渠道</text>
-        <path d="M 542.640 -104.754 H 597.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 542.640 -104.754 H 597.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="347.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="347.08" y="-34.4" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="交易流水">
         <text x="400" y="-15.6074" font-size="10.944" text-anchor="middle" fill="#19232c">：交易流水</text>
-        <path d="M 372.640 -13.254 H 427.360" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 372.640 -13.254 H 427.360" stroke="#19232c" stroke-width="0.63" />
       </g>
-      <rect x="238.08" y="-125.9" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+      <rect x="238.08" y="-125.9" width="105.84" height="30.8" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
       <g data-object="任务">
         <text x="291" y="-107.1074" font-size="10.944" text-anchor="middle" fill="#19232c">：任务</text>
-        <path d="M 274.584 -104.754 H 307.416" stroke="#19232c" stroke-width="0.63"/>
+        <path d="M 274.584 -104.754 H 307.416" stroke="#19232c" stroke-width="0.63" />
       </g>
     </g>
   </g>

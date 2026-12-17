@@ -1,151 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 565.00 382.00" width="565.00" height="382.00">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 565 450.7811" width="565.00" height="450.7811">
   <title id="diagram-title">UC-002 租赁方案顺序图</title>
   <g id="lifelines">
-    <path d="M 44.86 47 V 376.00" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="顾客"/>
-    <path d="M 124.07 47 V 376.00" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="选租界面"/>
-    <path d="M 203.29 47 V 376.00" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="方案控制器"/>
-    <path d="M 282.50 47 V 376.00" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="型号/实物档案"/>
-    <path d="M 361.71 47 V 376.00" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用"/>
-    <path d="M 440.93 47 V 376.00" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="报价版本"/>
-    <path d="M 520.14 47 V 376.00" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="需求登记"/>
+    <path d="M 44.86 47 V 444.7811" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="顾客" />
+    <path d="M 124.07 47 V 444.7811" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="选租界面" />
+    <path d="M 203.29 47 V 444.7811" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="方案控制器" />
+    <path d="M 282.50 47 V 444.7811" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="型号/实物档案" />
+    <path d="M 361.71 47 V 444.7811" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用" />
+    <path d="M 440.93 47 V 444.7811" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="报价版本" />
+    <path d="M 520.14 47 V 444.7811" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="需求登记" />
   </g>
   <g id="participants">
     <g transform="translate(44.86 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-      <circle cy="-6" r="3.5"/>
-      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      <circle cy="-6" r="3.5" />
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
     </g>
     <g data-object="顾客">
       <text x="44.857" y="42.3839" font-size="10.8324" text-anchor="middle" fill="#19232c">：顾客</text>
-      <path d="M 28.608 44.713 H 61.106" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 28.608 44.713 H 61.106" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="87.214" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="87.214" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="选租界面">
       <text x="124.071" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：选租界面</text>
-      <path d="M 96.990 33.687 H 151.152" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 96.990 33.687 H 151.152" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="166.429" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="166.429" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="方案控制器">
       <text x="203.286" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：方案控制器</text>
-      <path d="M 170.789 33.687 H 235.783" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 170.789 33.687 H 235.783" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="245.643" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="245.643" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="型号/实物档案">
       <text x="282.5" y="30.8805" font-size="9.2919" text-anchor="middle" fill="#19232c">：型号/实物档案</text>
-      <path d="M 248.343 32.878 H 316.657" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 248.343 32.878 H 316.657" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="324.857" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="324.857" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="档期占用">
       <text x="361.714" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：档期占用</text>
-      <path d="M 334.633 33.687 H 388.795" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 334.633 33.687 H 388.795" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="404.071" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="404.071" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="报价版本">
       <text x="440.929" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：报价版本</text>
-      <path d="M 413.848 33.687 H 468.010" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 413.848 33.687 H 468.010" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="483.286" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="483.286" y="10" width="73.714" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="需求登记">
       <text x="520.143" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：需求登记</text>
-      <path d="M 493.062 33.687 H 547.224" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 493.062 33.687 H 547.224" stroke="#19232c" stroke-width="0.63" />
     </g>
   </g>
   <g id="activations">
-    <rect x="41.857" y="82.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客"/>
-    <rect x="41.857" y="270.6" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客"/>
-    <rect x="41.857" y="331.6" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客"/>
-    <rect x="121.071" y="82.4" width="6" height="161.8" fill="white" stroke="#a84164" stroke-width="0.86" data-object="选租界面"/>
-    <rect x="121.071" y="270.6" width="6" height="29" fill="white" stroke="#a84164" stroke-width="0.86" data-object="选租界面"/>
-    <rect x="121.071" y="331.6" width="6" height="42.4" fill="white" stroke="#a84164" stroke-width="0.86" data-object="选租界面"/>
-    <rect x="200.286" y="114.8" width="6" height="129.4" fill="white" stroke="#a84164" stroke-width="0.86" data-object="方案控制器"/>
-    <rect x="200.286" y="289.6" width="6" height="29" fill="white" stroke="#a84164" stroke-width="0.86" data-object="方案控制器"/>
-    <rect x="200.286" y="364" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="方案控制器"/>
-    <rect x="279.5" y="147.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="型号/实物档案"/>
-    <rect x="358.714" y="166.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用"/>
-    <rect x="437.929" y="185.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="报价版本"/>
-    <rect x="517.143" y="308.6" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="需求登记"/>
+    <rect x="41.857" y="83.5568" width="6" height="12.2089" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客" />
+    <rect x="41.857" y="315.0541" width="6" height="13.7141" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客" />
+    <rect x="41.857" y="393.2244" width="6" height="12.2089" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客" />
+    <rect x="121.071" y="83.5568" width="6" height="202.2276" fill="white" stroke="#a84164" stroke-width="0.86" data-object="选租界面" />
+    <rect x="121.071" y="315.0541" width="6" height="39.7708" fill="white" stroke="#a84164" stroke-width="0.86" data-object="选租界面" />
+    <rect x="121.071" y="393.2244" width="6" height="49.5568" fill="white" stroke="#a84164" stroke-width="0.86" data-object="选租界面" />
+    <rect x="200.286" y="123.1135" width="6" height="162.6708" fill="white" stroke="#a84164" stroke-width="0.86" data-object="方案控制器" />
+    <rect x="200.286" y="341.1108" width="6" height="37.3858" fill="white" stroke="#a84164" stroke-width="0.86" data-object="方案控制器" />
+    <rect x="200.286" y="432.7811" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="方案控制器" />
+    <rect x="279.5" y="162.6703" width="6" height="13.7141" fill="white" stroke="#a84164" stroke-width="0.86" data-object="型号/实物档案" />
+    <rect x="358.714" y="188.727" width="6" height="13.7141" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用" />
+    <rect x="437.929" y="214.7838" width="6" height="12.1351" fill="white" stroke="#a84164" stroke-width="0.86" data-object="报价版本" />
+    <rect x="517.143" y="367.1676" width="6" height="11.329" fill="white" stroke="#a84164" stroke-width="0.86" data-object="需求登记" />
   </g>
   <g id="messages">
     <g data-number="1" data-sender="顾客" data-receiver="选租界面" data-kind="call">
-      <path d="M 47.86 82.40 H 121.07" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 115.07 79.40 L 121.07 82.40 L 115.07 85.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="29.4044" y="53.4383" width="110.1192" height="12.9582" fill="white"/>
-      <text x="84.464" y="63.8048" font-size="11.268" text-anchor="middle" fill="#19232c">1：填写用途、租期、</text>
-      <rect x="43.326" y="66.9383" width="82.276" height="12.9582" fill="white"/>
-      <text x="84.464" y="77.3048" font-size="11.268" text-anchor="middle" fill="#19232c">预算及自带器材</text>
+      <path d="M 47.86 83.5568 H 121.07" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 115.07 80.5568 L 121.07 83.5568 L 115.07 86.5568" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="29.9044" y="49.8" width="109.1192" height="14.4568" fill="white" />
+      <text x="84.464" y="60.8032" font-size="11.268" text-anchor="middle" fill="#19232c">1：填写用途、租期、</text>
+      <rect x="43.826" y="63.3" width="81.276" height="14.4568" fill="white" />
+      <text x="84.464" y="74.3032" font-size="11.268" text-anchor="middle" fill="#19232c">预算及自带器材</text>
     </g>
     <g data-number="2" data-sender="选租界面" data-receiver="方案控制器" data-kind="call">
-      <path d="M 127.07 114.80 H 200.29" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 194.29 111.80 L 200.29 114.80 L 194.29 117.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="130.6652" y="85.8383" width="66.0275" height="12.9582" fill="white"/>
-      <text x="163.679" y="96.2048" font-size="11.268" text-anchor="middle" fill="#19232c">2：查询可租</text>
-      <rect x="139.443" y="99.3383" width="48.472" height="12.9582" fill="white"/>
-      <text x="163.679" y="109.7048" font-size="11.268" text-anchor="middle" fill="#19232c">器材组合</text>
+      <path d="M 127.07 123.1135 H 200.29" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 194.29 120.1135 L 200.29 123.1135 L 194.29 126.1135" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="131.1652" y="89.3568" width="65.0275" height="14.4568" fill="white" />
+      <text x="163.679" y="100.3599" font-size="11.268" text-anchor="middle" fill="#19232c">2：查询可租</text>
+      <rect x="139.943" y="102.8568" width="47.472" height="14.4568" fill="white" />
+      <text x="163.679" y="113.8599" font-size="11.268" text-anchor="middle" fill="#19232c">器材组合</text>
     </g>
     <g data-number="3" data-sender="方案控制器" data-receiver="型号/实物档案" data-kind="call">
-      <path d="M 206.29 147.20 H 279.50" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 273.50 144.20 L 279.50 147.20 L 273.50 150.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="209.8849" y="118.2383" width="66.0163" height="12.9582" fill="white"/>
-      <text x="242.893" y="128.6048" font-size="11.268" text-anchor="middle" fill="#19232c">3：查询型号</text>
-      <rect x="213.023" y="131.7383" width="59.74" height="12.9582" fill="white"/>
-      <text x="242.893" y="142.1048" font-size="11.268" text-anchor="middle" fill="#19232c">接口与配件</text>
+      <path d="M 206.29 162.6703 H 279.50" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 273.50 159.6703 L 279.50 162.6703 L 273.50 165.6703" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="210.3849" y="128.9135" width="65.0163" height="14.4568" fill="white" />
+      <text x="242.893" y="139.9167" font-size="11.268" text-anchor="middle" fill="#19232c">3：查询型号</text>
+      <rect x="213.523" y="142.4135" width="58.74" height="14.4568" fill="white" />
+      <text x="242.893" y="153.4167" font-size="11.268" text-anchor="middle" fill="#19232c">接口与配件</text>
     </g>
     <g data-number="4" data-sender="方案控制器" data-receiver="档期占用" data-kind="call">
-      <path d="M 206.29 166.20 H 358.71" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 352.71 163.20 L 358.71 166.20 L 352.71 169.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="221.3331" y="150.7383" width="122.3337" height="12.9582" fill="white"/>
-      <text x="282.5" y="161.1048" font-size="11.268" text-anchor="middle" fill="#19232c">4：查询可租与交付时间</text>
+      <path d="M 206.29 188.727 H 358.71" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 352.71 185.727 L 358.71 188.727 L 352.71 191.727" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="221.8331" y="168.4703" width="121.3337" height="14.4568" fill="white" />
+      <text x="282.5" y="179.4734" font-size="11.268" text-anchor="middle" fill="#19232c">4：查询可租与交付时间</text>
     </g>
     <g data-number="5" data-sender="方案控制器" data-receiver="报价版本" data-kind="call">
-      <path d="M 206.29 185.20 H 437.93" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 431.93 182.20 L 437.93 185.20 L 431.93 188.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="266.5572" y="169.7383" width="111.0995" height="12.9582" fill="white"/>
-      <text x="322.107" y="180.1048" font-size="11.268" text-anchor="middle" fill="#19232c">5：读取当前有效报价</text>
+      <path d="M 206.29 214.7838 H 437.93" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 431.93 211.7838 L 437.93 214.7838 L 431.93 217.7838" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="267.0572" y="194.527" width="110.0995" height="14.4568" fill="white" />
+      <text x="322.107" y="205.5302" font-size="11.268" text-anchor="middle" fill="#19232c">5：读取当前有效报价</text>
     </g>
     <g data-number="6" data-sender="方案控制器" data-receiver="方案控制器" data-kind="call">
-      <path d="M 206.29 204.20 h 24 v 10 H 206.29" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 212.29 211.20 L 206.29 214.20 L 212.29 217.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="224.3642" y="188.7383" width="88.5635" height="12.9582" fill="white"/>
-      <text x="268.646" y="199.1048" font-size="11.268" text-anchor="middle" fill="#19232c">6：生成推荐方案</text>
+      <path d="M 206.29 237.8406 h 24 v 10 H 206.29" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 212.29 244.8406 L 206.29 247.8406 L 212.29 250.8406" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="224.8642" y="220.5838" width="87.5635" height="14.4568" fill="white" />
+      <text x="268.646" y="231.587" font-size="11.268" text-anchor="middle" fill="#19232c">6：生成推荐方案</text>
     </g>
     <g data-number="7" data-sender="方案控制器" data-receiver="选租界面" data-kind="return">
-      <path d="M 200.29 234.20 H 127.07" stroke="#76324a" stroke-width="1.46" fill="none" stroke-dasharray="7.5 4.5" stroke-linecap="butt"/>
-      <path d="M 134.27 230.40 L 127.07 234.20 L 134.27 238.00" stroke="#76324a" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="113.8139" y="218.7383" width="99.7301" height="12.9582" fill="white"/>
-      <text x="163.679" y="229.1048" font-size="11.268" text-anchor="middle" fill="#19232c">7：返回方案及费用</text>
+      <path d="M 200.29 274.6973 H 127.07" stroke="#76324a" stroke-width="1.46" fill="none" stroke-dasharray="7.5 4.5" stroke-linecap="butt" />
+      <path d="M 134.27 270.8973 L 127.07 274.6973 L 134.27 278.4973" stroke="#76324a" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="114.3139" y="253.6406" width="98.7301" height="14.4568" fill="white" />
+      <text x="163.679" y="264.6437" font-size="11.268" text-anchor="middle" fill="#19232c">7：返回方案及费用</text>
     </g>
     <g data-number="8" data-sender="顾客" data-receiver="选租界面" data-kind="call">
-      <path d="M 47.86 270.60 H 121.07" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 115.07 267.60 L 121.07 270.60 L 115.07 273.60" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="30.672" y="241.6383" width="107.5839" height="12.9582" fill="white"/>
-      <text x="84.464" y="252.0048" font-size="11.268" text-anchor="middle" fill="#19232c">8：[缺货且顾客同意]</text>
-      <rect x="60.228" y="255.1383" width="48.472" height="12.9582" fill="white"/>
-      <text x="84.464" y="265.5048" font-size="11.268" text-anchor="middle" fill="#19232c">登记需求</text>
+      <path d="M 47.86 315.0541 H 121.07" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 115.07 312.0541 L 121.07 315.0541 L 115.07 318.0541" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="31.172" y="281.2973" width="106.5839" height="14.4568" fill="white" />
+      <text x="84.464" y="292.3005" font-size="11.268" text-anchor="middle" fill="#19232c">8：[缺货且顾客同意]</text>
+      <rect x="60.728" y="294.7973" width="47.472" height="14.4568" fill="white" />
+      <text x="84.464" y="305.8005" font-size="11.268" text-anchor="middle" fill="#19232c">登记需求</text>
     </g>
     <g data-number="8a" data-sender="选租界面" data-receiver="方案控制器" data-kind="call">
-      <path d="M 127.07 289.60 H 200.29" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 194.29 286.60 L 200.29 289.60 L 194.29 292.60" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="116.2591" y="274.1383" width="94.8398" height="12.9582" fill="white"/>
-      <text x="163.679" y="284.5048" font-size="11.268" text-anchor="middle" fill="#19232c">8a：提交缺货需求</text>
+      <path d="M 127.07 341.1108 H 200.29" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 194.29 338.1108 L 200.29 341.1108 L 194.29 344.1108" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="116.7591" y="320.8541" width="93.8398" height="14.4568" fill="white" />
+      <text x="163.679" y="331.8572" font-size="11.268" text-anchor="middle" fill="#19232c">8a：提交缺货需求</text>
     </g>
     <g data-number="9" data-sender="方案控制器" data-receiver="需求登记" data-kind="call">
-      <path d="M 206.29 308.60 H 517.14" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 511.14 305.60 L 517.14 308.60 L 511.14 311.60" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="317.4097" y="293.1383" width="88.6086" height="12.9582" fill="white"/>
-      <text x="361.714" y="303.5048" font-size="11.268" text-anchor="middle" fill="#19232c">9：保存需求登记</text>
+      <path d="M 206.29 367.1676 H 517.14" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 511.14 364.1676 L 517.14 367.1676 L 511.14 370.1676" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="317.9097" y="346.9108" width="87.6086" height="14.4568" fill="white" />
+      <text x="361.714" y="357.914" font-size="11.268" text-anchor="middle" fill="#19232c">9：保存需求登记</text>
     </g>
     <g data-number="10" data-sender="顾客" data-receiver="选租界面" data-kind="call">
-      <path d="M 47.86 331.60 H 121.07" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 115.07 328.60 L 121.07 331.60 L 115.07 334.60" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="48.8022" y="316.1383" width="71.3235" height="12.9582" fill="white"/>
-      <text x="84.464" y="326.5048" font-size="11.268" text-anchor="middle" fill="#19232c">10：选定组合</text>
+      <path d="M 47.86 393.2244 H 121.07" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 115.07 390.2244 L 121.07 393.2244 L 115.07 396.2244" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="49.3022" y="372.9676" width="70.3235" height="14.4568" fill="white" />
+      <text x="84.464" y="383.9708" font-size="11.268" text-anchor="middle" fill="#19232c">10：选定组合</text>
     </g>
     <g data-number="11" data-sender="选租界面" data-receiver="方案控制器" data-kind="call">
-      <path d="M 127.07 364.00 H 200.29" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 194.29 361.00 L 200.29 364.00 L 194.29 367.00" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="122.8678" y="335.0383" width="81.6225" height="12.9582" fill="white"/>
-      <text x="163.679" y="345.4048" font-size="11.268" text-anchor="middle" fill="#19232c">11：将选定方案</text>
-      <rect x="108.4278" y="348.5383" width="110.5023" height="12.9582" fill="white"/>
-      <text x="163.679" y="358.9048" font-size="11.268" text-anchor="middle" fill="#19232c">带入预约（UC-003）</text>
+      <path d="M 127.07 432.7811 H 200.29" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 194.29 429.7811 L 200.29 432.7811 L 194.29 435.7811" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="123.3678" y="399.0244" width="80.6225" height="14.4568" fill="white" />
+      <text x="163.679" y="410.0275" font-size="11.268" text-anchor="middle" fill="#19232c">11：将选定方案</text>
+      <rect x="108.9278" y="412.5244" width="109.5023" height="14.4568" fill="white" />
+      <text x="163.679" y="423.5275" font-size="11.268" text-anchor="middle" fill="#19232c">带入预约（UC-003）</text>
     </g>
   </g>
 </svg>

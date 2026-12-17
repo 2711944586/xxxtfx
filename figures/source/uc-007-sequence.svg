@@ -1,164 +1,164 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 640.00 344.20" width="640.00" height="344.20">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 640 414.2181" width="640.00" height="414.2181">
   <title id="diagram-title">UC-007 归还验收顺序图</title>
   <g id="lifelines">
-    <path d="M 40.28 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="顾客"/>
-    <path d="M 110.21 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单界面"/>
-    <path d="M 180.14 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="运营人员"/>
-    <path d="M 250.07 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="运营终端"/>
-    <path d="M 320.00 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="归还控制器"/>
-    <path d="M 389.93 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="任务"/>
-    <path d="M 459.86 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="归还/验收记录"/>
-    <path d="M 529.79 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用"/>
-    <path d="M 599.72 47 V 338.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单"/>
+    <path d="M 40.28 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="顾客" />
+    <path d="M 110.21 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单界面" />
+    <path d="M 180.14 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="运营人员" />
+    <path d="M 250.07 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="运营终端" />
+    <path d="M 320.00 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="归还控制器" />
+    <path d="M 389.93 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="任务" />
+    <path d="M 459.86 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="归还/验收记录" />
+    <path d="M 529.79 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用" />
+    <path d="M 599.72 47 V 408.2181" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单" />
   </g>
   <g id="participants">
     <g transform="translate(40.28 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-      <circle cy="-6" r="3.5"/>
-      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      <circle cy="-6" r="3.5" />
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
     </g>
     <g data-object="顾客">
       <text x="40.278" y="42.3839" font-size="10.8324" text-anchor="middle" fill="#19232c">：顾客</text>
-      <path d="M 24.029 44.713 H 56.527" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 24.029 44.713 H 56.527" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="77.931" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="77.931" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="订单界面">
       <text x="110.208" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：订单界面</text>
-      <path d="M 83.127 33.687 H 137.289" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 83.127 33.687 H 137.289" stroke="#19232c" stroke-width="0.63" />
     </g>
     <g transform="translate(180.14 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-      <circle cy="-6" r="3.5"/>
-      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      <circle cy="-6" r="3.5" />
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
     </g>
     <g data-object="运营人员">
       <text x="180.139" y="42.3839" font-size="10.8324" text-anchor="middle" fill="#19232c">：运营人员</text>
-      <path d="M 153.058 44.713 H 207.220" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 153.058 44.713 H 207.220" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="217.792" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="217.792" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="运营终端">
       <text x="250.069" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：运营终端</text>
-      <path d="M 222.988 33.687 H 277.150" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 222.988 33.687 H 277.150" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="287.722" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="287.722" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="归还控制器">
       <text x="320" y="31.0564" font-size="9.8593" text-anchor="middle" fill="#19232c">：归还控制器</text>
-      <path d="M 290.422 33.176 H 349.578" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 290.422 33.176 H 349.578" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="362" y="10" width="52" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="362" y="10" width="52" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="任务">
       <text x="388" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：任务</text>
-      <path d="M 371.751 33.687 H 404.249" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 371.751 33.687 H 404.249" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="418" y="10" width="74" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="418" y="10" width="74" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="归还/验收记录">
       <text x="455" y="30.8925" font-size="9.3308" text-anchor="middle" fill="#19232c">：归还/验收记录</text>
-      <path d="M 420.700 32.899 H 489.300" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 420.700 32.899 H 489.300" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="497.514" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="497.514" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="档期占用">
       <text x="529.792" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：档期占用</text>
-      <path d="M 502.711 33.687 H 556.873" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 502.711 33.687 H 556.873" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="567.444" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="567.444" y="10" width="64.556" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="订单">
       <text x="599.722" y="31.358" font-size="10.8324" text-anchor="middle" fill="#19232c">：订单</text>
-      <path d="M 583.473 33.687 H 615.971" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 583.473 33.687 H 615.971" stroke="#19232c" stroke-width="0.63" />
     </g>
   </g>
   <g id="activations">
-    <rect x="37.278" y="82.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客"/>
-    <rect x="107.208" y="82.4" width="6" height="29" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单界面"/>
-    <rect x="177.139" y="156.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营人员"/>
-    <rect x="177.139" y="250.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营人员"/>
-    <rect x="247.069" y="156.8" width="6" height="29" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营终端"/>
-    <rect x="247.069" y="250.2" width="6" height="29" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营终端"/>
-    <rect x="317" y="101.4" width="6" height="29" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还控制器"/>
-    <rect x="317" y="175.8" width="6" height="48" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还控制器"/>
-    <rect x="317" y="269.2" width="6" height="67" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还控制器"/>
-    <rect x="386.931" y="120.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="任务"/>
-    <rect x="456.861" y="194.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还/验收记录"/>
-    <rect x="456.861" y="288.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还/验收记录"/>
-    <rect x="526.792" y="307.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用"/>
-    <rect x="596.722" y="213.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单"/>
-    <rect x="596.722" y="326.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单"/>
+    <rect x="37.278" y="83.4765" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="顾客" />
+    <rect x="107.208" y="83.4765" width="6" height="39.6484" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单界面" />
+    <rect x="177.139" y="174.906" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营人员" />
+    <rect x="177.139" y="292.3121" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营人员" />
+    <rect x="247.069" y="174.906" width="6" height="39.6484" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营终端" />
+    <rect x="247.069" y="292.3121" width="6" height="39.6484" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营终端" />
+    <rect x="317" y="109.453" width="6" height="36.8217" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还控制器" />
+    <rect x="317" y="200.8826" width="6" height="62.7982" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还控制器" />
+    <rect x="317" y="318.2886" width="6" height="87.9295" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还控制器" />
+    <rect x="386.931" y="135.4295" width="6" height="10.8452" fill="white" stroke="#a84164" stroke-width="0.86" data-object="任务" />
+    <rect x="456.861" y="226.8591" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还/验收记录" />
+    <rect x="456.861" y="344.2651" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="归还/验收记录" />
+    <rect x="526.792" y="370.2416" width="6" height="13.6718" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用" />
+    <rect x="596.722" y="252.8356" width="6" height="10.8452" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单" />
+    <rect x="596.722" y="396.2181" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单" />
   </g>
   <g id="messages">
     <g data-number="1" data-sender="顾客" data-receiver="订单界面" data-kind="call">
-      <path d="M 43.28 82.40 H 107.21" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 101.21 79.40 L 107.21 82.40 L 101.21 85.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="31.7315" y="53.4585" width="87.0229" height="12.872" fill="white"/>
-      <text x="75.243" y="63.7561" font-size="11.193" text-anchor="middle" fill="#19232c">1：选择待还器材</text>
-      <rect x="45.5605" y="66.9585" width="59.365" height="12.872" fill="white"/>
-      <text x="75.243" y="77.2561" font-size="11.193" text-anchor="middle" fill="#19232c">和取回时段</text>
+      <path d="M 43.28 83.4765 H 107.21" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 101.21 80.4765 L 107.21 83.4765 L 101.21 86.4765" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="32.2315" y="49.8" width="86.0229" height="14.3765" fill="white" />
+      <text x="75.243" y="60.7379" font-size="11.193" text-anchor="middle" fill="#19232c">1：选择待还器材</text>
+      <rect x="46.0605" y="63.3" width="58.365" height="14.3765" fill="white" />
+      <text x="75.243" y="74.2379" font-size="11.193" text-anchor="middle" fill="#19232c">和取回时段</text>
     </g>
     <g data-number="2" data-sender="订单界面" data-receiver="归还控制器" data-kind="call">
-      <path d="M 113.21 101.40 H 317.00" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 311.00 98.40 L 317.00 101.40 L 311.00 104.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="171.1057" y="85.9585" width="87.9967" height="12.872" fill="white"/>
-      <text x="215.104" y="96.2561" font-size="11.193" text-anchor="middle" fill="#19232c">2：提交归还预约</text>
+      <path d="M 113.21 109.453 H 317.00" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 311.00 106.453 L 317.00 109.453 L 311.00 112.453" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="171.6057" y="89.2765" width="86.9967" height="14.3765" fill="white" />
+      <text x="215.104" y="100.2144" font-size="11.193" text-anchor="middle" fill="#19232c">2：提交归还预约</text>
     </g>
     <g data-number="3" data-sender="归还控制器" data-receiver="任务" data-kind="call">
-      <path d="M 323.00 120.40 H 386.93" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 380.93 117.40 L 386.93 120.40 L 380.93 123.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="310.9722" y="104.9585" width="87.9855" height="12.872" fill="white"/>
-      <text x="354.965" y="115.2561" font-size="11.193" text-anchor="middle" fill="#19232c">3：生成取回任务</text>
+      <path d="M 323.00 135.4295 H 386.93" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 380.93 132.4295 L 386.93 135.4295 L 380.93 138.4295" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="311.4722" y="115.253" width="86.9855" height="14.3765" fill="white" />
+      <text x="354.965" y="126.1909" font-size="11.193" text-anchor="middle" fill="#19232c">3：生成取回任务</text>
     </g>
     <g data-number="4" data-sender="运营人员" data-receiver="运营终端" data-kind="call">
-      <path d="M 183.14 156.80 H 247.07" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 241.07 153.80 L 247.07 156.80 L 241.07 159.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="182.3154" y="127.8585" width="65.5771" height="12.872" fill="white"/>
-      <text x="215.104" y="138.1561" font-size="11.193" text-anchor="middle" fill="#19232c">4：登记取件</text>
-      <rect x="196.6145" y="141.3585" width="36.979" height="12.872" fill="white"/>
-      <text x="215.104" y="151.6561" font-size="11.193" text-anchor="middle" fill="#19232c">与返店</text>
+      <path d="M 183.14 174.906 H 247.07" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 241.07 171.906 L 247.07 174.906 L 241.07 177.906" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="182.8154" y="141.2295" width="64.5771" height="14.3765" fill="white" />
+      <text x="215.104" y="152.1674" font-size="11.193" text-anchor="middle" fill="#19232c">4：登记取件</text>
+      <rect x="197.1145" y="154.7295" width="35.979" height="14.3765" fill="white" />
+      <text x="215.104" y="165.6674" font-size="11.193" text-anchor="middle" fill="#19232c">与返店</text>
     </g>
     <g data-number="5" data-sender="运营终端" data-receiver="归还控制器" data-kind="call">
-      <path d="M 253.07 175.80 H 317.00" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 311.00 172.80 L 317.00 175.80 L 311.00 178.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="241.0367" y="160.3585" width="87.9967" height="12.872" fill="white"/>
-      <text x="285.035" y="170.6561" font-size="11.193" text-anchor="middle" fill="#19232c">5：提交交接时间</text>
+      <path d="M 253.07 200.8826 H 317.00" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 311.00 197.8826 L 317.00 200.8826 L 311.00 203.8826" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="241.5367" y="180.706" width="86.9967" height="14.3765" fill="white" />
+      <text x="285.035" y="191.644" font-size="11.193" text-anchor="middle" fill="#19232c">5：提交交接时间</text>
     </g>
     <g data-number="6" data-sender="归还控制器" data-receiver="归还/验收记录" data-kind="call">
-      <path d="M 323.00 194.80 H 456.86" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 450.86 191.80 L 456.86 194.80 L 450.86 197.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="334.7397" y="179.3585" width="110.3827" height="12.872" fill="white"/>
-      <text x="389.931" y="189.6561" font-size="11.193" text-anchor="middle" fill="#19232c">6：逐件登记实收器材</text>
+      <path d="M 323.00 226.8591 H 456.86" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 450.86 223.8591 L 456.86 226.8591 L 450.86 229.8591" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="335.2397" y="206.6826" width="109.3827" height="14.3765" fill="white" />
+      <text x="389.931" y="217.6205" font-size="11.193" text-anchor="middle" fill="#19232c">6：逐件登记实收器材</text>
     </g>
     <g data-number="7" data-sender="归还控制器" data-receiver="订单" data-kind="call">
-      <path d="M 323.00 213.80 H 596.72" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 590.72 210.80 L 596.72 213.80 L 590.72 216.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="393.8404" y="198.3585" width="132.0411" height="12.872" fill="white"/>
-      <text x="459.861" y="208.6561" font-size="11.193" text-anchor="middle" fill="#19232c">7：[器材收齐] 转为待验收</text>
+      <path d="M 323.00 252.8356 H 596.72" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 590.72 249.8356 L 596.72 252.8356 L 590.72 255.8356" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="394.3404" y="232.6591" width="131.0411" height="14.3765" fill="white" />
+      <text x="459.861" y="243.597" font-size="11.193" text-anchor="middle" fill="#19232c">7：[器材收齐] 转为待验收</text>
     </g>
     <g data-number="8" data-sender="运营人员" data-receiver="运营终端" data-kind="call">
-      <path d="M 183.14 250.20 H 247.07" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 241.07 247.20 L 247.07 250.20 L 241.07 253.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="176.7022" y="221.2585" width="76.8037" height="12.872" fill="white"/>
-      <text x="215.104" y="231.5561" font-size="11.193" text-anchor="middle" fill="#19232c">8：检查数量、</text>
-      <rect x="185.4215" y="234.7585" width="59.365" height="12.872" fill="white"/>
-      <text x="215.104" y="245.0561" font-size="11.193" text-anchor="middle" fill="#19232c">外观和功能</text>
+      <path d="M 183.14 292.3121 H 247.07" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 241.07 289.3121 L 247.07 292.3121 L 241.07 295.3121" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="177.2022" y="258.6356" width="75.8037" height="14.3765" fill="white" />
+      <text x="215.104" y="269.5735" font-size="11.193" text-anchor="middle" fill="#19232c">8：检查数量、</text>
+      <rect x="185.9215" y="272.1356" width="58.365" height="14.3765" fill="white" />
+      <text x="215.104" y="283.0735" font-size="11.193" text-anchor="middle" fill="#19232c">外观和功能</text>
     </g>
     <g data-number="9" data-sender="运营终端" data-receiver="归还控制器" data-kind="call">
-      <path d="M 253.07 269.20 H 317.00" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 311.00 266.20 L 317.00 269.20 L 311.00 272.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="241.0143" y="253.7585" width="88.0415" height="12.872" fill="white"/>
-      <text x="285.035" y="264.0561" font-size="11.193" text-anchor="middle" fill="#19232c">9：提交验收结果</text>
+      <path d="M 253.07 318.2886 H 317.00" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 311.00 315.2886 L 317.00 318.2886 L 311.00 321.2886" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="241.5143" y="298.1121" width="87.0415" height="14.3765" fill="white" />
+      <text x="285.035" y="309.05" font-size="11.193" text-anchor="middle" fill="#19232c">9：提交验收结果</text>
     </g>
     <g data-number="10" data-sender="归还控制器" data-receiver="归还/验收记录" data-kind="call">
-      <path d="M 323.00 288.20 H 456.86" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 450.86 285.20 L 456.86 288.20 L 450.86 291.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="332.1093" y="272.7585" width="115.6434" height="12.872" fill="white"/>
-      <text x="389.931" y="283.0561" font-size="11.193" text-anchor="middle" fill="#19232c">10：逐件保存验收结果</text>
+      <path d="M 323.00 344.2651 H 456.86" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 450.86 341.2651 L 456.86 344.2651 L 450.86 347.2651" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="332.6093" y="324.0886" width="114.6434" height="14.3765" fill="white" />
+      <text x="389.931" y="335.0265" font-size="11.193" text-anchor="middle" fill="#19232c">10：逐件保存验收结果</text>
     </g>
     <g data-number="11" data-sender="归还控制器" data-receiver="档期占用" data-kind="call">
-      <path d="M 323.00 307.20 H 526.79" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 520.79 304.20 L 526.79 307.20 L 520.79 310.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="367.5556" y="291.7585" width="114.6808" height="12.872" fill="white"/>
-      <text x="424.896" y="302.0561" font-size="11.193" text-anchor="middle" fill="#19232c">11：合格器材恢复可租</text>
+      <path d="M 323.00 370.2416 H 526.79" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 520.79 367.2416 L 526.79 370.2416 L 520.79 373.2416" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="368.0556" y="350.0651" width="113.6808" height="14.3765" fill="white" />
+      <text x="424.896" y="361.003" font-size="11.193" text-anchor="middle" fill="#19232c">11：合格器材恢复可租</text>
     </g>
     <g data-number="12" data-sender="归还控制器" data-receiver="订单" data-kind="call">
-      <path d="M 323.00 326.20 H 596.72" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 590.72 323.20 L 596.72 326.20 L 590.72 329.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="357.5751" y="310.7585" width="204.5718" height="12.872" fill="white"/>
-      <text x="459.861" y="321.0561" font-size="11.193" text-anchor="middle" fill="#19232c">12：[验收和待还项均已处理] 转为待结算</text>
+      <path d="M 323.00 396.2181 H 596.72" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 590.72 393.2181 L 596.72 396.2181 L 590.72 399.2181" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="358.0751" y="376.0416" width="203.5718" height="14.3765" fill="white" />
+      <text x="459.861" y="386.9795" font-size="11.193" text-anchor="middle" fill="#19232c">12：[验收和待还项均已处理] 转为待结算</text>
     </g>
   </g>
 </svg>

@@ -1,105 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 565.00 241.20" width="565.00" height="241.20">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title" font-family="Noto Serif CJK SC, SimSun, serif" viewBox="0 0 565 276.3685" width="565.00" height="276.3685">
   <title id="diagram-title">UC-010 器材档案顺序图</title>
   <g id="lifelines">
-    <path d="M 51.42 47 V 235.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="运营人员"/>
-    <path d="M 143.85 47 V 235.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档案维护界面"/>
-    <path d="M 236.28 47 V 235.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档案控制器"/>
-    <path d="M 328.72 47 V 235.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="型号/实物档案"/>
-    <path d="M 421.15 47 V 235.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用"/>
-    <path d="M 513.58 47 V 235.20" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单"/>
+    <path d="M 51.42 47 V 270.3685" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="运营人员" />
+    <path d="M 143.85 47 V 270.3685" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档案维护界面" />
+    <path d="M 236.28 47 V 270.3685" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档案控制器" />
+    <path d="M 328.72 47 V 270.3685" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="型号/实物档案" />
+    <path d="M 421.15 47 V 270.3685" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="档期占用" />
+    <path d="M 513.58 47 V 270.3685" stroke="#47515a" stroke-width="0.74" stroke-dasharray="5.3 3.7" data-object="订单" />
   </g>
   <g id="participants">
     <g transform="translate(51.42 16.00) scale(0.9)" fill="none" stroke="#a84164" stroke-width="1.12" stroke-linecap="round">
-      <circle cy="-6" r="3.5"/>
-      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14"/>
+      <circle cy="-6" r="3.5" />
+      <path d="M 0 -2.5 V 7 M -6 2 H 6 M -5 14 L 0 7 L 5 14" />
     </g>
     <g data-object="运营人员">
       <text x="51.417" y="42.2445" font-size="9.6707" text-anchor="middle" fill="#19232c">：运营人员</text>
-      <path d="M 27.240 44.324 H 75.594" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 27.240 44.324 H 75.594" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="100.433" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="100.433" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="档案维护界面">
       <text x="143.85" y="30.9979" font-size="9.6707" text-anchor="middle" fill="#19232c">：档案维护界面</text>
-      <path d="M 110.002 33.077 H 177.698" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 110.002 33.077 H 177.698" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="192.867" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="192.867" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="档案控制器">
       <text x="236.283" y="30.9979" font-size="9.6707" text-anchor="middle" fill="#19232c">：档案控制器</text>
-      <path d="M 207.271 33.077 H 265.295" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 207.271 33.077 H 265.295" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="285.3" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="285.3" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="型号/实物档案">
       <text x="328.717" y="30.9979" font-size="9.6707" text-anchor="middle" fill="#19232c">：型号/实物档案</text>
-      <path d="M 293.167 33.077 H 364.267" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 293.167 33.077 H 364.267" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="377.733" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="377.733" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="档期占用">
       <text x="421.15" y="30.9979" font-size="9.6707" text-anchor="middle" fill="#19232c">：档期占用</text>
-      <path d="M 396.973 33.077 H 445.327" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 396.973 33.077 H 445.327" stroke="#19232c" stroke-width="0.63" />
     </g>
-    <rect x="470.167" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9"/>
+    <rect x="470.167" y="10" width="86.833" height="36" rx="0.7" fill="#ffffcc" stroke="#a84164" stroke-width="0.9" />
     <g data-object="订单">
       <text x="513.583" y="30.9979" font-size="9.6707" text-anchor="middle" fill="#19232c">：订单</text>
-      <path d="M 499.077 33.077 H 528.089" stroke="#19232c" stroke-width="0.63"/>
+      <path d="M 499.077 33.077 H 528.089" stroke="#19232c" stroke-width="0.63" />
     </g>
   </g>
   <g id="activations">
-    <rect x="48.417" y="82.4" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营人员"/>
-    <rect x="140.85" y="82.4" width="6" height="150.8" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档案维护界面"/>
-    <rect x="233.283" y="101.4" width="6" height="131.8" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档案控制器"/>
-    <rect x="325.717" y="133.8" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="型号/实物档案"/>
-    <rect x="325.717" y="166.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="型号/实物档案"/>
-    <rect x="418.15" y="185.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用"/>
-    <rect x="510.583" y="204.2" width="6" height="10" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单"/>
+    <rect x="48.417" y="82.4" width="6" height="12.9972" fill="white" stroke="#a84164" stroke-width="0.86" data-object="运营人员" />
+    <rect x="140.85" y="82.4" width="6" height="185.9685" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档案维护界面" />
+    <rect x="233.283" y="107.0948" width="6" height="161.2738" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档案控制器" />
+    <rect x="325.717" y="145.2895" width="6" height="11.7885" fill="white" stroke="#a84164" stroke-width="0.86" data-object="型号/实物档案" />
+    <rect x="325.717" y="183.4843" width="6" height="12.9972" fill="white" stroke="#a84164" stroke-width="0.86" data-object="型号/实物档案" />
+    <rect x="418.15" y="208.179" width="6" height="12.9972" fill="white" stroke="#a84164" stroke-width="0.86" data-object="档期占用" />
+    <rect x="510.583" y="232.8738" width="6" height="13.4183" fill="white" stroke="#a84164" stroke-width="0.86" data-object="订单" />
   </g>
   <g id="messages">
     <g data-number="1" data-sender="运营人员" data-receiver="档案维护界面" data-kind="call">
-      <path d="M 54.42 82.40 H 140.85" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 134.85 79.40 L 140.85 82.40 L 134.85 85.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="48.6013" y="54.4439" width="98.0634" height="11.4943" fill="white"/>
-      <text x="97.633" y="63.6394" font-size="9.9951" text-anchor="middle" fill="#19232c">1：录入型号、编号、</text>
-      <rect x="55.9527" y="67.9439" width="83.3606" height="11.4943" fill="white"/>
-      <text x="97.633" y="77.1394" font-size="9.9951" text-anchor="middle" fill="#19232c">配件、瑕疵及状态</text>
+      <path d="M 54.42 82.4 H 140.85" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 134.85 79.4 L 140.85 82.4 L 134.85 85.4" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="49.1012" y="50.0052" width="97.0636" height="13.0948" fill="white" />
+      <text x="97.633" y="59.901" font-size="9.9951" text-anchor="middle" fill="#19232c">1：录入型号、编号、</text>
+      <rect x="56.4526" y="63.5052" width="82.3608" height="13.0948" fill="white" />
+      <text x="97.633" y="73.401" font-size="9.9951" text-anchor="middle" fill="#19232c">配件、瑕疵及状态</text>
     </g>
     <g data-number="2" data-sender="档案维护界面" data-receiver="档案控制器" data-kind="call">
-      <path d="M 146.85 101.40 H 233.28" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 227.28 98.40 L 233.28 101.40 L 227.28 104.40" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="160.5907" y="86.9439" width="58.9527" height="11.4943" fill="white"/>
-      <text x="190.067" y="96.1394" font-size="9.9951" text-anchor="middle" fill="#19232c">2：提交档案</text>
+      <path d="M 146.85 107.0948 H 233.28" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 227.28 104.0948 L 233.28 107.0948 L 227.28 110.0948" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="161.0906" y="88.2" width="57.9528" height="13.0948" fill="white" />
+      <text x="190.067" y="98.0957" font-size="9.9951" text-anchor="middle" fill="#19232c">2：提交档案</text>
     </g>
     <g data-number="3" data-sender="档案控制器" data-receiver="型号/实物档案" data-kind="call">
-      <path d="M 239.28 133.80 H 325.72" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 319.72 130.80 L 325.72 133.80 L 319.72 136.80" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="253.0287" y="105.8439" width="58.9427" height="11.4943" fill="white"/>
-      <text x="282.5" y="115.0394" font-size="9.9951" text-anchor="middle" fill="#19232c">3：检查型号</text>
-      <rect x="255.8123" y="119.3439" width="53.3754" height="11.4943" fill="white"/>
-      <text x="282.5" y="128.5394" font-size="9.9951" text-anchor="middle" fill="#19232c">及实物编号</text>
+      <path d="M 239.28 145.2895 H 325.72" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 319.72 142.2895 L 325.72 145.2895 L 319.72 148.2895" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="253.5286" y="112.8948" width="57.9428" height="13.0948" fill="white" />
+      <text x="282.5" y="122.7905" font-size="9.9951" text-anchor="middle" fill="#19232c">3：检查型号</text>
+      <rect x="256.3123" y="126.3948" width="52.3755" height="13.0948" fill="white" />
+      <text x="282.5" y="136.2905" font-size="9.9951" text-anchor="middle" fill="#19232c">及实物编号</text>
     </g>
     <g data-number="4" data-sender="档案控制器" data-receiver="型号/实物档案" data-kind="call">
-      <path d="M 239.28 166.20 H 325.72" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 319.72 163.20 L 325.72 166.20 L 319.72 169.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="253.0387" y="138.2439" width="58.9227" height="11.4943" fill="white"/>
-      <text x="282.5" y="147.4394" font-size="9.9951" text-anchor="middle" fill="#19232c">4：保存档案</text>
-      <rect x="255.8123" y="151.7439" width="53.3754" height="11.4943" fill="white"/>
-      <text x="282.5" y="160.9394" font-size="9.9951" text-anchor="middle" fill="#19232c">与变更记录</text>
+      <path d="M 239.28 183.4843 H 325.72" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 319.72 180.4843 L 325.72 183.4843 L 319.72 186.4843" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="253.5386" y="151.0895" width="57.9228" height="13.0948" fill="white" />
+      <text x="282.5" y="160.9853" font-size="9.9951" text-anchor="middle" fill="#19232c">4：保存档案</text>
+      <rect x="256.3123" y="164.5895" width="52.3755" height="13.0948" fill="white" />
+      <text x="282.5" y="174.4853" font-size="9.9951" text-anchor="middle" fill="#19232c">与变更记录</text>
     </g>
     <g data-number="5" data-sender="档案控制器" data-receiver="档期占用" data-kind="call">
-      <path d="M 239.28 185.20 H 418.15" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 412.15 182.20 L 418.15 185.20 L 412.15 188.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="279.2505" y="170.7439" width="98.933" height="11.4943" fill="white"/>
-      <text x="328.717" y="179.9394" font-size="9.9951" text-anchor="middle" fill="#19232c">5：更新器材可租状态</text>
+      <path d="M 239.28 208.179 H 418.15" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 412.15 205.179 L 418.15 208.179 L 412.15 211.179" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="279.7504" y="189.2843" width="97.9332" height="13.0948" fill="white" />
+      <text x="328.717" y="199.18" font-size="9.9951" text-anchor="middle" fill="#19232c">5：更新器材可租状态</text>
     </g>
     <g data-number="6" data-sender="档案控制器" data-receiver="订单" data-kind="call">
-      <path d="M 239.28 204.20 H 510.58" stroke="#a84164" stroke-width="1.04" fill="none"/>
-      <path d="M 504.58 201.20 L 510.58 204.20 L 504.58 207.20" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="295.7611" y="189.7439" width="158.3437" height="11.4943" fill="white"/>
-      <text x="374.933" y="198.9394" font-size="9.9951" text-anchor="middle" fill="#19232c">6：[停用时] 查询受影响的有效预约</text>
+      <path d="M 239.28 232.8738 H 510.58" stroke="#a84164" stroke-width="1.04" fill="none" />
+      <path d="M 504.58 229.8738 L 510.58 232.8738 L 504.58 235.8738" stroke="#a84164" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="296.261" y="213.979" width="157.344" height="13.0948" fill="white" />
+      <text x="374.933" y="223.8748" font-size="9.9951" text-anchor="middle" fill="#19232c">6：[停用时] 查询受影响的有效预约</text>
     </g>
     <g data-number="7" data-sender="档案控制器" data-receiver="档案维护界面" data-kind="return">
-      <path d="M 233.28 223.20 H 146.85" stroke="#76324a" stroke-width="1.46" fill="none" stroke-dasharray="7.5 4.5" stroke-linecap="butt"/>
-      <path d="M 154.05 219.40 L 146.85 223.20 L 154.05 227.00" stroke="#76324a" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <rect x="140.6455" y="208.7439" width="98.843" height="11.4943" fill="white"/>
-      <text x="190.067" y="217.9394" font-size="9.9951" text-anchor="middle" fill="#19232c">7：返回档案保存结果</text>
+      <path d="M 233.28 258.3685 H 146.85" stroke="#76324a" stroke-width="1.46" fill="none" stroke-dasharray="7.5 4.5" stroke-linecap="butt" />
+      <path d="M 154.05 254.5685 L 146.85 258.3685 L 154.05 262.1685" stroke="#76324a" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <rect x="141.1454" y="238.6738" width="97.8432" height="13.0948" fill="white" />
+      <text x="190.067" y="248.5695" font-size="9.9951" text-anchor="middle" fill="#19232c">7：返回档案保存结果</text>
     </g>
   </g>
 </svg>
