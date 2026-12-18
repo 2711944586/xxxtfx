@@ -28,6 +28,9 @@ body { margin: 0; background: #080910; color: #f3f5ff; font: 14px/1.4 system-ui,
 .film-media, .film-media > *, .film-shade, .film-exit { position: absolute; inset: 0; width: 100%; height: 100%; }
 .film-media { z-index: -3; background: radial-gradient(ellipse at 50% 46%, #24346a, #13182f 55%, #080910 84%); }
 .film-poster, .film-media video { display: block; object-fit: contain; }
+@media (min-width: 860px) and (pointer: fine) {
+  .film-poster, .film-media video { object-fit: cover; }
+}
 .film-media video { opacity: 0; transition: opacity .5s ease-out; }
 .film-poster { opacity: 1; transition: opacity .5s ease-out; }
 .film.has-frame video { opacity: 1; }
@@ -47,10 +50,9 @@ body { margin: 0; background: #080910; color: #f3f5ff; font: 14px/1.4 system-ui,
 .film[data-state="leaving"] .film-exit { opacity: 1; }
 .film[data-state="leaving"] ~ .demo-launcher { opacity: 0; transition: opacity .42s ease-in; }
 .film-header, .film-nav, .film-footer, .film-controls { display: flex; align-items: center; gap: 8px; }
-.film-header, .film-footer { justify-content: space-between; }
-.film-header { flex-wrap: wrap; align-self: start; }
+.film-header { flex-wrap: wrap; align-self: start; justify-content: space-between; }
 .film-nav { margin-left: auto; flex-wrap: wrap; }
-.film-footer { padding-left: max(138px, calc(164px - var(--gutter))); }
+.film-footer { justify-content: flex-end; }
 .film-link, .film-control {
   display: inline-flex;
   align-items: center;
@@ -75,20 +77,11 @@ body { margin: 0; background: #080910; color: #f3f5ff; font: 14px/1.4 system-ui,
 .film-overlay { display: grid; align-content: center; justify-items: center; gap: 8px; pointer-events: none; }
 .film-overlay .film-link { pointer-events: auto; }
 .film-status:not(:empty) { margin: 0; padding: 4px 10px; border-radius: 8px; background: #090f20e8; }
-.film-timeline { display: grid; align-content: center; gap: 6px; width: clamp(66px, 15vw, 220px); }
-.film-time { font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; text-shadow: 0 1px 5px #000; }
-.film-progress { display: block; width: 100%; height: 2px; border: 0; background: #eaf0ff43; accent-color: #cedbff; }
-.film-progress::-webkit-progress-bar { background: #eaf0ff43; }
-.film-progress::-webkit-progress-value { background: #cedbff; }
-.film-progress::-moz-progress-bar { background: #cedbff; }
-.film-controls { margin-left: auto; gap: 5px; }
+.film-controls { gap: 5px; }
 .film-control { width: 44px; padding: 0; }
 .film-control--sound { width: auto; padding-inline: 11px; }
 .film-control svg { flex: none; width: 17px; height: 17px; }
 [hidden] { display: none !important; }
-@media (max-width: 600px), (pointer: coarse) {
-  .film-footer { padding-left: max(48px, calc(62px - var(--gutter))); }
-}
 @media (max-width: 390px) {
   .film-link { padding-inline: 9px; font-size: 13px; }
   .film-controls { gap: 4px; }
@@ -97,7 +90,7 @@ body { margin: 0; background: #080910; color: #f3f5ff; font: 14px/1.4 system-ui,
 @media (max-width: 350px) {
   .film-footer .film-control--sound svg { display: none; }
 }
-@media (orientation: portrait) {
+@media (orientation: portrait) and (max-width: 859px), (orientation: portrait) and (pointer: coarse) {
   .film-poster, .film-media video {
     mask: linear-gradient(transparent, #000 8%, #000 92%, transparent) center / 100% 56.25vw no-repeat;
   }
@@ -111,7 +104,8 @@ body { margin: 0; background: #080910; color: #f3f5ff; font: 14px/1.4 system-ui,
 <main class="film" data-state="ready" aria-label="LUMEN 开场短片">
   <div class="film-media">
     <img class="film-poster" src="/aperture-media/assets/intro-poster.webp" alt="" fetchpriority="high" width="1440" height="810">
-    <video id="intro-video" playsinline preload="none" data-src="/intro.mp4?v=4"
+    <video id="intro-video" playsinline preload="none" data-src="/intro.mp4?v=5"
+      data-desktop-src="/aperture-media/assets/intro-desktop-standard.mp4"
       data-mobile-src="/aperture-media/assets/intro-mobile-hd.mp4"
       data-light-src="/aperture-media/assets/intro-mobile.mp4?v=2" aria-label="LUMEN 开场短片"></video>
   </div>
@@ -130,10 +124,6 @@ body { margin: 0; background: #080910; color: #f3f5ff; font: 14px/1.4 system-ui,
     <p class="film-status" role="status"></p>
   </div>
   <footer class="film-footer">
-    <div class="film-timeline" hidden>
-      <span class="film-time" aria-hidden="true">00:00 / 00:10</span>
-      <progress class="film-progress" aria-label="短片播放进度" max="1" value="0"></progress>
-    </div>
     <div class="film-controls" hidden>
       <button class="film-control film-control--sound" type="button" id="film-sound" aria-controls="intro-video">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path id="sound-off" d="m16 10 5 5m0-5-5 5" hidden/></svg>
@@ -158,9 +148,6 @@ const fullscreen = document.getElementById('film-fullscreen');
 const equipment = document.getElementById('film-equipment');
 const status = document.querySelector('.film-status');
 const controls = document.querySelector('.film-controls');
-const timeline = document.querySelector('.film-timeline');
-const time = document.querySelector('.film-time');
-const progress = document.querySelector('.film-progress');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 859px), (pointer: coarse)');
 
@@ -197,7 +184,8 @@ function selectedSource() {
     || (network?.effectiveType === '3g' && (!network.downlink || network.downlink < 1.2))) {
     return video.dataset.lightSrc;
   }
-  return mobile.matches || network?.effectiveType === '3g' ? video.dataset.mobileSrc : video.dataset.src;
+  if (mobile.matches) return video.dataset.mobileSrc;
+  return network?.effectiveType === '3g' ? video.dataset.desktopSrc : video.dataset.src;
 }
 
 function showPlay(label, message) {
@@ -211,7 +199,8 @@ function showPlay(label, message) {
 
 function useFallback() {
   if (activeSource !== video.dataset.lightSrc) {
-    const nextSource = activeSource === video.dataset.src ? video.dataset.mobileSrc : video.dataset.lightSrc;
+    const nextSource = activeSource === video.dataset.src ? video.dataset.desktopSrc
+      : activeSource === video.dataset.desktopSrc ? video.dataset.mobileSrc : video.dataset.lightSrc;
     playFilm(nextSource, video.muted, video.currentTime || resumeAt);
     return;
   }
@@ -306,7 +295,6 @@ video.addEventListener('playing', () => {
   clearWaiting();
   film.dataset.state = 'playing';
   film.classList.add('has-frame');
-  timeline.hidden = false;
 });
 video.addEventListener('waiting', () => {
   if (!userPaused && !leaving && !video.paused) watchWaiting();
@@ -315,13 +303,9 @@ video.addEventListener('error', () => {
   if (!leaving && video.hasAttribute('src') && video.error) useFallback();
 });
 video.addEventListener('timeupdate', () => {
-  if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-  const seconds = String(Math.floor(video.currentTime)).padStart(2, '0');
-  time.textContent = '00:' + seconds + ' / 00:10';
-  progress.value = video.currentTime / video.duration;
   // Let video buffering take priority, then warm the next page before the fade.
   const buffered = video.buffered;
-  if (prefetched || video.currentTime < 5 || !buffered.length
+  if (prefetched || video.currentTime < 5 || !Number.isFinite(video.duration) || !buffered.length
       || buffered.end(buffered.length - 1) < video.duration - .1) return;
   prefetched = true;
   const link = document.createElement('link');
