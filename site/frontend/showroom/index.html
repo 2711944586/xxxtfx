@@ -56,13 +56,15 @@ body { margin: 0; background: #080910; color: #eef0f3; font-family: var(--lumen-
 .film-link:hover { border-color: #dce3f5a0; background: #141b2bd9; }
 .film-link:focus-visible { outline: 2px solid #7aa4ff; outline-offset: 4px; }
 .film-link span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #dce3f522; letter-spacing: 0; }
-.film-time { grid-row: 3; justify-self: end; display: flex; align-items: center; gap: 10px; white-space: nowrap; text-shadow: 0 1px 8px #000; }
+.film-time, .film-play { grid-area: 3 / 1; justify-self: end; }
+[hidden] { display: none !important; }
+.film-time { justify-self: end; display: flex; align-items: center; gap: 10px; white-space: nowrap; text-shadow: 0 1px 8px #000; }
 .film-time::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7aa4ff; }
 .film-time strong { font: 600 16px/1.25 var(--lumen-display-cjk); letter-spacing: .11em; }
 #film-time { padding-left: 10px; border-left: 1px solid #dce3f55c; color: #d2dbef; font: 500 13px/1.2 Arial,sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 @media(max-width:600px) {
   .film video { object-fit: contain; background: radial-gradient(ellipse,#1c1b35,#080910 72%); }
-  .film-link { min-height: 38px; padding-inline: 9px; }
+  .film-link { min-height: 44px; padding-inline: 9px; }
 }
 @media(max-width:340px) {
   .film-time strong { font-size: 13px; letter-spacing: 0; }
@@ -76,7 +78,7 @@ body { margin: 0; background: #080910; color: #eef0f3; font-family: var(--lumen-
 </head>
 <body>
 <main class="film" aria-label="LUMEN 开场短片">
-  <video id="intro-video" autoplay playsinline preload="auto" poster="/aperture-media/assets/intro-poster.webp" src="/intro.mp4?v=2" aria-label="LUMEN 开场短片"></video>
+  <video id="intro-video" playsinline preload="none" poster="/aperture-media/assets/intro-poster.webp" data-src="/intro.mp4?v=2" aria-label="LUMEN 开场短片"></video>
   <header class="film-header">
     <a class="lumen-brand" href="/" aria-label="LUMEN 首页，重播开场短片"><img src="/aperture.svg" alt="" width="40" height="40"><strong>LUMEN</strong></a>
     <nav class="film-nav" aria-label="主导航">
@@ -84,11 +86,14 @@ body { margin: 0; background: #080910; color: #eef0f3; font-family: var(--lumen-
       <a class="film-link" href="/catalog">进入系统 <span aria-hidden="true">→</span></a>
     </nav>
   </header>
-  <div class="film-time"><strong>开场短片</strong><span id="film-time">00:00 / 00:10</span></div>
+  <button class="film-link film-play" type="button" hidden>播放开场短片 <span aria-hidden="true">▶</span></button>
+  <div class="film-time" hidden><strong>开场短片</strong><span id="film-time">00:00 / 00:10</span></div>
 </main>
 <script>
 const video = document.getElementById('intro-video');
 const filmTime = document.getElementById('film-time');
+const playButton = document.querySelector('.film-play');
+const manualPlay = matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)');
 const formatTime = seconds => new Date(Math.floor(seconds) * 1000).toISOString().slice(14, 19);
 function updateFilmTime() {
   if (!Number.isFinite(video.duration)) return;
@@ -106,6 +111,9 @@ function enterEquipment() {
 }
 
 async function playFilm() {
+  playButton.hidden = true;
+  filmTime.parentElement.hidden = false;
+  if (!video.hasAttribute('src')) video.src = video.dataset.src;
   startupTimeout = setTimeout(enterEquipment, 12000);
   try {
     await video.play();
@@ -121,6 +129,7 @@ async function playFilm() {
   }
 }
 
+playButton.addEventListener('click', playFilm);
 video.addEventListener('loadedmetadata', updateFilmTime);
 video.addEventListener('timeupdate', updateFilmTime);
 video.addEventListener('playing', () => clearTimeout(startupTimeout));
@@ -129,10 +138,16 @@ video.addEventListener('error', enterEquipment);
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
     leaving = false;
-    video.currentTime = 0;
+    if (video.hasAttribute('src')) video.currentTime = 0;
     video.muted = false;
   }
-  playFilm();
+  if (manualPlay.matches || navigator.connection?.saveData) {
+    video.pause();
+    filmTime.parentElement.hidden = true;
+    playButton.hidden = false;
+  } else {
+    playFilm();
+  }
 });
 </script>
 </body>

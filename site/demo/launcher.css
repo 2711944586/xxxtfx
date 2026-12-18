@@ -32,6 +32,7 @@ body.modal-lock > .demo-launcher { display: none; }
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .demo-launcher-toggle img { display: block; flex: none; }
@@ -96,4 +97,21 @@ body.modal-lock > .demo-launcher { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .demo-launcher-chevron { transition: none; }
   .demo-launcher-panel { animation: none; }
+}
+
+html.compact-showroom body:has(#hero) > .demo-launcher {
+  --demo-bottom: max(8px,env(safe-area-inset-bottom));
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .demo-launcher {
+    --demo-left: max(8px,env(safe-area-inset-left));
+    --demo-bottom: max(8px,env(safe-area-inset-bottom));
+  }
+  .demo-launcher-toggle {
+    justify-content: center;
+    width: 46px;
+    padding: 0;
+    border-radius: 14px;
+  }
+  .demo-launcher-toggle :is(span,.demo-launcher-chevron) { display: none; }
 }

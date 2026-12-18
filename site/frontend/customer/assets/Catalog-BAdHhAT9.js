@@ -118,7 +118,7 @@ const Catalog = defineComponent({
       const rental = dailyRate(model.id);
       const url = '/models/' + model.id;
       return h('a', {
-        class: 'crs-eq', key: model.id, href: url, 'data-model': model.modelCode,
+        class: 'crs-eq', key: model.id, href: router.resolve(url).href, 'data-model': model.modelCode,
         onClick(event) {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
           event.preventDefault();

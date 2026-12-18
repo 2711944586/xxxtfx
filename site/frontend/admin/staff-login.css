@@ -143,3 +143,12 @@
   .staff-login *, .staff-login *::before, .staff-login *::after { animation: none !important; transition: none !important; }
 }
 .staff-backdrop{filter:brightness(.7)}.staff-panel{background:linear-gradient(156deg,#18202ce8,#090f19ed);border-color:#8ea8cd66}.staff-account{grid-template-columns:1fr auto;padding:7px 13px;min-height:42px}.staff-account strong{font-size:14px}.staff-account span{font-size:12px;color:#bccde3}.staff-account[aria-pressed=true]{border-color:#85adf2;background:#254b8366}.staff-form .el-input__wrapper.is-focus{box-shadow:0 0 0 1px #9bbeff inset,0 0 0 3px #347dfa24}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .staff-main {
+    padding-block: max(70px,calc(56px + env(safe-area-inset-top))) max(65px,calc(60px + env(safe-area-inset-bottom)));
+    padding-inline: max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));
+  }
+  .staff-panel { backdrop-filter: none; }
+  .staff-account { min-height: 44px; }
+}

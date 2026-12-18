@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-brand="landing">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
 <link rel="icon" type="image/svg+xml" href="/aperture.svg">
 <link rel="preload" as="image" href="/aperture-media/assets/cam1-original.webp" fetchpriority="high">
@@ -71,7 +71,7 @@ body.modal-lock{overflow:hidden}
 </header>
 <aside class="cart-menu" id="cart-menu" aria-label="购物车"><h2>购物车</h2><div class="cart-lines"></div><div class="cart-total"><span class="label">合计</span><strong></strong></div><button class="button checkout" type="button">结算 →</button></aside>
 <main>
-  <section class="hero" id="hero" aria-label="Camera lens ring">
+  <section class="hero" id="hero" aria-label="胶片相机展示">
     <div class="stage">
       <canvas id="disc" aria-hidden="true"></canvas><canvas id="ring" aria-hidden="true"></canvas>
       <div class="ring-input" aria-hidden="true"></div><div class="camera-layer"></div><div class="shade"></div>
@@ -91,7 +91,7 @@ body.modal-lock{overflow:hidden}
   <section class="section bench" id="bench">
     <div class="reveal"><p class="section-label label">维修工坊</p><h2 class="heading" lang="zh-CN">拆解<br>清洁<br><span>校准</span></h2><p class="section-copy">No camera leaves our bench untouched. We strip it down, clean the glass, time the shutter and put a roll through it. Then it goes back into the world.</p>
     <div class="stats"><div><strong data-count="1240">0</strong><span class="label">已保养相机</span></div><div><strong data-count="48">0</strong><span class="label">项检测</span></div><div><strong data-count="12">0</strong><span class="label">个月保修</span></div></div></div>
-    <div class="iris-wrap reveal"><div class="iris-glow"></div><svg id="iris" viewBox="0 0 420 420" role="img" aria-label="Nine-blade camera aperture"></svg><button class="iris-readout label" type="button" aria-pressed="false"><b>f/2.8</b><span>· 悬停打开光圈</span></button></div>
+    <div class="iris-wrap reveal"><div class="iris-glow"></div><svg id="iris" viewBox="0 0 420 420" role="img" aria-label="Nine-blade camera aperture"></svg><button class="iris-readout label" type="button" aria-pressed="false"><b>f/2.8</b><span>· 打开光圈</span></button></div>
   </section>
   <section class="section catalog" id="catalog">
     <div class="catalog-top reveal"><div><p class="section-label label">器材目录</p><h2 class="heading" lang="zh-CN">胶片相机<br><span>现货一览</span></h2></div><p class="catalog-count label"><span class="camera-count">6</span> 台相机 · 3 个系列</p></div>
@@ -104,7 +104,7 @@ body.modal-lock{overflow:hidden}
 <div class="scrim" id="drawer-scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-name" inert>
   <div class="drawer-content">
-    <div class="drawer-top drawer-animate"><p class="label blue drawer-index"></p><button class="circle drawer-close" type="button" aria-label="Close camera details">✕</button></div>
+    <div class="drawer-top drawer-animate"><p class="label blue drawer-index"></p><button class="circle drawer-close" type="button" aria-label="关闭器材详情">✕</button></div>
     <div class="drawer-plate drawer-animate" style="--i:1"><img alt=""></div>
     <div class="angle-controls"></div>
     <div class="drawer-animate" style="--i:2"><h2 class="drawer-name" id="drawer-name"></h2><p class="drawer-desc"></p></div>
@@ -116,7 +116,7 @@ body.modal-lock{overflow:hidden}
   </div>
   <div class="drawer-foot"><button class="button add-cart" type="button">加入购物车 · <span></span></button></div>
 </aside>
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Sample photo" inert><figure><img alt=""><button class="circle light-close" type="button" aria-label="Close photo">✕</button><figcaption class="light-caption"><span></span><span>▸ 14A</span></figcaption></figure></div>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="实拍样张" inert><figure><img alt=""><button class="circle light-close" type="button" aria-label="关闭样张">✕</button><figcaption class="light-caption"><span></span><span>▸ 14A</span></figcaption></figure></div>
 <div class="flash"></div><div class="toast" role="status"></div>
 <script>
 
@@ -166,6 +166,8 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const yuan = value => '¥' + Math.round(value).toLocaleString('zh-CN');
 const pad = value => String(value).padStart(2, '0');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const compactShowroom = matchMedia('(max-width: 859px), (pointer: coarse) and (max-height: 540px)');
+document.documentElement.classList.toggle('compact-showroom', compactShowroom.matches);
 function setImage(image, key, size) {
   const path = 'assets/' + key + '-' + size + '.webp';
   const src = location.protocol === 'file:' ? './' + path : '/aperture-media/' + path;
@@ -219,11 +221,13 @@ const cameraViews = cameras.map((camera, index) => {
   photo.draggable = false;
   if (index === 0) photo.fetchPriority = 'high';
   const accessories = camera.accessories.map(([key,x,y,rotation,size], i) => {
-    const image = makeImage(key,300);
+    const image = new Image();
+    image.alt = '';
+    image.decoding = 'async';
     image.className = 'accessory';
     image.setAttribute('aria-hidden','true');
     visual.append(image);
-    return {image,x,y,rotation,size,spin:Math.sin(11 + index * 4 + i * 7),position:index === 0 ? 1 : 0,velocity:0};
+    return {image,key,x,y,rotation,size,spin:Math.sin(11 + index * 4 + i * 7),position:index === 0 ? 1 : 0,velocity:0};
   });
   visual.append(photo);
   button.append(visual);
@@ -235,7 +239,7 @@ const cameraViews = cameras.map((camera, index) => {
     else turnTo(index);
   });
   button.addEventListener('pointermove', event => {
-    if (index !== active || drag?.moved || event.pointerType !== 'mouse') return;
+    if (compactShowroom.matches || index !== active || drag?.moved || event.pointerType !== 'mouse') return;
     cursorLabel.style.transform = 'translate3d(' + (event.clientX + 17) + 'px,' + (event.clientY + 17) + 'px,0)';
     cursorLabel.classList.add('visible');
   });
@@ -373,16 +377,16 @@ function drawRing(rotation) {
   }
 }
 function sizeStage() {
+  if (compactShowroom.matches) return;
   const width = stage.clientWidth,height = stage.clientHeight;
-  const mobile = width < 860 && height > 520;
-  const radius = (mobile ? 1.5 : 1.45)*width;
+  const radius = 1.45*width;
   // Fit the product and the film strip inside the same viewport, including short laptops.
-  const itemWidth = mobile ? Math.min(.74*width, .365*height) : Math.min(.31*width, .45*height);
-  const itemRadius = Math.max(width*.48,radius-(mobile?.2:.27)*height);
-  const cx = (mobile ? .5 : .648)*width, cy = (mobile ? .48 : .29)*height + radius;
+  const itemWidth = Math.min(.31*width, .45*height);
+  const itemRadius = Math.max(width*.48,radius-.27*height);
+  const cx = .648*width, cy = .29*height + radius;
   geometry = {
     width,height,radius,itemWidth,itemHeight:itemWidth*.672,itemRadius,cx,cy,
-    step:(mobile?.92:.47)*width/itemRadius, segment:.8*height,
+    step:.47*width/itemRadius, segment:.8*height,
     top:hero.getBoundingClientRect().top+window.scrollY,dpr:Math.min(2,window.devicePixelRatio || 1)
   };
   hero.style.height = (height + lastCamera*geometry.segment) + 'px';
@@ -401,13 +405,13 @@ function sizeStage() {
   geometry.clearance = clearance;
   cameraViews.forEach(({button,accessories}, index) => {
     const tall = index === 1 || index === 5;
-    const scale = mobile ? (tall ? .94 : 1.07) : (tall ? 1.12 : 1.43);
+    const scale = tall ? 1.12 : 1.43;
     // Rotating the cutout adds to its vertical footprint. Allow for it at laptop heights.
     const maxZoom = clearance / (itemWidth * (index === 1 ? .37 : .395) * cameras[index].scale);
     button.style.setProperty('--zoom', Math.max(.74, Math.min(scale, maxZoom)));
     button.style.width = itemWidth + 'px';
     button.style.height = geometry.itemHeight + 'px';
-    accessories.forEach(({image,size}) => { image.style.width = (size*itemWidth*(mobile ? .92 : 1.24)) + 'px'; });
+    accessories.forEach(({image,size}) => { image.style.width = (size*itemWidth*1.24) + 'px'; });
   });
   drawDisc();
   lastAngle = NaN;
@@ -433,9 +437,19 @@ function activateCamera(index, initial = false) {
     button.classList.toggle('active',i===index);
     dot.setAttribute('aria-current',String(i===index));
     button.inert = i !== index;
+    if (compactShowroom.matches) button.hidden = i !== index;
   });
   cursorLabel.classList.remove('visible');
   clearInterval(scrambleTimer);
+  clearTimeout(copyTimer);
+  if (compactShowroom.matches) {
+    heroCopy.classList.remove('leaving','entering');
+    fillHero(index);
+    if (!initial && !reduced.matches) {
+      cameraViews[index].photo.animate([{opacity:.65},{opacity:1}], {duration:130,easing:'ease-out'});
+    }
+    return;
+  }
   if (!initial && !reduced.matches) {
     const face = cameraViews[index].photo;
     face.animate([{opacity:.76}, {opacity:1}], {duration:260,easing:'ease-out'});
@@ -456,7 +470,6 @@ function activateCamera(index, initial = false) {
       }
     },39);
   }
-  clearTimeout(copyTimer);
   if (initial || reduced.matches) { fillHero(index); return; }
   heroCopy.classList.remove('entering');
   heroCopy.classList.add('leaving');
@@ -474,7 +487,7 @@ function requestHeroFrame() {
 }
 function updateHero(now) {
   heroFrame = 0;
-  if (!geometry || window.scrollY > geometry.top + lastCamera*geometry.segment + geometry.height) return;
+  if (compactShowroom.matches || !geometry || window.scrollY > geometry.top + lastCamera*geometry.segment + geometry.height) return;
   const dt = clamp((now-heroTime)/1000,.001,.035);
   heroTime = now;
   smooth += (pos-smooth)*(reduced.matches ? 1 : 1-Math.exp(-dt*11));
@@ -506,7 +519,8 @@ function updateHero(now) {
     }
     const target = Math.max(0,1-Math.abs(d)*1.15);
     accessories.forEach((piece,i) => {
-      const {image,x,y,rotation:base,spin} = piece;
+      const {image,key,x,y,rotation:base,spin} = piece;
+      if (!image.hasAttribute('src')) setImage(image,key,300);
       const settling = Math.abs(target-piece.position)>.002 || Math.abs(piece.velocity)>.013;
       if (settling && !reduced.matches) {
         piece.velocity += ((target-piece.position)*(90-12*i)-13*piece.velocity)*dt;
@@ -516,7 +530,7 @@ function updateHero(now) {
         piece.position=target;
         piece.velocity=0;
       }
-      const spread = (geometry.width < 860 && geometry.height > 520 ? .89 : 1.18) + (1-piece.position)*.9;
+      const spread = 1.18 + (1-piece.position)*.9;
       const sway = reduced.matches ? 0 : Math.sin(now*.0016+i)*1.2*piece.position;
       image.style.opacity = clamp(piece.position*1.4,0,1);
       image.style.transform = 'translate(-50%,-50%) translate(' + (x*geometry.itemWidth*spread)
@@ -548,13 +562,17 @@ function scrollToPosition(target, duration, done) {
 }
 function turnTo(index,duration=480) {
   const target = clamp(index,0,lastCamera);
+  if (compactShowroom.matches) {
+    activateCamera(target);
+    return;
+  }
   setImage(cameraViews[target].photo, cameras[target].asset, 'original');
   $('.turn-hint').classList.add('dismissed');
   stepIntent = target;
   scrollToPosition(geometry.top+target*geometry.segment,duration,() => { stepIntent=null; });
 }
 function onScroll() {
-  if (!geometry) return;
+  if (compactShowroom.matches || !geometry) return;
   const y = window.scrollY;
   header.classList.toggle('scrolled',y>40);
   if (y < geometry.top-2 || y > geometry.top+lastCamera*geometry.segment+geometry.height) return;
@@ -565,11 +583,31 @@ function onScroll() {
     snapTimer = setTimeout(() => turnTo(Math.round(pos),430),170);
   }
 }
-const heroPinned = () => geometry && window.scrollY >= geometry.top-2 && window.scrollY <= geometry.top+geometry.segment*lastCamera+2;
+const heroPinned = () => compactShowroom.matches
+  ? hero.getBoundingClientRect().bottom > header.offsetHeight
+  : geometry && window.scrollY >= geometry.top-2 && window.scrollY <= geometry.top+geometry.segment*lastCamera+2;
+
+compactShowroom.addEventListener('change', () => {
+  document.documentElement.classList.toggle('compact-showroom', compactShowroom.matches);
+  clearTimeout(snapTimer);
+  cancelAnimationFrame(scrollTween);
+  cancelAnimationFrame(heroFrame);
+  scrollTween = heroFrame = 0;
+  stepIntent = drag = null;
+  stage.classList.remove('dragging');
+  if (compactShowroom.matches) {
+    hero.style.removeProperty('height');
+    activateCamera(active,true);
+    return;
+  }
+  sizeStage();
+  smooth = pos = clamp((scrollY-geometry.top)/geometry.segment,0,lastCamera);
+  activateCamera(Math.round(pos),true);
+});
 window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('resize',sizeStage,{passive:true});
 window.addEventListener('wheel',event => {
-  if (drawer.classList.contains('open') || !heroPinned() || event.ctrlKey || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+  if (compactShowroom.matches || drawer.classList.contains('open') || !heroPinned() || event.ctrlKey || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
   const now = performance.now();
   const direction = Math.sign(event.deltaY);
   const index = stepIntent ?? Math.round(pos);
@@ -587,11 +625,13 @@ window.addEventListener('wheel',event => {
 },{passive:false});
 stage.addEventListener('pointerdown', event => {
   if (event.button!==0 || !heroPinned() || !event.target.closest('.ring-input,.camera')) return;
+  if (!event.isPrimary) return;
+  ignoreClick = 0;
   clearTimeout(snapTimer);
-  drag={id:event.pointerId,x:event.clientX,start:pos,time:performance.now(),lastX:event.clientX,velocity:0,moved:false};
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,start:pos,time:performance.now(),lastX:event.clientX,velocity:0,moved:false};
 });
 stage.addEventListener('pointermove',event => {
-  if (!drag || drag.id!==event.pointerId) return;
+  if (compactShowroom.matches || !drag || drag.id!==event.pointerId) return;
   const dx=event.clientX-drag.x;
   if (!drag.moved) {
     if (Math.abs(dx)<7) return;
@@ -614,8 +654,16 @@ stage.addEventListener('pointermove',event => {
 });
 function finishDrag(event) {
   if (!drag || drag.id!==event.pointerId) return;
-  const {moved,velocity,time}=drag;
+  const {moved,velocity,time,x,y}=drag;
   drag=null;
+  if (compactShowroom.matches) {
+    const dx = event.clientX-x;
+    if (event.type === 'pointerup' && Math.abs(dx) >= 35 && Math.abs(dx) > 1.3 * Math.abs(event.clientY-y)) {
+      ignoreClick = performance.now()+350;
+      turnTo(active + (dx < 0 ? 1 : -1));
+    }
+    return;
+  }
   stage.classList.remove('dragging');
   if (moved) {
     ignoreClick=performance.now()+350;
@@ -711,7 +759,7 @@ function updatePrice(immediate=false) {
   const start = currentPrice, beginning = performance.now();
   const label = $('span',addButton);
   function update(now) {
-    const t = immediate || reduced.matches ? 1 : clamp((now-beginning)/450,0,1);
+    const t = immediate || compactShowroom.matches || reduced.matches ? 1 : clamp((now-beginning)/450,0,1);
     currentPrice = start+(target-start)*(1-(1-t)**3);
     if (label) label.textContent=yuan(currentPrice);
     if (t<1) priceFrame=requestAnimationFrame(update);
@@ -808,7 +856,7 @@ function closeLightbox(restore=true) {
 $('.light-close').onclick = () => closeLightbox();
 lightbox.onclick=event => { if (event.target===lightbox) closeLightbox(); };
 function flyToCart(camera) {
-  if (reduced.matches) return Promise.resolve();
+  if (compactShowroom.matches || reduced.matches) return Promise.resolve();
   const start=platePhoto.getBoundingClientRect();
   const end=$('.header-system').getBoundingClientRect();
   const x=end.left-30-start.left-start.width/2;
@@ -831,15 +879,17 @@ addButton.onclick=async () => {
   const generation=addGeneration;
   addButton.disabled=true;
   const flash=$('.flash');
-  flash.classList.add('fire');
-  setTimeout(() => flash.classList.remove('fire'),430);
+  if (!compactShowroom.matches && !reduced.matches) {
+    flash.classList.add('fire');
+    setTimeout(() => flash.classList.remove('fire'),430);
+  }
   await flyToCart(camera);
   cart.push(item);
   saveCart();
   if (generation===addGeneration && drawer.classList.contains('open')) {
     addButton.classList.add('added');
     addButton.textContent='已加入购物车 ✓';
-    await new Promise(resolve => setTimeout(resolve,reduced.matches ? 20 : 320));
+    await new Promise(resolve => setTimeout(resolve,compactShowroom.matches || reduced.matches ? 20 : 320));
     if (generation===addGeneration) closeDrawer();
   }
   showToast(camera.name+(item.kit ? ' · 拍摄套装' : ' · 相机单机')+' 已加入购物车',camera);
@@ -893,17 +943,17 @@ function updateIris(now) {
   irisFrame=0;
   if (!irisVisible) return;
   const progress=clamp((window.scrollY+viewport*.65-benchTop)/benchHeight,0,1);
-  const target=irisHover || irisLocked ? 1 : .12+.61*progress;
+  const target=irisHover || irisLocked ? 1 : compactShowroom.matches ? .24 : .12+.61*progress;
   const dt=clamp((now-irisTime)/1000,.001,.04);
   irisTime=now;
-  irisOpen+=(target-irisOpen)*(reduced.matches ? 1 : 1-Math.exp(-dt*9));
+  irisOpen+=(target-irisOpen)*(compactShowroom.matches || reduced.matches ? 1 : 1-Math.exp(-dt*9));
   drawIris();
   if (Math.abs(irisOpen-target)>.002) irisFrame=requestAnimationFrame(updateIris);
 }
 function syncIrisControl() {
   const open=irisHover || irisLocked;
   $('b',irisControl).textContent=open ? 'f/1.4' : 'f/2.8';
-  $('span',irisControl).textContent=open ? '· 光圈全开' : '· 悬停打开光圈';
+  $('span',irisControl).textContent=open ? '· 光圈全开' : '· 打开光圈';
   irisControl.setAttribute('aria-pressed',String(irisLocked));
   requestIris();
 }
@@ -912,7 +962,7 @@ irisWrap.addEventListener('pointerleave',() => { irisHover=false; syncIrisContro
 irisControl.onclick=() => { irisLocked=!irisLocked; syncIrisControl(); };
 drawIris();
 new IntersectionObserver(([entry]) => { irisVisible=entry.isIntersecting; requestIris(); },{threshold:.02}).observe(irisWrap);
-window.addEventListener('scroll',requestIris,{passive:true});
+window.addEventListener('scroll', () => { if (!compactShowroom.matches) requestIris(); }, {passive:true});
 window.addEventListener('resize',cacheBench,{passive:true});
 const statObserver=new IntersectionObserver(([entry],observer) => {
   if (!entry.isIntersecting) return;
@@ -920,7 +970,7 @@ const statObserver=new IntersectionObserver(([entry],observer) => {
   const numbers=$$('[data-count]');
   const start=performance.now();
   function count(now) {
-    const t=reduced.matches ? 1 : clamp((now-start)/1600,0,1);
+    const t=compactShowroom.matches || reduced.matches ? 1 : clamp((now-start)/1600,0,1);
     numbers.forEach(number => { number.textContent=Math.round(Number(number.dataset.count)*(1-(1-t)**3)).toLocaleString('en-GB'); });
     if(t<1) requestAnimationFrame(count);
   }
@@ -958,6 +1008,10 @@ document.addEventListener('click',event => {
   const destination=document.getElementById(link.hash.slice(1));
   if (!destination) return;
   event.preventDefault();
+  if (compactShowroom.matches) {
+    destination.scrollIntoView();
+    return;
+  }
   const target=destination===hero ? geometry.top : destination.getBoundingClientRect().top+scrollY-65;
   stepIntent=null;
   scrollToPosition(target,700);
@@ -984,7 +1038,7 @@ document.addEventListener('keydown',event => {
   if (overlay || !heroPinned() || event.target.closest('input,select,textarea,button,a,[contenteditable]')) return;
   if (event.key==='ArrowLeft' || event.key==='ArrowRight' || event.key==='ArrowUp' || event.key==='ArrowDown') {
     const direction=event.key==='ArrowRight'||event.key==='ArrowDown' ? 1 : -1;
-    const i=stepIntent ?? Math.round(pos);
+    const i=compactShowroom.matches ? active : stepIntent ?? Math.round(pos);
     if (i+direction>=0 && i+direction<=lastCamera) {
       event.preventDefault();
       turnTo(i+direction);

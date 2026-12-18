@@ -3,7 +3,7 @@
   const launcher = document.createElement('div');
   launcher.className = 'demo-launcher';
   launcher.innerHTML = `
-    <button class="demo-launcher-toggle" type="button" aria-expanded="false" aria-controls="demo-launcher-panel">
+    <button class="demo-launcher-toggle" type="button" aria-label="静态演示" aria-expanded="false" aria-controls="demo-launcher-panel">
       <img src="${base}/aperture.svg" alt="" width="28" height="28">
       <span>静态演示</span>
       <svg class="demo-launcher-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">

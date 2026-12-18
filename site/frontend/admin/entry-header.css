@@ -98,3 +98,7 @@
 @media (prefers-reduced-motion: reduce) {
   .entry-link, .entry-link svg { transition: none; }
 }
+
+@media (pointer: coarse) {
+  .entry-link { min-height: 44px; backdrop-filter: none; }
+}

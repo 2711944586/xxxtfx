@@ -176,20 +176,22 @@ html[data-brand="customer"] .studio-catalog .section-title {
 .studio-account-link-active { color: #235bc6; }
 @media (max-width: 650px) {
   .studio-plan .studio-plan-steps { padding: 10px 6px; }
-  .studio-plan-picker.el-popper {
+}
+@media (max-width: 650px), (pointer: coarse) and (max-height: 540px) {
+  .rental-date-picker.el-popper {
     position: fixed !important;
-    inset: 16dvh auto auto 50% !important;
+    inset: max(12px,env(safe-area-inset-top),8dvh) auto auto 50% !important;
     transform: translateX(-50%) !important;
   }
-  .studio-plan-picker .el-popper__arrow { display: none; }
-  .studio-plan-picker .el-date-range-picker {
+  .rental-date-picker .el-popper__arrow { display: none; }
+  .rental-date-picker .el-date-range-picker {
     display: flex;
     flex-direction: column;
-    max-height: 76dvh;
+    max-height: calc(90dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     overflow: hidden;
   }
-  .studio-plan-picker .el-picker-panel__body-wrapper { min-height: 0; overflow-y: auto; }
-  .studio-plan-picker .el-picker-panel__footer { flex: none; }
+  .rental-date-picker .el-picker-panel__body-wrapper { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .rental-date-picker .el-picker-panel__footer { flex: none; }
 }
 @media (max-width: 650px) {
   .studio-plan-steps li { gap: 4px; padding-inline: 2px; white-space: nowrap; font-size: 12px; }

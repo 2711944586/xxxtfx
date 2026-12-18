@@ -45,7 +45,9 @@ export default defineComponent({
       event.preventDefault();
       if (leaving.value || pending.value) return;
       leaving.value = true;
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(done=>setTimeout(done,180));
+      if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        await new Promise(resolve => setTimeout(resolve, 180));
+      }
       if (!disposed) {
         await router.push(switchPath);
         leaving.value = false;

@@ -144,6 +144,19 @@
       .lede { max-width: 30em; margin-top: 12px; }
       .hero-cta { margin-top: 20px; }
     }
+
+    @media (max-width: 420px) {
+      .headline-title > span { flex-wrap: wrap; }
+      .hero { padding-bottom: max(65px, calc(58px + env(safe-area-inset-bottom))); }
+    }
+    @media (pointer: coarse) {
+      .badge { backdrop-filter: none; }
+    }
+    @media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+      .hero { padding-block: 8px 46px; }
+      .badge { margin-bottom: 8px; }
+      .hero-cta { margin-top: 12px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .appear { animation: none; }
     }
@@ -189,7 +202,7 @@
   </div>
   <script>
     window.addEventListener("load", () => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+      if (matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
       const background = document.querySelector(".hero-photo");
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (document.hidden) return;

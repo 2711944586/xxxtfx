@@ -121,3 +121,16 @@ figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top
   .album-search { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-photo { transition: none; } }
+
+@media (pointer: coarse) {
+  .card { content-visibility: auto; contain-intrinsic-height: auto 235px; transition: none; }
+  .card:hover { transform: none; }
+  .photo-search { font-size: 16px; }
+  .round { width: 44px; height: 44px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .lightbox { --photo-height: min(45dvh,240px); }
+  .lightbox-header { margin-bottom: 6px; }
+  .thumbs { margin-top: 6px; }
+  .thumbs button { width: min(15%,58px); }
+}

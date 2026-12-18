@@ -259,7 +259,7 @@ export default defineComponent({
             h('div', { class: 'kit-form-grid' }, [
               field('拍摄用途', select('usage', usages.map(usage => [usage, usage]))),
               field('租期', h(DatePicker, {
-                ...bind('range'), type: 'datetimerange', popperClass: 'studio-plan-picker',
+                ...bind('range'), type: 'datetimerange', popperClass: 'rental-date-picker',
                 valueFormat: 'YYYY-MM-DDTHH:mm:ss', format: 'MM-DD HH:mm', style: { width: '100%' },
               }), { class: 'kit-range' }),
               field('预算（不含押金）', h(NumberInput, {
