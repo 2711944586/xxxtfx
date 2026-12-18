@@ -4,8 +4,8 @@ import { categoryNames } from './rental-kits.js';
 const text=(tag,label,cls)=>h(tag,{class:cls},label);
 const button=(label,click,attrs={})=>h('button',{type:'button',onClick:click,...attrs},label);
 const lenses={
-  L2470:{title:'旅行全能',range:'24–70 mm',focus:35,image:'/aperture-media/assets/p1-1200.webp',note:'街景与合影，兼顾广角和日常特写。'},
-  L85:{title:'人像特写',range:'85 mm',focus:85,image:'/aperture-media/assets/p2-1200.webp',note:'突出人物，适合半身像和细节。'},
+  L2470:{title:'旅行全能',range:'24–70 mm',focus:35,image:'/aperture-media/assets/p1-original.webp',note:'街景与合影，兼顾广角和日常特写。'},
+  L85:{title:'人像特写',range:'85 mm',focus:85,image:'/aperture-media/assets/p2-original.webp',note:'突出人物，适合半身像和细节。'},
   L70200:{title:'远景捕捉',range:'70–200 mm',focus:135,image:'/images/field.webp',note:'收紧取景范围，适合远处的主体。'},
 };
 export function lensInfo(kit){
@@ -18,7 +18,7 @@ export function kitPhoto(kit,open){
   const info=lensInfo(kit);
   return button([h('img',{src:info.image,alt:'',class:'lens-'+info.focus}),text('span',info.range),text('small','取景示意　↗')],()=>open(info.focus),{class:'kit-photograph','aria-label':`体验 ${info.range} 取景`});
 }
-const scenes=[['山地','/images/field.webp','75% 42%'],['街景','/aperture-media/assets/p1-1200.webp','30% 46%'],['人像','/aperture-media/assets/p2-1200.webp','39% 29%']];
+const scenes=[['山地','/images/field.webp','75% 42%'],['街景','/aperture-media/assets/p1-original.webp','30% 46%'],['人像','/aperture-media/assets/p2-original.webp','39% 29%']];
 export const LensLab=defineComponent({name:'LensLab',props:['initial'],setup(props){
   const focus=ref(props.initial||35),scene=ref(focus.value===85?2:focus.value===35?1:0),stop=ref(2),stops=[1.4,2,2.8,4,5.6,8,11,16];
   return ()=>{

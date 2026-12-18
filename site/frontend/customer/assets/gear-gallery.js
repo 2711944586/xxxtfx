@@ -1,6 +1,7 @@
 import { gearAlbums } from './gear-gallery-data.js';
 
 const photoRoot = '/images/gear-gallery/';
+const fullPhotoUrl = file => `${photoRoot}${file}.webp?v=2`;
 const stylesheet = new URL('./gear-gallery.css', import.meta.url).href;
 const filters = [
   ['all', '全部'], ['mirrorless', '微单'], ['dslr', '数码单反'], ['film', '胶片相机'], ['lens', '镜头'],
@@ -152,8 +153,11 @@ class GearGallery extends HTMLElement {
     // Keep tap-to-open on touch. A pointer can preview the other angles without opening the lightbox.
     const collage = document.createElement('span');
     collage.className = 'collage';
-    const preview = this.makeThumb(album.photos[0].file);
+    const preview = new Image();
     preview.className = 'album-cover';
+    preview.loading = 'lazy';
+    preview.decoding = 'async';
+    preview.alt = '';
     const film = document.createElement('span');
     film.className = 'film-strip';
     const angles = album.photos.slice(0, 3);
@@ -165,8 +169,7 @@ class GearGallery extends HTMLElement {
       if (active === index) return;
       active = index;
       const photo = angles[index];
-      preview.srcset = `${photoRoot}${photo.file}-thumb.webp 1x, ${photoRoot}${photo.file}.webp 2x`;
-      preview.src = tiles[index].src;
+      preview.src = fullPhotoUrl(photo.file);
       label.textContent = photo.angle;
       tiles.forEach((tile, i) => tile.classList.toggle('current', i === index));
     }
@@ -235,13 +238,8 @@ class GearGallery extends HTMLElement {
     this.photoIndex = index;
     const photo = this.album.photos[index];
     const image = this.zoom.querySelector('img');
-    image.src = `${photoRoot}${photo.file}-thumb.webp`;
+    image.src = fullPhotoUrl(photo.file);
     image.alt = `${this.album.name} · ${photo.angle}`;
-    const fullPhoto = new Image();
-    fullPhoto.src = `${photoRoot}${photo.file}.webp`;
-    fullPhoto.decode().then(() => {
-      if (this.album.photos[this.photoIndex] === photo) image.src = fullPhoto.src;
-    }).catch(() => {});
     this.dialog.querySelector('.angle').textContent = photo.angle;
     this.dialog.querySelector('.count').textContent = `${index + 1} / ${this.album.photos.length}`;
     const source = this.dialog.querySelector('.source');

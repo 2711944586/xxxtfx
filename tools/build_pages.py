@@ -52,17 +52,23 @@ def convert(content, path, base):
         content = content.replace("location.replace('/equipment')", f"location.replace('{base}/equipment/')")
         content = content.replace(r'/^\/admin\/login\/?$/.test(location.pathname)',
                                   f'location.pathname.replace(/\\/$/, "") === "{base}/admin/login"')
-        content = content.replace('</head>', f'<script src="{base}/demo/pages.js" data-base="{base}"></script>\n</head>')
+        content = content.replace(
+            '</head>',
+            f'<script src="{base}/demo/api-adapter.js" data-base="{base}"></script>\n'
+            f'<link rel="stylesheet" href="{base}/demo/launcher.css">\n'
+            f'<script defer src="{base}/demo/launcher.js" data-base="{base}"></script>\n'
+            '</head>',
+        )
     return content
 
 
-def copy_tree(source, output, base):
+def copy_tree(source, output, base, *, assets_dir='resources'):
     for path in sorted(source.rglob('*')):
         if not path.is_file():
             continue
         relative = path.relative_to(source)
-        if relative.parts[0] == 'assets' and source.name != 'lumen':
-            relative = Path('resources', *relative.parts[1:])
+        if relative.parts[0] == 'assets':
+            relative = Path(assets_dir, *relative.parts[1:])
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         if path.suffix in ('.html', '.css', '.js') and 'vendor' not in path.parts:
@@ -77,7 +83,7 @@ def build(output, base):
     frontend = SITE / 'frontend'
     copy_tree(frontend / 'customer', output, base)
     copy_tree(frontend / 'admin', output / 'admin', base)
-    copy_tree(frontend / 'lumen', output / 'aperture-media', base)
+    copy_tree(frontend / 'showroom', output / 'aperture-media', base, assets_dir='assets')
     shutil.copytree(SITE / 'demo', output / 'demo')
 
     customer_entry = (output / 'index.html').read_text(encoding='utf-8')
@@ -91,7 +97,7 @@ def build(output, base):
     (output / 'aperture-media/equipment.html').rename(output / 'equipment/index.html')
 
     routes = {'/me', '/admin/login', '/admin/403', '/not-found'}
-    for snapshot in (output / 'demo').glob('*.json'):
+    for snapshot in (output / 'demo/fixtures').glob('*.json'):
         routes.update(json.loads(snapshot.read_text(encoding='utf-8'))['routes'])
     for route in sorted(routes):
         if not re.fullmatch(r'/[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*', route):

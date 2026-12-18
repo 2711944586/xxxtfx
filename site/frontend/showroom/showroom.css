@@ -1,0 +1,114 @@
+/* Keep the existing scroll-driven stage and use its own pager as the film strip. */
+.stage { background: radial-gradient(ellipse 52% 55% at 66% 35%,#223b65,#0c1421 64%,#080b10); }
+.stage #disc { filter: brightness(1.06); }
+.stage::after { height: 28%; background: linear-gradient(transparent,#070a10e6 89%); }
+body::after { opacity: .028; }
+.site-header .header-system, .hero-copy .view-buy { background: #528bff; color: #060d1c; }
+.site-header .header-system:hover, .hero-copy .view-buy:hover { background: #82adff; }
+.hero-desc { color: #e3eaf4; font-family: var(--lumen-ui-cjk); text-wrap: pretty; }
+.hero-copy .buy-row { gap: 11px; }
+.sale-label { font: 500 14px var(--lumen-ui-cjk); color: #b3c1d7; margin-top: 10px; white-space: nowrap; }
+.hero-chips .pill { font-family: var(--lumen-ui-cjk); border-color: #98b6d24f; color: #c6d4e8; }
+.hero-copy .hero-meta { color: #8fb5ff; }
+.camera .camera-image {
+  transform: translate(-50%,-50%) translate(-1.8%,-3%) rotate(-9deg) scale(calc(var(--scale) * var(--zoom,1)));
+  filter: contrast(1.17) brightness(1.035) drop-shadow(0 7px 4px #01040961) drop-shadow(6px 23px 21px #000d);
+  pointer-events: auto; width: auto;
+}
+.camera.active .camera-image { cursor: grab; }
+.camera .accessory:nth-child(1) { filter: drop-shadow(1px 9px 7px #010611c4); }
+.camera .accessory:nth-child(2) { filter: brightness(1.45) drop-shadow(2px 11px 8px #000b); }
+.camera .accessory:nth-child(3) { filter: brightness(1.32) drop-shadow(2px 8px 7px #000b); }
+.camera .accessory:nth-child(4) { filter: drop-shadow(0 13px 8px #000b); }
+.camera .reticle { inset: -10% -16%; }
+.stage .pager {
+  position: absolute; inset: auto auto 4.5% 50%; width: min(49%,646px); transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(5px,.9vw,13px); align-items: end;
+}
+.stage .pager button, .stage .pager button[aria-current=true] {
+  width: 100%; height: auto; min-height: 44px; min-width: 0; padding-bottom: 11px; border-radius: 0;
+  display: grid; place-items: center; color: #bac4d4; font: 600 11px/1.45 'Barlow Condensed',sans-serif;
+  letter-spacing: .11em; text-transform: uppercase; opacity: .8; border-bottom: 1px solid #b8cbe149;
+  transition: opacity .2s,color .2s,border-color .2s;
+}
+.stage .pager button::after { display: none; }
+.stage .pager button[aria-current=true] { color: #fff; opacity: 1; border-color: #5085ff; box-shadow: 0 1px #5085ff; }
+.stage .pager button:is(:hover,:focus-visible) { color: white; opacity: 1; }
+.pager button img { width: min(100%,84px); height: clamp(31px,4vw,47px); object-fit: contain; margin-bottom: 5px; filter: drop-shadow(0 5px 5px #0009); transition: translate .24s var(--out); }
+.pager button:hover img { translate: 0 -3px; }
+.stage-note, .turn-hint { bottom: 6%; color: #b9c6dc; }
+@media(min-width:860px) {
+  .site-header { padding-inline: 5vw; height: 92px; }
+  .site-header .header-system { padding: 0 22px; height: 44px; }
+  .shade { background: linear-gradient(90deg,#080b10f8,#080b10ed 16%,#080b10a6 30%,transparent 52%); }
+  .hero-copy { top: min(29vh,calc(51vh - 157px)); width: 33vw; left: 5vw; }
+  .hero-index { margin-bottom: clamp(10px,2.2vh,22px); font-size: 14px; }
+  .hero-copy .hero-title { font-size: min(8.2vw,13vh); line-height: .96; letter-spacing: -.025em; }
+  .hero-copy .hero-meta { font-size: 14px; letter-spacing: .23em; margin-top: 13px; }
+  .hero-copy .hero-desc { font-size: clamp(14px,1.18vw,17px); line-height: 1.8; margin: 2vh 0; max-width: 92%; }
+  .hero-chips .pill { font-size: 12px; padding: 0 14px; min-height: 31px; }
+  .hero-copy .buy-row { margin-top: min(3.4vh,34px); }
+  .hero-copy .hero-price { font-size: 43px; }
+  .hero-copy .view-buy { margin-left: 15px; min-height: 46px; min-width: 153px; }
+  .stage-note { left: 5vw; bottom: max(76px, calc(66px + env(safe-area-inset-bottom))); }
+  .turn-hint { right: 5vw; left: auto; transform: none; letter-spacing: .04em; }
+}
+@media(min-width:860px) and (max-width:1120px) {
+  .stage-note { display: none; }
+  .stage .pager { width: 57%; left: 35%; }
+  .hero-copy .view-buy { margin-left: 3px; min-width: 135px; }
+}
+@media(max-width:859px) {
+  .stage { background: radial-gradient(ellipse at 50% 49%,#172c50,#080b10 59%); }
+  .stage .pager { width: min(92%,560px); bottom: max(16px,env(safe-area-inset-bottom)); }
+  .pager button img { margin: 0; height: clamp(26px,5vh,46px); }
+  .stage .pager button, .stage .pager button[aria-current=true] { font-size: 10px; letter-spacing: .03em; padding-bottom: 5px; }
+  .turn-hint { display: none; }
+  .hero-copy { top: max(79px,12svh); width: 90%; }
+  .hero-copy .hero-title { font-size: min(11vw,8svh); }
+  .hero-copy .hero-desc { max-width: 100%; font-size: 14px; line-height: 1.5; }
+  .hero-copy .buy-row { margin-top: 14px; }
+  .hero-copy .hero-chips { margin-top: 10px; }
+  .sale-label { font-size: 12px; margin-top: 5px; }
+  .camera .reticle { inset: 4% 0; }
+  .camera .camera-image { transform: translate(-50%,-50%) rotate(-7deg) scale(calc(var(--scale) * var(--zoom,1))); }
+}
+@media(max-width:600px) {
+  .stage .pager button span { display: none; }
+  .site-header .header-system { font-size: 12px; }
+}
+@media(max-height:660px) {
+  .stage .hero-copy .hero-chips, .stage .stage-note, .stage .turn-hint { display:none; }
+  .stage .hero-copy { top: max(70px,16vh); }
+  .stage .hero-desc { margin: 8px 0; }
+  .stage .hero-copy .buy-row { margin-top: 9px; }
+  .stage .pager { bottom: 2%; }
+  .stage .pager button span { display: none; }
+  .stage .pager button img { height: 32px; }
+}
+@media(max-height:520px) {
+  .stage .hero-copy { top: 21vh; width: 38vw; }
+  .stage .hero-copy .hero-title { font-size: min(6.3vw,10vh); }
+  .stage .hero-index, .stage .hero-copy .hero-meta, .stage .sale-label { display: none; }
+  .stage .hero-copy .hero-desc { font-size: 12px; }
+  .stage .buy-row .view-buy { padding: 0 9px; min-width: 0; margin-left: 0; font-size: 12px; min-height: 33px; }
+  .stage .buy-row .hero-price { font-size: 26px; }
+  .stage .pager { width: min(76%,555px); }
+  .stage .pager button, .stage .pager button[aria-current=true] { padding: 0; }
+  .stage .shade { background: linear-gradient(90deg,#080b10 0%,#080b10b3 33%,transparent 52%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .camera.active:hover .camera-visual, .pager button:hover img { transform: none; translate: none; }
+}
+
+@media (min-width:860px) and (max-width:1050px) {
+  .hero-copy { width:35vw; }
+  .hero-copy .buy-row { gap:7px; }
+  .hero-copy .hero-price { font-size:35px; }
+  .hero-copy .view-buy { font-size:13px; min-width:121px; padding:0 12px; }
+}
+@media (max-height:610px) and (min-height:521px) and (max-width:859px) {
+  .stage .hero-copy { top:70px; }
+  .stage .hero-copy .hero-index { display:none; }
+  .stage .hero-copy .hero-desc { font-size:12px; }
+}

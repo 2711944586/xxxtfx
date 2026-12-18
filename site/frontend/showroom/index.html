@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN" data-brand="landing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080910">
+<meta name="description" content="光影租赁 LUMEN，专业摄影器材租赁。">
+<title>光影租赁 · LUMEN</title>
+<link rel="icon" type="image/svg+xml" href="/aperture.svg">
+<link rel="stylesheet" href="/lumen-type.css">
+<link rel="stylesheet" href="/lumen-brand.css">
+<link rel="prefetch" href="/equipment" as="document">
+<style>
+@view-transition { navigation: auto; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #080910; color: #eef0f3; font-family: var(--lumen-ui-cjk); }
+.film {
+  --inset: max(20px, 3.6vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  isolation: isolate;
+  transition: opacity .55s ease-in-out;
+  padding: max(24px, env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
+    max(26px, env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
+}
+.film.leaving { opacity: 0; }
+.film video, .film::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film video { object-fit: cover; z-index: -2; }
+.film::before {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg,#06070d9c,transparent 24%,transparent 70%,#06070ddd),
+    radial-gradient(ellipse at center,transparent 49%,#080a1390);
+}
+.film-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.film-header .lumen-brand:focus-visible { outline: 2px solid #7aa4ff; outline-offset: 4px; }
+.film-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.film-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dce3f554;
+  border-radius: 99px;
+  white-space: nowrap;
+  color: #eef0f3;
+  background: #0a0d16ad;
+  font-size: var(--lumen-control-size);
+  font-weight: 600;
+  letter-spacing: .055em;
+  text-decoration: none;
+  transition: background .25s, border-color .25s;
+}
+.film-link:hover { border-color: #dce3f5a0; background: #141b2bd9; }
+.film-link:focus-visible { outline: 2px solid #7aa4ff; outline-offset: 4px; }
+.film-link span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #dce3f522; letter-spacing: 0; }
+.film-time { grid-row: 3; justify-self: end; display: flex; align-items: center; gap: 10px; white-space: nowrap; text-shadow: 0 1px 8px #000; }
+.film-time::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7aa4ff; }
+.film-time strong { font: 600 16px/1.25 var(--lumen-display-cjk); letter-spacing: .11em; }
+#film-time { padding-left: 10px; border-left: 1px solid #dce3f55c; color: #d2dbef; font: 500 13px/1.2 Arial,sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+@media(max-width:600px) {
+  .film video { object-fit: contain; background: radial-gradient(ellipse,#1c1b35,#080910 72%); }
+  .film-link { min-height: 38px; padding-inline: 9px; }
+}
+@media(max-width:340px) {
+  .film-time strong { font-size: 13px; letter-spacing: 0; }
+  .film-time { gap: 5px; }
+  #film-time { padding-left: 5px; font-size: 11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .film, .film-link { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="film" aria-label="LUMEN 开场短片">
+  <video id="intro-video" autoplay playsinline preload="auto" poster="/aperture-media/assets/intro-poster.webp" src="/intro.mp4" aria-label="LUMEN 开场短片"></video>
+  <header class="film-header">
+    <a class="lumen-brand" href="/" aria-label="LUMEN 首页，重播开场短片"><img src="/aperture.svg" alt="" width="40" height="40"><strong>LUMEN</strong></a>
+    <nav class="film-nav" aria-label="主导航">
+      <a class="film-link" href="/equipment">器材展示</a>
+      <a class="film-link" href="/catalog">进入系统 <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+  <div class="film-time"><strong>开场短片</strong><span id="film-time">00:00 / 00:10</span></div>
+</main>
+<script>
+const video = document.getElementById('intro-video');
+const filmTime = document.getElementById('film-time');
+const formatTime = seconds => new Date(Math.floor(seconds) * 1000).toISOString().slice(14, 19);
+function updateFilmTime() {
+  if (!Number.isFinite(video.duration)) return;
+  const time = formatTime(video.currentTime) + ' / ' + formatTime(video.duration);
+  if (filmTime.textContent !== time) filmTime.textContent = time;
+}
+let startupTimeout;
+let leaving = false;
+
+function enterEquipment() {
+  if (leaving) return;
+  leaving = true;
+  clearTimeout(startupTimeout);
+  const navigate = () => location.replace('/equipment');
+  if ('PageSwapEvent' in window || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    navigate();
+    return;
+  }
+  const film = document.querySelector('.film');
+  film.classList.add('leaving');
+  let fallback;
+  film.addEventListener('transitionend', () => {
+    clearTimeout(fallback);
+    navigate();
+  }, { once: true });
+  fallback = setTimeout(navigate, 650);
+}
+
+async function playFilm() {
+  startupTimeout = setTimeout(enterEquipment, 12000);
+  try {
+    await video.play();
+  } catch (error) {
+    if (leaving || error.name === 'AbortError') return;
+    if (error.name !== 'NotAllowedError') {
+      enterEquipment();
+      return;
+    }
+    // Standard browser tabs can deny audible autoplay. Keep the film moving.
+    video.muted = true;
+    video.play().catch(enterEquipment);
+  }
+}
+
+video.addEventListener('loadedmetadata', updateFilmTime);
+video.addEventListener('timeupdate', updateFilmTime);
+video.addEventListener('playing', () => clearTimeout(startupTimeout));
+video.addEventListener('ended', enterEquipment);
+video.addEventListener('error', enterEquipment);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    leaving = false;
+    document.querySelector('.film').classList.remove('leaving');
+    video.currentTime = 0;
+    video.muted = false;
+  }
+  playFilm();
+});
+</script>
+</body>
+</html>

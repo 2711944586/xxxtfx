@@ -170,6 +170,7 @@ html[data-brand="customer"] .studio-catalog-title .section-title, .studio-plan-h
   mask-image: radial-gradient(ellipse 50% 50%,#000 80%,transparent 100%); transition: transform .4s var(--crs-ease);
 }
 .product-frame.close-view .gear-image { transform: scale(1.65); }
+.product-frame .product-closeup { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; transform: scale(1.55); }
 .product-frame .scene-image { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; animation: expose .25s ease-out; }
 .product-frame .scene-tile img { width: 200%; }
 .product-frame .scene-travel img,.product-frame .scene-live img { bottom: -5%; }

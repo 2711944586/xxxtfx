@@ -11,9 +11,13 @@ export const ProductViewer = defineComponent({
       const model = props.model;
       const scene = model.usageTags?.split(',')[0] || '外拍';
       const caption = ['外观示意图', '局部放大 · 外观示意图', `${scene} · 拍摄场景示意`][view.value];
+      const closeup = view.value === 1 && model.coverImage?.endsWith('.svg');
+      const illustration = closeup
+        ? h('img', { class: 'product-closeup', src: model.coverImage, alt: `${model.name} 局部示意图` })
+        : h(Gear, { src: model.coverImage, alt: model.name });
       return h('section', { class: 'product-viewer', 'aria-label': '器材展示' }, [
         h('div', { class: ['product-frame', { 'close-view': view.value === 1 }] }, [
-          view.value === 2 ? sceneImage(scene) : h(Gear, { src: model.coverImage, alt: model.name }),
+          view.value === 2 ? sceneImage(scene) : illustration,
           h('span', { class: 'model-id' }, model.modelCode),
           h('small', { class: 'photo-label', 'aria-live': 'polite' }, caption),
         ]),

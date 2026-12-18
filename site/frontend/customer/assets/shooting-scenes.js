@@ -11,7 +11,7 @@ const prints = {
 };
 const backgrounds = {
   field: '/images/field.webp', studio: '/images/studio.webp',
-  street: '/aperture-media/assets/p1-1200.webp', portrait: '/aperture-media/assets/p2-1200.webp',
+  street: '/aperture-media/assets/p1-original.webp', portrait: '/aperture-media/assets/p2-original.webp',
   sport: '/images/scene-sport.webp', interview: '/images/scene-interview.webp',
 };
 export function sceneImage(usage) {
