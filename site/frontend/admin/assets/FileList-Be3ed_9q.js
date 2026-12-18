@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`FileList`,setup(n){return(n,i)=>(t(),e(r,{table:`sys_file`,title:`文件管理`,subtitle:`查看系统上传的文件`}))}});export{i as default};

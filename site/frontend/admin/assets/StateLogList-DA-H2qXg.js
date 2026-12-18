@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`StateLogList`,setup(n){return(n,i)=>(t(),e(r,{table:`sys_state_log`,title:`状态日志`,subtitle:`查看业务状态变更`}))}});export{i as default};

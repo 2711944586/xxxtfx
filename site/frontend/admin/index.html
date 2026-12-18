@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN" data-brand="admin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="/aperture.svg">
+  <link rel="stylesheet" href="/admin/entry-header.css">
+  <link rel="stylesheet" href="/lumen-type.css">
+  <link rel="stylesheet" href="/lumen-brand.css">
+  <title>光影租赁 · 门店管理后台</title>
+  <style>
+    html, body { background: #000000 !important; color: #ffffff; }
+    html, body { background: #000000; background: var(--bg, #000000); color: #ffffff; color: var(--text, #ffffff); }
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/admin/instrument-serif-italic.woff2") format("woff2");
+    }
+
+    :root {
+      --hero-gap: clamp(72px, 13vh, 156px);
+      --h1: clamp(54px, 4.25vw, 88px);
+      --lede: clamp(15px, 1.15vw, 20px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      position: relative;
+      font-family: var(--entry-ui-font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .hero-photo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      animation: in-photo 1.05s both ease-out;
+    }
+    .page {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .hero {
+      display: grid;
+      align-items: end;
+      justify-items: center;
+      padding: 20px 20px max(var(--hero-gap), env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .hero-copy { width: min(100%, 980px); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      color: #e9e9e9;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      background: rgba(15,15,15,.55);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      letter-spacing: .11em;
+    }
+    .badge svg { width: 13px; height: 13px; flex: none; }
+    .hero h1 {
+      margin: 0;
+      color: #fff;
+      font: 500 var(--h1)/1.17 var(--entry-display-font);
+      text-shadow: 0 2px 3px rgba(0,0,0,.8), 0 4px 24px rgba(0,0,0,.65);
+    }
+    .headline-line {
+      display: block;
+      overflow: hidden;
+      padding: .045em .10em .14em;
+    }
+    .headline-line > span { display: block; }
+    .headline-title > span {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      column-gap: .28em;
+      letter-spacing: .07em;
+    }
+    .headline-title em {
+      color: #c1c1c1;
+      font: italic 400 1.17em/.83 "Instrument Serif", "Times New Roman", Times, serif;
+      letter-spacing: -.055em;
+    }
+    .headline-detail {
+      color: #f0f0f0;
+      font-size: clamp(23px, 2.35vw, 42px);
+      font-weight: 400;
+      letter-spacing: .13em;
+    }
+    .lede {
+      max-width: 39em;
+      margin: 15px auto 0;
+      color: #c1c1c1;
+      font-family: var(--entry-display-font);
+      font-size: var(--lede);
+      line-height: 1.7;
+      letter-spacing: .025em;
+      text-wrap: balance;
+      text-shadow: 0 1px 5px #000;
+    }
+    .lede span { display: block; }
+    .hero-cta {
+      --cta-height: 46px;
+      margin-top: 24px;
+    }
+    .appear {
+      opacity: 1;
+      animation: in-soft .95s var(--d, .08s) both cubic-bezier(.16,1,.3,1);
+    }
+    .appear--mask { animation-name: in-mask; }
+    .appear.is-in, .hero-photo.is-in { animation: none; opacity: 1; transform: none; }
+    @keyframes in-soft { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes in-mask { from { opacity: 0; transform: translateY(45%); } to { opacity: 1; transform: none; } }
+    @keyframes in-photo { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (min-width: 901px) {
+      html, body { height: 100%; overflow: hidden; }
+    }
+    @media (min-width: 901px) and (max-height: 760px) {
+      :root { --hero-gap: clamp(34px, 9vh, 70px); --h1: clamp(42px, 4vw, 56px); }
+    }
+    @media (max-width: 900px) {
+      :root { --hero-gap: clamp(50px, 10vh, 90px); --h1: clamp(34px, 6vw, 54px); }
+      .hero-photo { object-position: center top; }
+    }
+    @media (max-width: 560px) {
+      :root { --h1: clamp(30px, 8.6vw, 45px); }
+      .headline-title > span { letter-spacing: .025em; }
+      .headline-detail { font-size: clamp(17px, 5vw, 25px); letter-spacing: .055em; }
+      .lede { max-width: 30em; margin-top: 12px; }
+      .hero-cta { margin-top: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .appear, .hero-photo { animation: none; }
+    }
+  </style>
+</head>
+<body style="background:#000;color:#fff">
+  <video class="hero-photo" src="/admin/hero.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+  <div class="page">
+    <header class="entry-header appear" style="--d:.08s">
+      <a class="entry-logo lumen-brand" href="/admin/" aria-label="LUMEN 门店管理后台">
+        <img src="/aperture.svg" width="40" height="40" alt="">
+        <strong>LUMEN</strong>
+      </a>
+    </header>
+    <main class="hero">
+      <div class="hero-copy">
+        <p class="badge appear" style="--d:.22s">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/>
+          </svg>
+          光影租赁
+        </p>
+        <h1>
+          <span class="headline-line headline-title">
+            <span class="appear appear--mask" style="--d:.38s"><em>LUMEN</em><span>门店管理后台</span></span>
+          </span>
+          <span class="headline-line headline-detail">
+            <span class="appear appear--mask" style="--d:.54s">按型号展示、按实物编号交付</span>
+          </span>
+        </h1>
+        <p class="lede appear" style="--d:.68s">
+          <span>档期、报价、履约、结算与经营报表一站管理。</span>
+          <span>收退款关联原交易，报表按入账时间汇总。</span>
+        </p>
+        <a class="entry-link entry-link--primary hero-cta appear" href="/admin/login" style="--d:.82s">
+          员工登录
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 10h10m-4-4 4 4-4 4"/>
+          </svg>
+        </a>
+      </div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const animated = Array.from(document.querySelectorAll(".appear, .hero-photo"));
+      animated.forEach(element => {
+        element.addEventListener("animationend", () => element.classList.add("is-in"), { once: true });
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!animated.some(element => element.getAnimations?.().some(
+          animation => animation.playState === "running" || animation.playState === "finished"
+        ))) animated.forEach(element => element.classList.add("is-in"));
+      }));
+    })();
+  </script>
+</body>
+</html>

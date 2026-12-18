@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`VisitList`,setup(n){return(n,i)=>(t(),e(r,{table:`mkt_visit_record`,title:`访问记录`,subtitle:`查看活动版本与渠道访问记录`}))}});export{i as default};

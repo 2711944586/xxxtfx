@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`LinkList`,setup(n){return(n,i)=>(t(),e(r,{table:`mkt_campaign_link`,title:`投放链接`,subtitle:`活动 × 渠道的投放链接，顾客访问即记录渠道与活动版本`}))}});export{i as default};

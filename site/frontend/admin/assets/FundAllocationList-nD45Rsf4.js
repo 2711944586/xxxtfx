@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`FundAllocationList`,setup(n){return(n,i)=>(t(),e(r,{table:`fin_fund_allocation`,title:`资金分类`,subtitle:`每笔交易按资金类别拆分，报表按入账时间汇总`}))}});export{i as default};

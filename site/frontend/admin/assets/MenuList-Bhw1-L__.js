@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`MenuList`,setup(n){return(n,i)=>(t(),e(r,{table:`sys_menu`,title:`菜单管理`,subtitle:`管理菜单及权限`}))}});export{i as default};

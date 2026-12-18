@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`MountCompatList`,setup(n){return(n,i)=>(t(),e(r,{table:`eq_mount_compatibility`,title:`卡口适配`,subtitle:`选租时校验自带器材的卡口适配`}))}});export{i as default};

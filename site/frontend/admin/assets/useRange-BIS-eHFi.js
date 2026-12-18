@@ -1,0 +1,1 @@
+import{Y as e,d as t,f as n}from"./index-BCa-hqxj.js";function r(r=30){let i=e([(0,t.default)().subtract(r,`day`).startOf(`day`).toDate(),(0,t.default)().startOf(`day`).toDate()]);return{range:i,from:()=>n(i.value[0]),to:()=>n((0,t.default)(i.value[1]).add(1,`day`).startOf(`day`).toDate())}}export{r as t};

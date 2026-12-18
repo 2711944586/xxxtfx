@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`PaymentOrderList`,setup(n){return(n,i)=>(t(),e(r,{table:`fin_payment_order`,title:`支付单`,subtitle:`首付、变更差额、结算补款三类支付单`}))}});export{i as default};

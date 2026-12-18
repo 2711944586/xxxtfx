@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`DictTypeList`,setup(n){return(n,i)=>(t(),e(r,{table:`sys_dict_type`,title:`字典类型`,subtitle:`数据字典类型`}))}});export{i as default};

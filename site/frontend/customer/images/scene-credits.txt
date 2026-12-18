@@ -1,0 +1,9 @@
+Photographs used for the rental plan and scene illustrations. WebP previews, resized for offline display.
+
+scene-sport.webp — Christopher Griffin, U.S. Air Force, 2011. Public domain in the United States (PD-USGov-Military).
+https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_110517-F-3646G-224.jpg
+
+scene-interview.webp — GlacierNPS, Podcast Interview in the Field, 2021. Public domain in the United States (PD-USGov-NPS).
+https://commons.wikimedia.org/wiki/File:Podcast_Interview_in_the_Field_(51511654161).jpg
+
+Other scene images, the aperture motif, camera cutouts and showroom thumbnails are the existing LUMEN assets. The photo encyclopedia retains individual credits and licenses in gear-gallery-data.js and the viewer.

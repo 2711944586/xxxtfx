@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`AuthorizationList`,setup(n){return(n,i)=>(t(),e(r,{table:`ord_proxy_authorization`,title:`代办授权`,subtitle:`订单代办与代收授权`}))}});export{i as default};

@@ -1,0 +1,1909 @@
+{
+  "get": {
+    "/api/public/availability/calendar?modelId=4001": [
+      {
+        "available": 3,
+        "date": "2026-12-18",
+        "total": 3
+      },
+      {
+        "available": 2,
+        "date": "2026-12-19",
+        "total": 3
+      },
+      {
+        "available": 2,
+        "date": "2026-12-20",
+        "total": 3
+      },
+      {
+        "available": 2,
+        "date": "2026-12-21",
+        "total": 3
+      },
+      {
+        "available": 2,
+        "date": "2026-12-22",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-23",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-24",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-25",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-26",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-27",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-28",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-29",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-30",
+        "total": 3
+      },
+      {
+        "available": 3,
+        "date": "2026-12-31",
+        "total": 3
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4002": [
+      {
+        "available": 1,
+        "date": "2026-12-18",
+        "total": 2
+      },
+      {
+        "available": 1,
+        "date": "2026-12-19",
+        "total": 2
+      },
+      {
+        "available": 1,
+        "date": "2026-12-20",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-21",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-22",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-23",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-24",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-25",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-26",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-27",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-28",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-29",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-30",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-31",
+        "total": 2
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4003": [
+      {
+        "available": 2,
+        "date": "2026-12-18",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-19",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-20",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-21",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-22",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-23",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-24",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-25",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-26",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-27",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-28",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-29",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-30",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-31",
+        "total": 2
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4004": [
+      {
+        "available": 1,
+        "date": "2026-12-18",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-19",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-20",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-21",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-22",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-23",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-24",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-25",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-26",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-27",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-28",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-29",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-30",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-31",
+        "total": 1
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4005": [
+      {
+        "available": 1,
+        "date": "2026-12-18",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-19",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-20",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-21",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-22",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-23",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-24",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-25",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-26",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-27",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-28",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-29",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-30",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-31",
+        "total": 1
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4006": [
+      {
+        "available": 2,
+        "date": "2026-12-18",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-19",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-20",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-21",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-22",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-23",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-24",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-25",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-26",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-27",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-28",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-29",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-30",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-31",
+        "total": 2
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4007": [
+      {
+        "available": 2,
+        "date": "2026-12-18",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-19",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-20",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-21",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-22",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-23",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-24",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-25",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-26",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-27",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-28",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-29",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-30",
+        "total": 2
+      },
+      {
+        "available": 2,
+        "date": "2026-12-31",
+        "total": 2
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4008": [
+      {
+        "available": 1,
+        "date": "2026-12-18",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-19",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-20",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-21",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-22",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-23",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-24",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-25",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-26",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-27",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-28",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-29",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-30",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-31",
+        "total": 1
+      }
+    ],
+    "/api/public/availability/calendar?modelId=4009": [
+      {
+        "available": 1,
+        "date": "2026-12-18",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-19",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-20",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-21",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-22",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-23",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-24",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-25",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-26",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-27",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-28",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-29",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-30",
+        "total": 1
+      },
+      {
+        "available": 1,
+        "date": "2026-12-31",
+        "total": 1
+      }
+    ],
+    "/api/public/campaigns/landing/national-day": {
+      "bannerImage": null,
+      "campaignName": "国庆旅拍",
+      "channelName": "小红书",
+      "content": null,
+      "endAt": null,
+      "models": [],
+      "reason": "活动已结束或未开始",
+      "redirect": "/catalog",
+      "subtitle": null,
+      "title": null,
+      "valid": false,
+      "visitId": "2133865326851506177"
+    },
+    "/api/public/campaigns/landing/weekend-xhs": {
+      "bannerImage": "/images/campaign-weekend.svg",
+      "campaignName": "周末外拍",
+      "channelName": "小红书",
+      "content": "适合城市街拍、公园人像与咖啡馆探店。活动期内按现行报价计费，价格与档期以预约复核为准。",
+      "endAt": "2027-01-31T23:59:59",
+      "models": [
+        {
+          "accessories": [
+            "电池",
+            "充电器",
+            "肩带"
+          ],
+          "brandName": "Lumina",
+          "categoryCode": "BODY",
+          "coverImage": "/images/models/b30.svg",
+          "id": "4001",
+          "modelCode": "B30",
+          "mount": "LX",
+          "name": "Lumina B30 全画幅微单",
+          "sensor": "全画幅 2420 万像素 · 4K60p · 五轴防抖",
+          "shelfStatus": "ON",
+          "tagline": "轻便全能，外拍与人像的首选机身",
+          "usageTags": "外拍,人像,旅行,Vlog,婚礼"
+        },
+        {
+          "accessories": [
+            "前后盖",
+            "遮光罩"
+          ],
+          "brandName": "Orion",
+          "categoryCode": "LENS",
+          "coverImage": "/images/models/l85.svg",
+          "id": "4004",
+          "modelCode": "L85",
+          "mount": "LX",
+          "name": "Orion 85mm F1.4 人像定焦",
+          "sensor": "F1.4 大光圈 · 奶油焦外",
+          "shelfStatus": "ON",
+          "tagline": "人像拍摄的经典焦段",
+          "usageTags": "人像,婚礼"
+        },
+        {
+          "accessories": [
+            "前后盖",
+            "遮光罩"
+          ],
+          "brandName": "Orion",
+          "categoryCode": "LENS",
+          "coverImage": "/images/models/l2470.svg",
+          "id": "4003",
+          "modelCode": "L2470",
+          "mount": "LX",
+          "name": "Orion 24-70mm F2.8 GM",
+          "sensor": "标准变焦 · 恒定 F2.8 · 11 片光圈",
+          "shelfStatus": "ON",
+          "tagline": "一支镜头覆盖八成场景",
+          "usageTags": "外拍,婚礼,活动,旅行"
+        }
+      ],
+      "reason": null,
+      "redirect": null,
+      "subtitle": "B30 机身 + 人像/标准镜头，周末 3 天轻松租",
+      "title": "周末外拍 · 机身镜头套装",
+      "valid": true,
+      "visitId": "2133865326528544770"
+    },
+    "/api/public/categories": [
+      {
+        "code": "BODY",
+        "createdAt": "2026-12-18T18:00:07.76",
+        "icon": "Camera",
+        "id": "3001",
+        "name": "微单机身",
+        "sort": 1,
+        "updatedAt": "2026-12-18T18:00:07.76"
+      },
+      {
+        "code": "LENS",
+        "createdAt": "2026-12-18T18:00:07.76",
+        "icon": "Aim",
+        "id": "3002",
+        "name": "镜头",
+        "sort": 2,
+        "updatedAt": "2026-12-18T18:00:07.76"
+      },
+      {
+        "code": "ADAPTER",
+        "createdAt": "2026-12-18T18:00:07.76",
+        "icon": "Connection",
+        "id": "3003",
+        "name": "转接环",
+        "sort": 3,
+        "updatedAt": "2026-12-18T18:00:07.76"
+      },
+      {
+        "code": "GIMBAL",
+        "createdAt": "2026-12-18T18:00:07.76",
+        "icon": "Compass",
+        "id": "3004",
+        "name": "稳定器",
+        "sort": 4,
+        "updatedAt": "2026-12-18T18:00:07.76"
+      },
+      {
+        "code": "LIGHT",
+        "createdAt": "2026-12-18T18:00:07.76",
+        "icon": "Sunny",
+        "id": "3005",
+        "name": "灯光",
+        "sort": 5,
+        "updatedAt": "2026-12-18T18:00:07.76"
+      },
+      {
+        "code": "AUDIO",
+        "createdAt": "2026-12-18T18:00:07.76",
+        "icon": "Microphone",
+        "id": "3006",
+        "name": "收音",
+        "sort": 6,
+        "updatedAt": "2026-12-18T18:00:07.76"
+      }
+    ],
+    "/api/public/models": [
+      {
+        "accessories": [
+          "电池",
+          "充电器",
+          "肩带"
+        ],
+        "brandName": "Lumina",
+        "categoryCode": "BODY",
+        "coverImage": "/images/models/b30.svg",
+        "id": "4001",
+        "modelCode": "B30",
+        "mount": "LX",
+        "name": "Lumina B30 全画幅微单",
+        "sensor": "全画幅 2420 万像素 · 4K60p · 五轴防抖",
+        "shelfStatus": "ON",
+        "tagline": "轻便全能，外拍与人像的首选机身",
+        "usageTags": "外拍,人像,旅行,Vlog,婚礼"
+      },
+      {
+        "accessories": [
+          "电池",
+          "充电器",
+          "肩带"
+        ],
+        "brandName": "Lumina",
+        "categoryCode": "BODY",
+        "coverImage": "/images/models/a20.svg",
+        "id": "4002",
+        "modelCode": "A20",
+        "mount": "LX",
+        "name": "Lumina A20 高像素微单",
+        "sensor": "全画幅 6100 万像素 · 8 档防抖",
+        "shelfStatus": "ON",
+        "tagline": "高像素风光与商业静物",
+        "usageTags": "风光,商业,人像"
+      },
+      {
+        "accessories": [
+          "前后盖",
+          "遮光罩"
+        ],
+        "brandName": "Orion",
+        "categoryCode": "LENS",
+        "coverImage": "/images/models/l2470.svg",
+        "id": "4003",
+        "modelCode": "L2470",
+        "mount": "LX",
+        "name": "Orion 24-70mm F2.8 GM",
+        "sensor": "标准变焦 · 恒定 F2.8 · 11 片光圈",
+        "shelfStatus": "ON",
+        "tagline": "一支镜头覆盖八成场景",
+        "usageTags": "外拍,婚礼,活动,旅行"
+      },
+      {
+        "accessories": [
+          "前后盖",
+          "遮光罩"
+        ],
+        "brandName": "Orion",
+        "categoryCode": "LENS",
+        "coverImage": "/images/models/l85.svg",
+        "id": "4004",
+        "modelCode": "L85",
+        "mount": "LX",
+        "name": "Orion 85mm F1.4 人像定焦",
+        "sensor": "F1.4 大光圈 · 奶油焦外",
+        "shelfStatus": "ON",
+        "tagline": "人像拍摄的经典焦段",
+        "usageTags": "人像,婚礼"
+      },
+      {
+        "accessories": [
+          "前后盖",
+          "遮光罩",
+          "脚架环"
+        ],
+        "brandName": "Orion",
+        "categoryCode": "LENS",
+        "coverImage": "/images/models/l70200.svg",
+        "id": "4005",
+        "modelCode": "L70200",
+        "mount": "LX",
+        "name": "Orion 70-200mm F2.8 远摄",
+        "sensor": "远摄变焦 · 内对焦 · 防抖",
+        "shelfStatus": "ON",
+        "tagline": "体育、演唱会与舞台",
+        "usageTags": "体育,演唱会,活动"
+      },
+      {
+        "accessories": [
+          "前后盖"
+        ],
+        "brandName": "Kestrel",
+        "categoryCode": "ADAPTER",
+        "coverImage": "/images/models/adef.svg",
+        "id": "4006",
+        "modelCode": "ADEF",
+        "mount": "EF→LX",
+        "name": "Kestrel EF→LX 自动对焦转接环",
+        "sensor": "支持自动对焦与光圈控制",
+        "shelfStatus": "ON",
+        "tagline": "让单反镜头用在 LX 机身",
+        "usageTags": "外拍,人像"
+      },
+      {
+        "accessories": [
+          "快装板",
+          "充电线",
+          "收纳包"
+        ],
+        "brandName": "Kestrel",
+        "categoryCode": "GIMBAL",
+        "coverImage": "/images/models/g3.svg",
+        "id": "4007",
+        "modelCode": "G3",
+        "mount": null,
+        "name": "Kestrel G3 三轴稳定器",
+        "sensor": "承重 3kg · 续航 14h",
+        "shelfStatus": "ON",
+        "tagline": "Vlog 与运镜利器",
+        "usageTags": "Vlog,视频,婚礼"
+      },
+      {
+        "accessories": [
+          "电源适配器",
+          "柔光罩"
+        ],
+        "brandName": "Vanta",
+        "categoryCode": "LIGHT",
+        "coverImage": "/images/models/lt60.svg",
+        "id": "4008",
+        "modelCode": "LT60",
+        "mount": null,
+        "name": "Vanta LED 60W 补光灯",
+        "sensor": "色温 2700-6500K · CRI 96",
+        "shelfStatus": "ON",
+        "tagline": "便携常亮补光",
+        "usageTags": "人像,商业,采访"
+      },
+      {
+        "accessories": [
+          "发射器",
+          "接收器",
+          "防风毛套"
+        ],
+        "brandName": "Vanta",
+        "categoryCode": "AUDIO",
+        "coverImage": "/images/models/mic.svg",
+        "id": "4009",
+        "modelCode": "MIC",
+        "mount": null,
+        "name": "Vanta 无线领夹麦克风",
+        "sensor": "一拖二 · 降噪 · 续航 8h",
+        "shelfStatus": "ON",
+        "tagline": "采访与口播收音",
+        "usageTags": "Vlog,采访,视频"
+      }
+    ],
+    "/api/public/models/4001": {
+      "accessories": [
+        "电池",
+        "充电器",
+        "肩带"
+      ],
+      "model": {
+        "brandId": "3101",
+        "brandName": "Lumina",
+        "categoryCode": "BODY",
+        "categoryId": "3001",
+        "coverImage": "/images/models/b30.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Lumina B30 全画幅微单。全画幅 2420 万像素 · 4K60p · 五轴防抖。轻便全能，外拍与人像的首选机身。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4001",
+        "modelCode": "B30",
+        "mount": "LX",
+        "name": "Lumina B30 全画幅微单",
+        "sensor": "全画幅 2420 万像素 · 4K60p · 五轴防抖",
+        "shelfStatus": "ON",
+        "sort": 1,
+        "specs": "{\"卡口\": \"LX\", \"关键规格\": \"全画幅 2420 万像素 · 4K60p · 五轴防抖\"}",
+        "tagline": "轻便全能，外拍与人像的首选机身",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "外拍,人像,旅行,Vlog,婚礼"
+      },
+      "unitCount": 3
+    },
+    "/api/public/models/4001/review-stats": [
+      {
+        "avgRating": "4.00",
+        "avgSuitability": "4.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9106",
+        "modelId": "4001",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "人像"
+      },
+      {
+        "avgRating": "5.00",
+        "avgSuitability": "5.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9100",
+        "modelId": "4001",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "外拍"
+      },
+      {
+        "avgRating": "4.00",
+        "avgSuitability": "4.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9104",
+        "modelId": "4001",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "旅行"
+      }
+    ],
+    "/api/public/models/4001/reviews": [
+      {
+        "content": "人眼对焦准确。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2002",
+        "customerName": "张伟",
+        "editCount": 0,
+        "id": "7707",
+        "modelId": "4001",
+        "modelName": "Lumina B30 全画幅微单",
+        "orderId": "6007",
+        "orderItemId": "6107",
+        "orderNo": "R-011",
+        "rating": 4,
+        "status": "COUNTED",
+        "suitability": 4,
+        "unitId": "4303",
+        "unitNo": "B-031",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "人像"
+      },
+      {
+        "content": "周末外拍三天，机身轻便、对焦快，续租也很方便。换件沟通及时，B-023 成色很好。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2001",
+        "customerName": "李明",
+        "editCount": 0,
+        "id": "7701",
+        "modelId": "4001",
+        "modelName": "Lumina B30 全画幅微单",
+        "orderId": "6001",
+        "orderItemId": "6101",
+        "orderNo": "R-001",
+        "rating": 5,
+        "status": "COUNTED",
+        "suitability": 5,
+        "unitId": "4302",
+        "unitNo": "B-023",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "外拍"
+      },
+      {
+        "content": "轻便好带，旅行拍摄很合适。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2003",
+        "customerName": "王芳",
+        "editCount": 0,
+        "id": "7705",
+        "modelId": "4001",
+        "modelName": "Lumina B30 全画幅微单",
+        "orderId": "6005",
+        "orderItemId": "6105",
+        "orderNo": "R-009",
+        "rating": 4,
+        "status": "COUNTED",
+        "suitability": 4,
+        "unitId": "4301",
+        "unitNo": "B-017",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "旅行"
+      }
+    ],
+    "/api/public/models/4002": {
+      "accessories": [
+        "电池",
+        "充电器",
+        "肩带"
+      ],
+      "model": {
+        "brandId": "3101",
+        "brandName": "Lumina",
+        "categoryCode": "BODY",
+        "categoryId": "3001",
+        "coverImage": "/images/models/a20.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Lumina A20 高像素微单。全画幅 6100 万像素 · 8 档防抖。高像素风光与商业静物。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4002",
+        "modelCode": "A20",
+        "mount": "LX",
+        "name": "Lumina A20 高像素微单",
+        "sensor": "全画幅 6100 万像素 · 8 档防抖",
+        "shelfStatus": "ON",
+        "sort": 2,
+        "specs": "{\"卡口\": \"LX\", \"关键规格\": \"全画幅 6100 万像素 · 8 档防抖\"}",
+        "tagline": "高像素风光与商业静物",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "风光,商业,人像"
+      },
+      "unitCount": 2
+    },
+    "/api/public/models/4002/review-stats": [
+      {
+        "avgRating": "5.00",
+        "avgSuitability": "5.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9105",
+        "modelId": "4002",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "风光"
+      }
+    ],
+    "/api/public/models/4002/reviews": [
+      {
+        "content": "高像素细节惊人。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2001",
+        "customerName": "李明",
+        "editCount": 0,
+        "id": "7706",
+        "modelId": "4002",
+        "modelName": "Lumina A20 高像素微单",
+        "orderId": "6006",
+        "orderItemId": "6106",
+        "orderNo": "R-010",
+        "rating": 5,
+        "status": "COUNTED",
+        "suitability": 5,
+        "unitId": "4305",
+        "unitNo": "A-008",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "风光"
+      }
+    ],
+    "/api/public/models/4003": {
+      "accessories": [
+        "前后盖",
+        "遮光罩"
+      ],
+      "model": {
+        "brandId": "3102",
+        "brandName": "Orion",
+        "categoryCode": "LENS",
+        "categoryId": "3002",
+        "coverImage": "/images/models/l2470.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Orion 24-70mm F2.8 GM。标准变焦 · 恒定 F2.8 · 11 片光圈。一支镜头覆盖八成场景。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4003",
+        "modelCode": "L2470",
+        "mount": "LX",
+        "name": "Orion 24-70mm F2.8 GM",
+        "sensor": "标准变焦 · 恒定 F2.8 · 11 片光圈",
+        "shelfStatus": "ON",
+        "sort": 3,
+        "specs": "{\"卡口\": \"LX\", \"关键规格\": \"标准变焦 · 恒定 F2.8 · 11 片光圈\"}",
+        "tagline": "一支镜头覆盖八成场景",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "外拍,婚礼,活动,旅行"
+      },
+      "unitCount": 2
+    },
+    "/api/public/models/4003/review-stats": [
+      {
+        "avgRating": "5.00",
+        "avgSuitability": "5.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9101",
+        "modelId": "4003",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "婚礼"
+      }
+    ],
+    "/api/public/models/4003/reviews": [
+      {
+        "content": "婚礼跟拍全天使用，F2.8 恒定光圈在室内很稳。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2002",
+        "customerName": "张伟",
+        "editCount": 0,
+        "id": "7702",
+        "modelId": "4003",
+        "modelName": "Orion 24-70mm F2.8 GM",
+        "orderId": "6002",
+        "orderItemId": "6102",
+        "orderNo": "R-006",
+        "rating": 5,
+        "status": "COUNTED",
+        "suitability": 5,
+        "unitId": "4306",
+        "unitNo": "L-101",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "婚礼"
+      }
+    ],
+    "/api/public/models/4004": {
+      "accessories": [
+        "前后盖",
+        "遮光罩"
+      ],
+      "model": {
+        "brandId": "3102",
+        "brandName": "Orion",
+        "categoryCode": "LENS",
+        "categoryId": "3002",
+        "coverImage": "/images/models/l85.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Orion 85mm F1.4 人像定焦。F1.4 大光圈 · 奶油焦外。人像拍摄的经典焦段。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4004",
+        "modelCode": "L85",
+        "mount": "LX",
+        "name": "Orion 85mm F1.4 人像定焦",
+        "sensor": "F1.4 大光圈 · 奶油焦外",
+        "shelfStatus": "ON",
+        "sort": 4,
+        "specs": "{\"卡口\": \"LX\", \"关键规格\": \"F1.4 大光圈 · 奶油焦外\"}",
+        "tagline": "人像拍摄的经典焦段",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "人像,婚礼"
+      },
+      "unitCount": 1
+    },
+    "/api/public/models/4004/review-stats": [
+      {
+        "avgRating": "5.00",
+        "avgSuitability": "5.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9102",
+        "modelId": "4004",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "人像"
+      }
+    ],
+    "/api/public/models/4004/reviews": [
+      {
+        "content": "焦外非常柔和，适合人像。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2003",
+        "customerName": "王芳",
+        "editCount": 0,
+        "id": "7703",
+        "modelId": "4004",
+        "modelName": "Orion 85mm F1.4 人像定焦",
+        "orderId": "6003",
+        "orderItemId": "6103",
+        "orderNo": "R-007",
+        "rating": 5,
+        "status": "COUNTED",
+        "suitability": 5,
+        "unitId": "4308",
+        "unitNo": "L-201",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "人像"
+      }
+    ],
+    "/api/public/models/4005": {
+      "accessories": [
+        "前后盖",
+        "遮光罩",
+        "脚架环"
+      ],
+      "model": {
+        "brandId": "3102",
+        "brandName": "Orion",
+        "categoryCode": "LENS",
+        "categoryId": "3002",
+        "coverImage": "/images/models/l70200.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Orion 70-200mm F2.8 远摄。远摄变焦 · 内对焦 · 防抖。体育、演唱会与舞台。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4005",
+        "modelCode": "L70200",
+        "mount": "LX",
+        "name": "Orion 70-200mm F2.8 远摄",
+        "sensor": "远摄变焦 · 内对焦 · 防抖",
+        "shelfStatus": "ON",
+        "sort": 5,
+        "specs": "{\"卡口\": \"LX\", \"关键规格\": \"远摄变焦 · 内对焦 · 防抖\"}",
+        "tagline": "体育、演唱会与舞台",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "体育,演唱会,活动"
+      },
+      "unitCount": 2
+    },
+    "/api/public/models/4005/review-stats": [],
+    "/api/public/models/4005/reviews": [],
+    "/api/public/models/4006": {
+      "accessories": [
+        "前后盖"
+      ],
+      "model": {
+        "brandId": "3103",
+        "brandName": "Kestrel",
+        "categoryCode": "ADAPTER",
+        "categoryId": "3003",
+        "coverImage": "/images/models/adef.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Kestrel EF→LX 自动对焦转接环。支持自动对焦与光圈控制。让单反镜头用在 LX 机身。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4006",
+        "modelCode": "ADEF",
+        "mount": "EF→LX",
+        "name": "Kestrel EF→LX 自动对焦转接环",
+        "sensor": "支持自动对焦与光圈控制",
+        "shelfStatus": "ON",
+        "sort": 6,
+        "specs": "{\"卡口\": \"EF→LX\", \"关键规格\": \"支持自动对焦与光圈控制\"}",
+        "tagline": "让单反镜头用在 LX 机身",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "外拍,人像"
+      },
+      "unitCount": 2
+    },
+    "/api/public/models/4006/review-stats": [],
+    "/api/public/models/4006/reviews": [],
+    "/api/public/models/4007": {
+      "accessories": [
+        "快装板",
+        "充电线",
+        "收纳包"
+      ],
+      "model": {
+        "brandId": "3103",
+        "brandName": "Kestrel",
+        "categoryCode": "GIMBAL",
+        "categoryId": "3004",
+        "coverImage": "/images/models/g3.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Kestrel G3 三轴稳定器。承重 3kg · 续航 14h。Vlog 与运镜利器。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4007",
+        "modelCode": "G3",
+        "mount": null,
+        "name": "Kestrel G3 三轴稳定器",
+        "sensor": "承重 3kg · 续航 14h",
+        "shelfStatus": "ON",
+        "sort": 7,
+        "specs": "{\"卡口\": \"-\", \"关键规格\": \"承重 3kg · 续航 14h\"}",
+        "tagline": "Vlog 与运镜利器",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "Vlog,视频,婚礼"
+      },
+      "unitCount": 2
+    },
+    "/api/public/models/4007/review-stats": [
+      {
+        "avgRating": "4.00",
+        "avgSuitability": "4.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9103",
+        "modelId": "4007",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "Vlog"
+      }
+    ],
+    "/api/public/models/4007/reviews": [
+      {
+        "content": "运镜顺滑，续航够一天。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2002",
+        "customerName": "张伟",
+        "editCount": 0,
+        "id": "7704",
+        "modelId": "4007",
+        "modelName": "Kestrel G3 三轴稳定器",
+        "orderId": "6004",
+        "orderItemId": "6104",
+        "orderNo": "R-008",
+        "rating": 4,
+        "status": "COUNTED",
+        "suitability": 4,
+        "unitId": "4314",
+        "unitNo": "G-302",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "Vlog"
+      }
+    ],
+    "/api/public/models/4008": {
+      "accessories": [
+        "电源适配器",
+        "柔光罩"
+      ],
+      "model": {
+        "brandId": "3104",
+        "brandName": "Vanta",
+        "categoryCode": "LIGHT",
+        "categoryId": "3005",
+        "coverImage": "/images/models/lt60.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Vanta LED 60W 补光灯。色温 2700-6500K · CRI 96。便携常亮补光。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4008",
+        "modelCode": "LT60",
+        "mount": null,
+        "name": "Vanta LED 60W 补光灯",
+        "sensor": "色温 2700-6500K · CRI 96",
+        "shelfStatus": "ON",
+        "sort": 8,
+        "specs": "{\"卡口\": \"-\", \"关键规格\": \"色温 2700-6500K · CRI 96\"}",
+        "tagline": "便携常亮补光",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "人像,商业,采访"
+      },
+      "unitCount": 2
+    },
+    "/api/public/models/4008/review-stats": [
+      {
+        "avgRating": "5.00",
+        "avgSuitability": "5.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9107",
+        "modelId": "4008",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "采访"
+      }
+    ],
+    "/api/public/models/4008/reviews": [
+      {
+        "content": "显色好，亮度足。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2003",
+        "customerName": "王芳",
+        "editCount": 0,
+        "id": "7708",
+        "modelId": "4008",
+        "modelName": "Vanta LED 60W 补光灯",
+        "orderId": "6008",
+        "orderItemId": "6108",
+        "orderNo": "R-012",
+        "rating": 5,
+        "status": "COUNTED",
+        "suitability": 5,
+        "unitId": "4315",
+        "unitNo": "LT-01",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "采访"
+      }
+    ],
+    "/api/public/models/4009": {
+      "accessories": [
+        "发射器",
+        "接收器",
+        "防风毛套"
+      ],
+      "model": {
+        "brandId": "3104",
+        "brandName": "Vanta",
+        "categoryCode": "AUDIO",
+        "categoryId": "3006",
+        "coverImage": "/images/models/mic.svg",
+        "createdAt": "2026-12-18T18:00:07.761",
+        "description": "Vanta 无线领夹麦克风。一拖二 · 降噪 · 续航 8h。采访与口播收音。门店按实物编号交付，每次出租前完成清洁与功能检测。",
+        "id": "4009",
+        "modelCode": "MIC",
+        "mount": null,
+        "name": "Vanta 无线领夹麦克风",
+        "sensor": "一拖二 · 降噪 · 续航 8h",
+        "shelfStatus": "ON",
+        "sort": 9,
+        "specs": "{\"卡口\": \"-\", \"关键规格\": \"一拖二 · 降噪 · 续航 8h\"}",
+        "tagline": "采访与口播收音",
+        "updatedAt": "2026-12-18T18:00:07.761",
+        "usageTags": "Vlog,采访,视频"
+      },
+      "unitCount": 1
+    },
+    "/api/public/models/4009/review-stats": [
+      {
+        "avgRating": "4.00",
+        "avgSuitability": "4.00",
+        "createdAt": "2026-12-18T18:00:07.779",
+        "id": "9108",
+        "modelId": "4009",
+        "reviewCount": 1,
+        "updatedAt": "2026-12-18T18:00:07.779",
+        "usageScene": "Vlog"
+      }
+    ],
+    "/api/public/models/4009/reviews": [
+      {
+        "content": "收音清晰，降噪不错。",
+        "createdAt": "2026-12-18T18:00:07.808",
+        "customerId": "2001",
+        "customerName": "李明",
+        "editCount": 0,
+        "id": "7709",
+        "modelId": "4009",
+        "modelName": "Vanta 无线领夹麦克风",
+        "orderId": "6009",
+        "orderItemId": "6109",
+        "orderNo": "R-013",
+        "rating": 4,
+        "status": "COUNTED",
+        "suitability": 4,
+        "unitId": "4317",
+        "unitNo": "MIC-01",
+        "updatedAt": "2026-12-18T18:00:07.808",
+        "usageScene": "Vlog"
+      }
+    ],
+    "/api/public/quotes/current": {
+      "4001": {
+        "dailyRent": "120.00",
+        "deliveryFee": "20.00",
+        "deposit": "500.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4801",
+        "minDays": 1,
+        "modelCode": "B30",
+        "modelId": "4001",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-018"
+      },
+      "4002": {
+        "dailyRent": "150.00",
+        "deliveryFee": "20.00",
+        "deposit": "800.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4802",
+        "minDays": 1,
+        "modelCode": "A20",
+        "modelId": "4002",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-019"
+      },
+      "4003": {
+        "dailyRent": "80.00",
+        "deliveryFee": "20.00",
+        "deposit": "600.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4803",
+        "minDays": 1,
+        "modelCode": "L2470",
+        "modelId": "4003",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-020"
+      },
+      "4004": {
+        "dailyRent": "60.00",
+        "deliveryFee": "20.00",
+        "deposit": "400.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4804",
+        "minDays": 1,
+        "modelCode": "L85",
+        "modelId": "4004",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-021"
+      },
+      "4005": {
+        "dailyRent": "90.00",
+        "deliveryFee": "20.00",
+        "deposit": "700.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4805",
+        "minDays": 1,
+        "modelCode": "L70200",
+        "modelId": "4005",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-022"
+      },
+      "4006": {
+        "dailyRent": "15.00",
+        "deliveryFee": "20.00",
+        "deposit": "100.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4806",
+        "minDays": 1,
+        "modelCode": "ADEF",
+        "modelId": "4006",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-023"
+      },
+      "4007": {
+        "dailyRent": "50.00",
+        "deliveryFee": "20.00",
+        "deposit": "300.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4807",
+        "minDays": 1,
+        "modelCode": "G3",
+        "modelId": "4007",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-024"
+      },
+      "4008": {
+        "dailyRent": "40.00",
+        "deliveryFee": "20.00",
+        "deposit": "200.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4808",
+        "minDays": 1,
+        "modelCode": "LT60",
+        "modelId": "4008",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-025"
+      },
+      "4009": {
+        "dailyRent": "30.00",
+        "deliveryFee": "20.00",
+        "deposit": "200.00",
+        "effectiveFrom": "2026-11-01T00:00:00",
+        "effectiveTo": null,
+        "id": "4809",
+        "minDays": 1,
+        "modelCode": "MIC",
+        "modelId": "4009",
+        "optionFee": "0.00",
+        "status": "EFFECTIVE",
+        "versionCode": "Q-026"
+      }
+    },
+    "/api/public/system/capabilities": [
+      {
+        "implementation": "MockPaymentGateway",
+        "mock": true,
+        "note": "模拟支付渠道（演示用，不产生真实资金往来）",
+        "port": "PaymentGateway"
+      },
+      {
+        "implementation": "InboxNotificationSender",
+        "mock": true,
+        "note": "外部短信/邮件为模拟，站内信为真实",
+        "port": "NotificationSender"
+      },
+      {
+        "implementation": "LocalFileStorage",
+        "mock": false,
+        "note": "",
+        "port": "FileStorage"
+      },
+      {
+        "implementation": "StoreSelfDeliveryProvider",
+        "mock": false,
+        "note": "",
+        "port": "LogisticsProvider"
+      },
+      {
+        "implementation": "JvmLockProvider",
+        "mock": false,
+        "note": "",
+        "port": "LockProvider"
+      }
+    ]
+  },
+  "menus": null,
+  "post": {
+    "/api/public/rental-plans/search": [
+      {
+        "data": [
+          {
+            "available": 2,
+            "avgRating": "5.00",
+            "brandName": "Lumina",
+            "categoryCode": "BODY",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/b30.svg",
+            "dailyRent": "120.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "500.00",
+            "modelCode": "B30",
+            "modelId": "4001",
+            "modelName": "Lumina B30 全画幅微单",
+            "mount": "LX",
+            "quoteVersionCode": "Q-018",
+            "reason": "适合外拍；同类评价较少（1 条），按规格推荐：全画幅 2420 万像素 · 4K60p · 五轴防抖",
+            "rent": "360.00",
+            "reviewCount": 1,
+            "status": "AVAILABLE",
+            "tagline": "轻便全能，外拍与人像的首选机身",
+            "total": 3,
+            "totalWithoutDeposit": "380.00",
+            "withinBudget": true
+          },
+          {
+            "available": 2,
+            "avgRating": "0.00",
+            "brandName": "Kestrel",
+            "categoryCode": "ADAPTER",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/adef.svg",
+            "dailyRent": "15.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "100.00",
+            "modelCode": "ADEF",
+            "modelId": "4006",
+            "modelName": "Kestrel EF→LX 自动对焦转接环",
+            "mount": "EF→LX",
+            "quoteVersionCode": "Q-023",
+            "reason": "适合外拍；同类评价较少（0 条），按规格推荐：支持自动对焦与光圈控制",
+            "rent": "45.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "让单反镜头用在 LX 机身",
+            "total": 2,
+            "totalWithoutDeposit": "65.00",
+            "withinBudget": true
+          },
+          {
+            "available": 1,
+            "avgRating": "0.00",
+            "brandName": "Vanta",
+            "categoryCode": "AUDIO",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/mic.svg",
+            "dailyRent": "30.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "200.00",
+            "modelCode": "MIC",
+            "modelId": "4009",
+            "modelName": "Vanta 无线领夹麦克风",
+            "mount": null,
+            "quoteVersionCode": "Q-026",
+            "reason": "同类评价较少（0 条），按规格推荐：一拖二 · 降噪 · 续航 8h",
+            "rent": "90.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "采访与口播收音",
+            "total": 1,
+            "totalWithoutDeposit": "110.00",
+            "withinBudget": true
+          },
+          {
+            "available": 1,
+            "avgRating": "0.00",
+            "brandName": "Vanta",
+            "categoryCode": "LIGHT",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/lt60.svg",
+            "dailyRent": "40.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "200.00",
+            "modelCode": "LT60",
+            "modelId": "4008",
+            "modelName": "Vanta LED 60W 补光灯",
+            "mount": null,
+            "quoteVersionCode": "Q-025",
+            "reason": "同类评价较少（0 条），按规格推荐：色温 2700-6500K · CRI 96",
+            "rent": "120.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "便携常亮补光",
+            "total": 1,
+            "totalWithoutDeposit": "140.00",
+            "withinBudget": true
+          },
+          {
+            "available": 2,
+            "avgRating": "0.00",
+            "brandName": "Kestrel",
+            "categoryCode": "GIMBAL",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/g3.svg",
+            "dailyRent": "50.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "300.00",
+            "modelCode": "G3",
+            "modelId": "4007",
+            "modelName": "Kestrel G3 三轴稳定器",
+            "mount": null,
+            "quoteVersionCode": "Q-024",
+            "reason": "同类评价较少（0 条），按规格推荐：承重 3kg · 续航 14h",
+            "rent": "150.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "Vlog 与运镜利器",
+            "total": 2,
+            "totalWithoutDeposit": "170.00",
+            "withinBudget": true
+          },
+          {
+            "available": 1,
+            "avgRating": "0.00",
+            "brandName": "Orion",
+            "categoryCode": "LENS",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/l85.svg",
+            "dailyRent": "60.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "400.00",
+            "modelCode": "L85",
+            "modelId": "4004",
+            "modelName": "Orion 85mm F1.4 人像定焦",
+            "mount": "LX",
+            "quoteVersionCode": "Q-021",
+            "reason": "同类评价较少（0 条），按规格推荐：F1.4 大光圈 · 奶油焦外",
+            "rent": "180.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "人像拍摄的经典焦段",
+            "total": 1,
+            "totalWithoutDeposit": "200.00",
+            "withinBudget": true
+          },
+          {
+            "available": 2,
+            "avgRating": "0.00",
+            "brandName": "Orion",
+            "categoryCode": "LENS",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/l2470.svg",
+            "dailyRent": "80.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "600.00",
+            "modelCode": "L2470",
+            "modelId": "4003",
+            "modelName": "Orion 24-70mm F2.8 GM",
+            "mount": "LX",
+            "quoteVersionCode": "Q-020",
+            "reason": "适合外拍；同类评价较少（0 条），按规格推荐：标准变焦 · 恒定 F2.8 · 11 片光圈",
+            "rent": "240.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "一支镜头覆盖八成场景",
+            "total": 2,
+            "totalWithoutDeposit": "260.00",
+            "withinBudget": true
+          },
+          {
+            "available": 1,
+            "avgRating": "0.00",
+            "brandName": "Orion",
+            "categoryCode": "LENS",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/l70200.svg",
+            "dailyRent": "90.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "700.00",
+            "modelCode": "L70200",
+            "modelId": "4005",
+            "modelName": "Orion 70-200mm F2.8 远摄",
+            "mount": "LX",
+            "quoteVersionCode": "Q-022",
+            "reason": "同类评价较少（0 条），按规格推荐：远摄变焦 · 内对焦 · 防抖",
+            "rent": "270.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "体育、演唱会与舞台",
+            "total": 1,
+            "totalWithoutDeposit": "290.00",
+            "withinBudget": true
+          },
+          {
+            "available": 1,
+            "avgRating": "0.00",
+            "brandName": "Lumina",
+            "categoryCode": "BODY",
+            "compatibility": "无需适配",
+            "coverImage": "/images/models/a20.svg",
+            "dailyRent": "150.00",
+            "days": "3",
+            "deliveryFee": "20.00",
+            "deposit": "800.00",
+            "modelCode": "A20",
+            "modelId": "4002",
+            "modelName": "Lumina A20 高像素微单",
+            "mount": "LX",
+            "quoteVersionCode": "Q-019",
+            "reason": "同类评价较少（0 条），按规格推荐：全画幅 6100 万像素 · 8 档防抖",
+            "rent": "450.00",
+            "reviewCount": 0,
+            "status": "AVAILABLE",
+            "tagline": "高像素风光与商业静物",
+            "total": 2,
+            "totalWithoutDeposit": "470.00",
+            "withinBudget": true
+          }
+        ]
+      }
+    ]
+  },
+  "routes": [
+    "/c/national-day",
+    "/c/weekend-xhs",
+    "/catalog",
+    "/login",
+    "/models/4001",
+    "/models/4002",
+    "/models/4003",
+    "/models/4004",
+    "/models/4005",
+    "/models/4006",
+    "/models/4007",
+    "/models/4008",
+    "/models/4009",
+    "/plan",
+    "/register"
+  ],
+  "user": null
+}

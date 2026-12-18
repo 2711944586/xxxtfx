@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`BrandList`,setup(n){return(n,i)=>(t(),e(r,{table:`eq_brand`,title:`品牌`,subtitle:`品牌`}))}});export{i as default};

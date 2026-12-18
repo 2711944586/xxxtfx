@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`HandoverExceptionList`,setup(n){return(n,i)=>(t(),e(r,{table:`ful_handover_exception`,title:`交接异常`,subtitle:`缺件、错件、拒收等交接异常`}))}});export{i as default};

@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`ConfigList`,setup(n){return(n,i)=>(t(),e(r,{table:`sys_config`,title:`系统配置`,subtitle:`业务参数集中配置（付款期限、计租宽限、缓冲默认值等）`}))}});export{i as default};

@@ -1,0 +1,34 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/aperture-media/assets/fonts/barlow-condensed-700.woff2") format("woff2");
+}
+
+.lumen-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: max-content;
+  color: inherit;
+  font: 700 22px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.lumen-brand > img {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.lumen-brand--compact > img { width: 32px; height: 32px; }
+.lumen-brand > strong { font: inherit; }
+
+@media (max-width: 600px) {
+  .lumen-brand { gap: 7px; font-size: 20px; }
+  .lumen-brand > img { width: 35px; height: 35px; }
+}

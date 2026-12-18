@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`ModelList`,setup(n){return(n,i)=>(t(),e(r,{table:`eq_model`,title:`型号管理`,subtitle:`维护型号规格与展示资料`}))}});export{i as default};

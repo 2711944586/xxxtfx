@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`UnitAccessoryList`,setup(n){return(n,i)=>(t(),e(r,{table:`eq_unit_accessory`,title:`实物配件`,subtitle:`实物配件实例`}))}});export{i as default};

@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`OccupancyList`,setup(n){return(n,i)=>(t(),e(r,{table:`sch_occupancy`,title:`占用记录`,subtitle:`实物 × 时段占用：预留、确认、占用中、已结束、已释放、已合并`}))}});export{i as default};

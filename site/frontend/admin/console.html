@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" data-brand="admin">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" type="image/svg+xml" href="/aperture.svg">
+    <title>光影租赁 · 门店管理后台</title>
+    <script>
+      if (/^\/admin\/login\/?$/.test(location.pathname)) {
+        document.documentElement.classList.add("staff-entry");
+        document.title = "员工登录 · 光影租赁";
+      }
+    </script>
+    <style>
+      html.staff-entry, html.staff-entry body { background: #000 !important; color: #fff; }
+    </style>
+    <link rel="stylesheet" href="/admin/resources/index-CikRWWXV.css">
+    <link rel="stylesheet" href="/admin/entry-header.css">
+    <link rel="stylesheet" href="/admin/staff-login.css">
+    <link rel="stylesheet" href="/lumen-type.css">
+    <link rel="stylesheet" href="/lumen-brand.css">
+    <link rel="stylesheet" href="/admin/console-layout.css">
+    <link rel="stylesheet" href="/admin/operations.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "/admin/assets/": "/admin/resources/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="/admin/resources/index-BCa-hqxj.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

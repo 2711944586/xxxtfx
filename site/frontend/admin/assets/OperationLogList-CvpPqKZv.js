@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`OperationLogList`,setup(n){return(n,i)=>(t(),e(r,{table:`sys_operation_log`,title:`操作日志`,subtitle:`查看操作人、时间与操作记录`}))}});export{i as default};

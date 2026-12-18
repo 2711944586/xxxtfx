@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`DefectList`,setup(n){return(n,i)=>(t(),e(r,{table:`eq_unit_defect`,title:`瑕疵记录`,subtitle:`记录交付前已有的器材瑕疵`}))}});export{i as default};

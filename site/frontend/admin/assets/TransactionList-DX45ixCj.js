@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`TransactionList`,setup(n){return(n,i)=>(t(),e(r,{table:`fin_transaction`,title:`交易流水`,subtitle:`查看收款及退款流水`}))}});export{i as default};

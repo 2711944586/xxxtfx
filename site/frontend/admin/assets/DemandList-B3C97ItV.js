@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`DemandList`,setup(n){return(n,i)=>(t(),e(r,{table:`ord_demand_registration`,title:`缺货需求`,subtitle:`跟踪缺货需求与改租结果`}))}});export{i as default};

@@ -1,0 +1,52 @@
+/* Shared type for the landing page, storefront, and staff console. */
+@font-face {
+  font-family: "Lumen Sans SC";
+  src: url("/fonts/lumen-sans-sc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lumen Serif SC";
+  src: url("/fonts/lumen-serif-sc.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --lumen-ui-cjk: "Lumen Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --lumen-display-cjk: "Lumen Serif SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --lumen-caption-size: 13px;
+  --lumen-control-size: 14px;
+  --lumen-body-size: 15px;
+}
+
+html:is([data-brand="customer"], [data-brand="admin"]) {
+  --crs-font-sans: Inter, Arial, var(--lumen-ui-cjk);
+  --el-font-family: var(--crs-font-sans);
+  --el-font-size-extra-small: var(--lumen-caption-size);
+  --el-font-size-small: var(--lumen-control-size);
+  --entry-ui-font: var(--crs-font-sans);
+  --entry-display-font: var(--lumen-display-cjk);
+  --xs: var(--lumen-caption-size);
+  --sm: var(--lumen-control-size);
+}
+html[data-brand="customer"] { --body: var(--lumen-body-size); }
+
+html:is([data-brand="customer"], [data-brand="admin"]) .crs-page-title,
+html[data-brand="customer"] .section-title {
+  font-size: var(--title);
+  font-weight: 650;
+  line-height: 1.38;
+  letter-spacing: .025em;
+  overflow-wrap: anywhere;
+}
+
+html[data-brand="admin"] .entry-link,
+html[data-brand="admin"] .staff-account {
+  font-size: var(--lumen-control-size);
+}
+html[data-brand="admin"] .entry-logo img {
+  padding: 4px;
+  border-radius: 50%;
+  background: #f0f2f6;
+}

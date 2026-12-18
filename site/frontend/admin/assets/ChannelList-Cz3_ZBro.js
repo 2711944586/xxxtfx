@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`ChannelList`,setup(n){return(n,i)=>(t(),e(r,{table:`mkt_channel`,title:`投放渠道`,subtitle:`投放渠道（社交平台、社群、线下海报）`}))}});export{i as default};

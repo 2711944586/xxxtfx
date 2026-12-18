@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`LoginLogList`,setup(n){return(n,i)=>(t(),e(r,{table:`sys_login_log`,title:`登录日志`,subtitle:`登录日志`}))}});export{i as default};

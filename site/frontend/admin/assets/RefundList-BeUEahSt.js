@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`RefundList`,setup(n){return(n,i)=>(t(),e(r,{table:`fin_refund_order`,title:`退款单`,subtitle:`退款单必须关联原交易号`}))}});export{i as default};

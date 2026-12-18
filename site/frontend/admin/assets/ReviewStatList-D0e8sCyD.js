@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`ReviewStatList`,setup(n){return(n,i)=>(t(),e(r,{table:`rev_model_usage_stat`,title:`用途统计`,subtitle:`型号 × 拍摄用途的评价数与均分（每条明细只计一条）`}))}});export{i as default};

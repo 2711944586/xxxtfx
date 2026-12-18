@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`PendingItemList`,setup(n){return(n,i)=>(t(),e(r,{table:`ful_pending_return_item`,title:`待还异常项`,subtitle:`缺件或损伤待处理项，关闭后方可进入结算`}))}});export{i as default};

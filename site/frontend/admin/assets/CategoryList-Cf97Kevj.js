@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`CategoryList`,setup(n){return(n,i)=>(t(),e(r,{table:`eq_category`,title:`器材分类`,subtitle:`分类决定档期缓冲策略`}))}});export{i as default};

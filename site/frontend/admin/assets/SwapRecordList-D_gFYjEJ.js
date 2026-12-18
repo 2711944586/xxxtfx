@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`SwapRecordList`,setup(n){return(n,i)=>(t(),e(r,{table:`ord_unit_swap_record`,title:`换件记录`,subtitle:`查看换件前后的实物编号`}))}});export{i as default};

@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`ReconciliationList`,setup(n){return(n,i)=>(t(),e(r,{table:`fin_reconciliation_task`,title:`交易核查`,subtitle:`核查结果待确认的支付单`}))}});export{i as default};

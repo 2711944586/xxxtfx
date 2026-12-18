@@ -1,0 +1,1 @@
+import{E as e,L as t,M as n}from"./index-BCa-hqxj.js";import{t as r}from"./CrudPage-BrM_Mtu0.js";var i=n({__name:`InspectionList`,setup(n){return(n,i)=>(t(),e(r,{table:`ful_inspection`,title:`验收记录`,subtitle:`查看逐件验收记录`}))}});export{i as default};
