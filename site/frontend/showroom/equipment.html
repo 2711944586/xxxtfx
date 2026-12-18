@@ -384,10 +384,12 @@ function sizeStage() {
   const itemWidth = Math.min(.31*width, .45*height);
   const itemRadius = Math.max(width*.48,radius-.27*height);
   const cx = .648*width, cy = .29*height + radius;
+  // Keep both canvas backing stores small on high-resolution displays.
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1, Math.sqrt(2500000 / (width * height)));
   geometry = {
     width,height,radius,itemWidth,itemHeight:itemWidth*.672,itemRadius,cx,cy,
     step:.47*width/itemRadius, segment:.8*height,
-    top:hero.getBoundingClientRect().top+window.scrollY,dpr:Math.min(2,window.devicePixelRatio || 1)
+    top:hero.getBoundingClientRect().top+window.scrollY,dpr
   };
   hero.style.height = (height + lastCamera*geometry.segment) + 'px';
   for (const canvas of [discCanvas,ringCanvas]) {
@@ -520,7 +522,10 @@ function updateHero(now) {
     const target = Math.max(0,1-Math.abs(d)*1.15);
     accessories.forEach((piece,i) => {
       const {image,key,x,y,rotation:base,spin} = piece;
-      if (!image.hasAttribute('src')) setImage(image,key,300);
+      if (!image.hasAttribute('src')) {
+        if (target === 0) return;
+        setImage(image,key,300);
+      }
       const settling = Math.abs(target-piece.position)>.002 || Math.abs(piece.velocity)>.013;
       if (settling && !reduced.matches) {
         piece.velocity += ((target-piece.position)*(90-12*i)-13*piece.velocity)*dt;

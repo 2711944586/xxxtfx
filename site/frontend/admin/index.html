@@ -6,7 +6,6 @@
   <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="/aperture.svg">
   <link rel="preload" as="image" href="/admin/staff-poster.webp" fetchpriority="high">
-  <link rel="prefetch" href="/admin/resources/index-BCa-hqxj.js" as="script" crossorigin>
   <link rel="stylesheet" href="/admin/entry-header.css">
   <link rel="stylesheet" href="/lumen-type.css">
   <link rel="stylesheet" href="/lumen-brand.css">
@@ -163,7 +162,7 @@
   </style>
 </head>
 <body style="background:#000;color:#fff">
-  <video class="hero-photo" poster="/admin/staff-poster.webp" data-src="/admin/hero.mp4?v=2" preload="none" loop muted playsinline aria-hidden="true"></video>
+  <video class="hero-photo" poster="/admin/staff-poster.webp" data-src="/admin/hero.mp4?v=3" preload="none" loop muted playsinline aria-hidden="true"></video>
   <div class="page">
     <header class="entry-header appear">
       <a class="entry-logo lumen-brand" href="/admin/" aria-label="LUMEN 门店管理后台">
@@ -202,7 +201,9 @@
   </div>
   <script>
     window.addEventListener("load", () => {
-      if (matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+      const connection = navigator.connection;
+      if (matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches
+        || connection?.saveData || connection?.effectiveType?.endsWith("2g") || connection?.effectiveType === "3g") return;
       const background = document.querySelector(".hero-photo");
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (document.hidden) return;

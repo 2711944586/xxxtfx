@@ -49,7 +49,6 @@ def convert(content, path, base):
         for route in ('/', '/equipment', '/catalog', '/admin/', '/admin/login'):
             target = route if route.endswith('/') else route + '/'
             content = content.replace(f'href="{route}"', f'href="{base}{target}"')
-        content = content.replace("location.replace('/equipment')", f"location.replace('{base}/equipment/')")
         content = content.replace(r'/^\/admin\/login\/?$/.test(location.pathname)',
                                   f'location.pathname.replace(/\\/$/, "") === "{base}/admin/login"')
         if '<script type="module"' in content:
