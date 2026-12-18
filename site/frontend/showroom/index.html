@@ -193,10 +193,11 @@ function updatePause(paused) {
 
 function selectedSource() {
   const network = navigator.connection;
-  if (network?.saveData || /2g|3g/.test(network?.effectiveType ?? '')) {
+  if (network?.saveData || /2g/.test(network?.effectiveType ?? '')
+    || (network?.effectiveType === '3g' && (!network.downlink || network.downlink < 1.2))) {
     return video.dataset.lightSrc;
   }
-  return mobile.matches ? video.dataset.mobileSrc : video.dataset.src;
+  return mobile.matches || network?.effectiveType === '3g' ? video.dataset.mobileSrc : video.dataset.src;
 }
 
 function showPlay(label, message) {
@@ -209,8 +210,9 @@ function showPlay(label, message) {
 }
 
 function useFallback() {
-  if (video.getAttribute('src') !== video.dataset.lightSrc) {
-    playFilm(video.dataset.lightSrc, video.muted, video.currentTime);
+  if (activeSource !== video.dataset.lightSrc) {
+    const nextSource = activeSource === video.dataset.src ? video.dataset.mobileSrc : video.dataset.lightSrc;
+    playFilm(nextSource, video.muted, video.currentTime || resumeAt);
     return;
   }
   attempt++;
