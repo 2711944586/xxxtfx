@@ -11,163 +11,334 @@
 <link rel="stylesheet" href="/lumen-brand.css">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; background: #080910; color: #eef0f3; font: 15px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { margin: 0; background: #080910; color: #f3f5ff; font: 14px/1.4 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
 .film {
-  --inset: clamp(12px, 3.6vw, 52px);
-  min-height: 100vh;
-  min-height: 100svh;
+  --gutter: clamp(12px, 3.6vw, 52px);
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 16px;
-  padding: max(12px, env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
-    max(64px, calc(56px + env(safe-area-inset-bottom))) max(var(--inset), env(safe-area-inset-left));
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #080910;
+  padding: max(10px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
 }
-.film-header, .film-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.film-header { justify-content: space-between; }
-.film-link, .film-play {
+.film-media, .film-media > *, .film-shade, .film-exit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-media { z-index: -3; background: radial-gradient(ellipse at 50% 46%, #24346a, #13182f 55%, #080910 84%); }
+.film-poster, .film-media video { display: block; object-fit: contain; }
+.film-media video { opacity: 0; transition: opacity .5s ease-out; }
+.film-poster { opacity: 1; transition: opacity .5s ease-out; }
+.film.has-frame video { opacity: 1; }
+.film.has-frame .film-poster { opacity: 0; }
+.film-shade {
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #05060bdc, #08091018 24%, transparent 68%, #05060bf0);
+}
+.film-exit {
+  z-index: 30;
+  background: #080910;
+  opacity: 0;
+  transition: opacity .42s ease-in;
+  pointer-events: none;
+}
+.film[data-state="leaving"] .film-exit { opacity: 1; }
+.film[data-state="leaving"] ~ .demo-launcher { opacity: 0; transition: opacity .42s ease-in; }
+.film-header, .film-nav, .film-footer, .film-controls { display: flex; align-items: center; gap: 8px; }
+.film-header, .film-footer { justify-content: space-between; }
+.film-header { flex-wrap: wrap; align-self: start; }
+.film-nav { margin-left: auto; flex-wrap: wrap; }
+.film-footer { padding-left: max(138px, calc(164px - var(--gutter))); }
+.film-link, .film-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 4px 12px;
-  border: 1px solid #56627b;
+  padding: 0 13px;
+  border: 1px solid #b4c8ff52;
   border-radius: 99px;
-  background: #141b2b;
+  background: #101729df;
   color: inherit;
-  font: 600 14px/1.25 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: inherit;
+  font-weight: 650;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
+  white-space: nowrap;
 }
-.film-link:hover, .film-play:hover { background: #243659; border-color: #90b6ff; }
-.film :is(a, button):focus-visible { outline: 2px solid #90b6ff; outline-offset: 3px; }
-.film-stage {
-  position: relative;
-  width: min(100%, 1160px);
-  aspect-ratio: 16 / 9;
-  place-self: center;
-  background: #101522;
-  border: 1px solid #263248;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.film-stage video { display: block; width: 100%; height: 100%; object-fit: contain; }
-.film-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px;
-  pointer-events: none;
-}
-.film-stage[data-state="ready"] .film-overlay { background: #08091030; }
-.film-play { pointer-events: auto; background: #10182bec; border-color: #8da8d8; }
-.film-status:not(:empty) {
-  max-width: 100%;
-  margin: 0;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: #10182bf0;
-  text-align: center;
-  font-size: 13px;
-}
-.film-stage[data-state="playing"] .film-overlay {
-  justify-content: flex-start;
-}
+.film-link--primary { background: linear-gradient(135deg, #dee8ff, #a7c1ff); color: #090f20; }
+.film-link:hover, .film-control:hover { border-color: #dce7ff; }
+.film :is(a, button):focus-visible { outline: 2px solid #c7d9ff; outline-offset: 3px; }
+.film-overlay { display: grid; align-content: center; justify-items: center; gap: 8px; pointer-events: none; }
+.film-overlay .film-link { pointer-events: auto; }
+.film-status:not(:empty) { margin: 0; padding: 4px 10px; border-radius: 8px; background: #090f20e8; }
+.film-timeline { display: grid; align-content: center; gap: 6px; width: clamp(66px, 15vw, 220px); }
+.film-time { font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; text-shadow: 0 1px 5px #000; }
+.film-progress { display: block; width: 100%; height: 2px; border: 0; background: #eaf0ff43; accent-color: #cedbff; }
+.film-progress::-webkit-progress-bar { background: #eaf0ff43; }
+.film-progress::-webkit-progress-value { background: #cedbff; }
+.film-progress::-moz-progress-bar { background: #cedbff; }
+.film-controls { margin-left: auto; gap: 5px; }
+.film-control { width: 44px; padding: 0; }
+.film-control--sound { width: auto; padding-inline: 11px; }
+.film-control svg { flex: none; width: 17px; height: 17px; }
 [hidden] { display: none !important; }
-@media (max-width: 420px) {
-  .film-link { padding-inline: 9px; font-size: 13px; }
+@media (max-width: 600px), (pointer: coarse) {
+  .film-footer { padding-left: max(48px, calc(62px - var(--gutter))); }
 }
-@media (orientation: landscape) and (max-height: 830px) {
-  .film-stage { width: min(100%, 1160px, max(224px, calc((100svh - 138px) * 1.7778))); }
+@media (max-width: 390px) {
+  .film-link { padding-inline: 9px; font-size: 13px; }
+  .film-controls { gap: 4px; }
+  .film-control--sound { padding-inline: 8px; font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .film-footer .film-control--sound svg { display: none; }
+}
+@media (orientation: portrait) {
+  .film-poster, .film-media video {
+    mask: linear-gradient(transparent, #000 8%, #000 92%, transparent) center / 100% 56.25vw no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-media video, .film-poster, .film-exit, .film[data-state="leaving"] ~ .demo-launcher { transition: none; }
 }
 </style>
 </head>
 <body>
-<main class="film" aria-label="LUMEN 开场短片">
+<main class="film" data-state="ready" aria-label="LUMEN 开场短片">
+  <div class="film-media">
+    <img class="film-poster" src="/aperture-media/assets/intro-poster.webp" alt="" fetchpriority="high" width="1440" height="810">
+    <video id="intro-video" playsinline preload="none" data-src="/intro.mp4?v=4"
+      data-mobile-src="/aperture-media/assets/intro-mobile-hd.mp4"
+      data-light-src="/aperture-media/assets/intro-mobile.mp4?v=2" aria-label="LUMEN 开场短片"></video>
+  </div>
+  <div class="film-shade" aria-hidden="true"></div>
+  <div class="film-exit" aria-hidden="true"></div>
   <header class="film-header">
     <a class="lumen-brand" href="/" aria-label="LUMEN 首页"><img src="/aperture.svg" alt="" width="40" height="40"><strong>LUMEN</strong></a>
     <nav class="film-nav" aria-label="主导航">
-      <a class="film-link" href="/equipment">器材展示</a>
-      <a class="film-link" href="/catalog">进入系统 <span aria-hidden="true">→</span></a>
+      <a class="film-link" id="film-equipment" href="/equipment">器材展示</a>
+      <a class="film-link film-link--primary" href="/catalog">进入系统 <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-  <section class="film-stage" data-state="ready" aria-label="开场短片播放器">
-    <video id="intro-video" playsinline preload="none" width="1280" height="720"
-      poster="/aperture-media/assets/intro-poster.webp" data-src="/intro.mp4?v=3"
-      data-mobile-src="/aperture-media/assets/intro-mobile.mp4" aria-label="LUMEN 开场短片"></video>
-    <div class="film-overlay">
-      <button class="film-play" type="button" aria-controls="intro-video" hidden><span aria-hidden="true">▶</span><span>播放开场短片</span></button>
-      <noscript><a class="film-play" href="/aperture-media/assets/intro-mobile.mp4">播放开场短片</a></noscript>
-      <p class="film-status" role="status"></p>
+  <div class="film-overlay">
+    <button class="film-link film-link--primary" id="film-start" type="button" aria-controls="intro-video" hidden>播放开场短片</button>
+    <noscript><a class="film-link film-link--primary" href="/aperture-media/assets/intro-mobile-hd.mp4">播放开场短片</a></noscript>
+    <p class="film-status" role="status"></p>
+  </div>
+  <footer class="film-footer">
+    <div class="film-timeline" hidden>
+      <span class="film-time" aria-hidden="true">00:00 / 00:10</span>
+      <progress class="film-progress" aria-label="短片播放进度" max="1" value="0"></progress>
     </div>
-  </section>
+    <div class="film-controls" hidden>
+      <button class="film-control film-control--sound" type="button" id="film-sound" aria-controls="intro-video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path id="sound-off" d="m16 10 5 5m0-5-5 5" hidden/></svg>
+        <span>静音</span>
+      </button>
+      <button class="film-control" type="button" id="film-pause" aria-controls="intro-video" aria-label="暂停">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="pause-icon" d="M9 5v14m6-14v14"/><path id="play-icon" d="m9 5 10 7-10 7V5Z" hidden/></svg>
+      </button>
+      <button class="film-control" type="button" id="film-fullscreen" aria-label="全屏观看" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
+    </div>
+  </footer>
 </main>
 <script>
-const stage = document.querySelector('.film-stage');
+const film = document.querySelector('.film');
 const video = document.getElementById('intro-video');
-const playButton = stage.querySelector('button');
-const playLabel = playButton.lastElementChild;
-const status = stage.querySelector('.film-status');
+const start = document.getElementById('film-start');
+const sound = document.getElementById('film-sound');
+const pause = document.getElementById('film-pause');
+const fullscreen = document.getElementById('film-fullscreen');
+const equipment = document.getElementById('film-equipment');
+const status = document.querySelector('.film-status');
+const controls = document.querySelector('.film-controls');
+const timeline = document.querySelector('.film-timeline');
+const time = document.querySelector('.film-time');
+const progress = document.querySelector('.film-progress');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 859px), (pointer: coarse)');
-let attempt = 0;
-let timeout;
-let useLightVideo = false;
 
-function failPlayback(expectedAttempt) {
-  if (expectedAttempt !== attempt) return;
+let attempt = 0;
+let loadTimeout;
+let messageTimeout;
+let resumeAt = 0;
+let userPaused = false;
+let leaving = false;
+let prefetched = false;
+let activeSource = selectedSource();
+
+function clearWaiting() {
+  clearTimeout(loadTimeout);
+  clearTimeout(messageTimeout);
+  status.textContent = '';
+}
+
+function updateSound() {
+  sound.lastElementChild.textContent = video.muted ? '开启声音' : '静音';
+  document.getElementById('sound-waves').hidden = video.muted;
+  document.getElementById('sound-off').hidden = !video.muted;
+}
+
+function updatePause(paused) {
+  pause.setAttribute('aria-label', paused ? '继续播放' : '暂停');
+  document.getElementById('pause-icon').hidden = paused;
+  document.getElementById('play-icon').hidden = !paused;
+}
+
+function selectedSource() {
+  const network = navigator.connection;
+  if (network?.saveData || /2g|3g/.test(network?.effectiveType ?? '')) {
+    return video.dataset.lightSrc;
+  }
+  return mobile.matches ? video.dataset.mobileSrc : video.dataset.src;
+}
+
+function showPlay(label, message) {
+  clearWaiting();
+  film.dataset.state = 'ready';
+  controls.hidden = true;
+  start.hidden = false;
+  start.textContent = label;
+  status.textContent = message;
+}
+
+function useFallback() {
+  if (video.getAttribute('src') !== video.dataset.lightSrc) {
+    playFilm(video.dataset.lightSrc, video.muted, video.currentTime);
+    return;
+  }
   attempt++;
-  clearTimeout(timeout);
-  useLightVideo = true;
   video.pause();
   video.removeAttribute('src');
   video.load();
-  video.controls = false;
-  stage.dataset.state = 'ready';
-  playLabel.textContent = '重试播放';
-  playButton.hidden = false;
-  status.textContent = '短片加载中断，可以重试或直接进入系统。';
+  film.classList.remove('has-frame');
+  showPlay('重试播放', '短片加载中断，可重试或直接进入器材展示。');
 }
 
-function showLoading(message) {
-  status.textContent = message;
-  clearTimeout(timeout);
+function watchWaiting() {
+  clearWaiting();
   const currentAttempt = attempt;
-  timeout = setTimeout(() => failPlayback(currentAttempt), 18000);
+  const hasFrame = film.classList.contains('has-frame');
+  const isLight = video.getAttribute('src') === video.dataset.lightSrc;
+  messageTimeout = setTimeout(() => {
+    status.textContent = hasFrame ? '正在缓冲…' : '正在加载短片…';
+  }, 700);
+  loadTimeout = setTimeout(() => {
+    if (currentAttempt === attempt) useFallback();
+  }, isLight ? 12000 : hasFrame ? 3000 : 7000);
 }
 
-playButton.hidden = false;
-playButton.addEventListener('click', () => {
+async function playFilm(source, muted, from = 0) {
   const currentAttempt = ++attempt;
-  playButton.hidden = true;
-  stage.dataset.state = 'loading';
-  showLoading('正在加载短片…');
-  video.src = useLightVideo || mobile.matches || navigator.connection?.saveData
-    ? video.dataset.mobileSrc : video.dataset.src;
-  video.play().catch(() => failPlayback(currentAttempt));
+  activeSource = source;
+  resumeAt = from;
+  userPaused = false;
+  film.dataset.state = 'loading';
+  controls.hidden = false;
+  start.hidden = true;
+  video.muted = muted;
+  updateSound();
+  updatePause(false);
+  if (video.getAttribute('src') !== source) video.src = source;
+  watchWaiting();
+  try {
+    await video.play();
+  } catch (error) {
+    if (currentAttempt !== attempt || userPaused || leaving || error.name === 'AbortError') return;
+    if (error.name === 'NotAllowedError') {
+      if (video.muted) {
+        showPlay('播放开场短片', '');
+      } else {
+        playFilm(source, true, resumeAt);
+      }
+      return;
+    }
+    useFallback();
+  }
+}
+
+start.addEventListener('click', () => {
+  playFilm(activeSource, false, resumeAt);
+});
+sound.addEventListener('click', () => {
+  video.muted = !video.muted;
+  updateSound();
+  if (!userPaused && video.paused) playFilm(video.getAttribute('src'), video.muted, resumeAt);
+});
+pause.addEventListener('click', () => {
+  if (userPaused) {
+    playFilm(video.getAttribute('src'), video.muted, resumeAt);
+    return;
+  }
+  userPaused = true;
+  video.pause();
+  film.dataset.state = 'paused';
+  clearWaiting();
+  updatePause(true);
+});
+fullscreen.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (film.requestFullscreen && document.fullscreenEnabled) await film.requestFullscreen();
+    else video.webkitEnterFullscreen?.();
+  } catch {
+    status.textContent = '当前浏览器未开启全屏。';
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  fullscreen.setAttribute('aria-label', document.fullscreenElement ? '退出全屏' : '全屏观看');
 });
 
+video.addEventListener('loadedmetadata', () => {
+  fullscreen.hidden = !(document.fullscreenEnabled || video.webkitSupportsFullscreen);
+  if (resumeAt > 0 && resumeAt < video.duration) video.currentTime = resumeAt;
+  resumeAt = 0;
+});
 video.addEventListener('playing', () => {
-  clearTimeout(timeout);
-  video.controls = true;
-  stage.dataset.state = 'playing';
-  status.textContent = '';
+  clearWaiting();
+  film.dataset.state = 'playing';
+  film.classList.add('has-frame');
+  timeline.hidden = false;
 });
 video.addEventListener('waiting', () => {
-  if (video.controls && !video.paused) showLoading('正在缓冲…');
-});
-video.addEventListener('pause', () => {
-  if (!video.controls) return;
-  clearTimeout(timeout);
-  status.textContent = '';
+  if (!userPaused && !leaving && !video.paused) watchWaiting();
 });
 video.addEventListener('error', () => {
-  if (video.hasAttribute('src') && video.error) failPlayback(attempt);
+  if (!leaving && video.hasAttribute('src') && video.error) useFallback();
 });
+video.addEventListener('timeupdate', () => {
+  if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+  const seconds = String(Math.floor(video.currentTime)).padStart(2, '0');
+  time.textContent = '00:' + seconds + ' / 00:10';
+  progress.value = video.currentTime / video.duration;
+  // Let video buffering take priority, then warm the next page before the fade.
+  const buffered = video.buffered;
+  if (prefetched || video.currentTime < 5 || !buffered.length
+      || buffered.end(buffered.length - 1) < video.duration - .1) return;
+  prefetched = true;
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.href = equipment.href;
+  document.head.append(link);
+});
+video.addEventListener('ended', () => {
+  leaving = true;
+  clearWaiting();
+  film.dataset.state = 'leaving';
+  setTimeout(() => location.replace(equipment.href), reduced.matches ? 0 : 430);
+});
+
+if (reduced.matches) {
+  showPlay('播放开场短片', '');
+} else {
+  playFilm(activeSource, false);
+}
 </script>
 </body>
 </html>
