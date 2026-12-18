@@ -1,4 +1,3 @@
-import './gear-gallery.js';
 import {
   A as defineComponent, B as reactive, C as computed, F as resolveComponent,
   I as resolveDirective, L as watch, M as onMounted, V as ref, g as withScope,
@@ -40,6 +39,7 @@ const Catalog = defineComponent({
     const filters = reactive({ category: route.query.category ?? '', usage: '', keyword: '', sort: 'default' });
     const photoMode = computed(() => route.query.view === 'photos' && !route.query.search);
     const visitedGallery = ref(photoMode.value);
+    const galleryFailed = ref(false);
     let request = 0;
 
     async function fetchModels() {
@@ -88,7 +88,11 @@ const Catalog = defineComponent({
 
     watch(() => [filters.category, filters.usage], fetchModels);
     watch(() => route.query.search, value => { if (value) search.value?.focus(); }, { flush: 'post' });
-    watch(photoMode, visible => { if (visible) visitedGallery.value = true; });
+    watch(photoMode, visible => {
+      if (!visible) return;
+      visitedGallery.value = true;
+      import('./gear-gallery.js').catch(() => { galleryFailed.value = true; });
+    }, { immediate: true });
     onMounted(() => {
       if (route.query.search) search.value?.focus();
       api.catalog.categories().then(result => { categories.value = result; }).catch(() => {});
@@ -190,6 +194,7 @@ const Catalog = defineComponent({
         ]),
         rentalPane(),
         visitedGallery.value ? h('gear-gallery', { id: 'gear-photos', hidden: !photoMode.value }) : null,
+        photoMode.value && galleryFailed.value ? h('p', { role: 'status' }, '器材实拍加载失败，请刷新页面重试。') : null,
       ]),
     ]);
   },

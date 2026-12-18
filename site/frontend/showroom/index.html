@@ -11,7 +11,6 @@
 <link rel="stylesheet" href="/lumen-brand.css">
 <link rel="prefetch" href="/equipment" as="document">
 <style>
-@view-transition { navigation: auto; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #080910; color: #eef0f3; font-family: var(--lumen-ui-cjk); }
 .film {
@@ -22,11 +21,9 @@ body { margin: 0; background: #080910; color: #eef0f3; font-family: var(--lumen-
   grid-template-rows: auto 1fr auto;
   position: relative;
   isolation: isolate;
-  transition: opacity .55s ease-in-out;
   padding: max(24px, env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
     max(26px, env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
 }
-.film.leaving { opacity: 0; }
 .film video, .film::before { position: absolute; inset: 0; width: 100%; height: 100%; }
 .film video { object-fit: cover; z-index: -2; }
 .film::before {
@@ -73,13 +70,13 @@ body { margin: 0; background: #080910; color: #eef0f3; font-family: var(--lumen-
   #film-time { padding-left: 5px; font-size: 11px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .film, .film-link { transition: none; }
+  .film-link { transition: none; }
 }
 </style>
 </head>
 <body>
 <main class="film" aria-label="LUMEN 开场短片">
-  <video id="intro-video" autoplay playsinline preload="auto" poster="/aperture-media/assets/intro-poster.webp" src="/intro.mp4" aria-label="LUMEN 开场短片"></video>
+  <video id="intro-video" autoplay playsinline preload="auto" poster="/aperture-media/assets/intro-poster.webp" src="/intro.mp4?v=2" aria-label="LUMEN 开场短片"></video>
   <header class="film-header">
     <a class="lumen-brand" href="/" aria-label="LUMEN 首页，重播开场短片"><img src="/aperture.svg" alt="" width="40" height="40"><strong>LUMEN</strong></a>
     <nav class="film-nav" aria-label="主导航">
@@ -105,19 +102,7 @@ function enterEquipment() {
   if (leaving) return;
   leaving = true;
   clearTimeout(startupTimeout);
-  const navigate = () => location.replace('/equipment');
-  if ('PageSwapEvent' in window || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    navigate();
-    return;
-  }
-  const film = document.querySelector('.film');
-  film.classList.add('leaving');
-  let fallback;
-  film.addEventListener('transitionend', () => {
-    clearTimeout(fallback);
-    navigate();
-  }, { once: true });
-  fallback = setTimeout(navigate, 650);
+  location.replace('/equipment');
 }
 
 async function playFilm() {
@@ -144,7 +129,6 @@ video.addEventListener('error', enterEquipment);
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
     leaving = false;
-    document.querySelector('.film').classList.remove('leaving');
     video.currentTime = 0;
     video.muted = false;
   }

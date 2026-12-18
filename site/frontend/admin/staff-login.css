@@ -16,7 +16,7 @@
 .staff-login button { font-family: inherit; }
 .staff-login :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-.staff-video {
+.staff-backdrop {
   position: fixed;
   z-index: -1;
   inset: 0;
@@ -45,7 +45,6 @@
   background: linear-gradient(155deg, rgba(28,28,28,.86), rgba(8,8,8,.93) 70%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 24px 70px rgba(0,0,0,.46);
   backdrop-filter: blur(20px);
-  animation: staff-panel-in .85s both cubic-bezier(.16,1,.3,1);
 }
 
 .staff-title {
@@ -126,21 +125,14 @@
 }
 
 .staff-appear {
-  opacity: 1;
-  animation: staff-reveal .95s both cubic-bezier(.16,1,.3,1);
+  animation: staff-reveal .2s ease-out both;
 }
-.staff-header { animation-delay: .08s; }
-.staff-title { animation-delay: .14s; }
-.staff-form { animation-delay: .24s; }
-.staff-demo { animation-delay: .38s; }
-
-@keyframes staff-panel-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
-@keyframes staff-reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes staff-reveal { from { opacity: .8; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 900px) {
   .staff-panel { padding: 27px 23px; }
   .staff-form .el-input__inner { font-size: 16px; }
-  .staff-video { object-position: center top; }
+  .staff-backdrop { object-position: center top; }
 }
 
 @media (max-height: 620px) {
@@ -150,4 +142,4 @@
 @media (prefers-reduced-motion: reduce) {
   .staff-login *, .staff-login *::before, .staff-login *::after { animation: none !important; transition: none !important; }
 }
-.staff-video{filter:brightness(.7)}.staff-panel{background:linear-gradient(156deg,#18202ce8,#090f19ed);border-color:#8ea8cd66}.staff-account{grid-template-columns:1fr auto;padding:7px 13px;min-height:42px}.staff-account strong{font-size:14px}.staff-account span{font-size:12px;color:#bccde3}.staff-account[aria-pressed=true]{border-color:#85adf2;background:#254b8366}.staff-form .el-input__wrapper.is-focus{box-shadow:0 0 0 1px #9bbeff inset,0 0 0 3px #347dfa24}
+.staff-backdrop{filter:brightness(.7)}.staff-panel{background:linear-gradient(156deg,#18202ce8,#090f19ed);border-color:#8ea8cd66}.staff-account{grid-template-columns:1fr auto;padding:7px 13px;min-height:42px}.staff-account strong{font-size:14px}.staff-account span{font-size:12px;color:#bccde3}.staff-account[aria-pressed=true]{border-color:#85adf2;background:#254b8366}.staff-form .el-input__wrapper.is-focus{box-shadow:0 0 0 1px #9bbeff inset,0 0 0 3px #347dfa24}

@@ -47,14 +47,10 @@ export default defineComponent({
       const Button = resolveComponent("el-button");
 
       return createElement("div", { class: "staff-login" }, [
-        createElement("video", {
-          class: "staff-video",
-          src: "/admin/hero.mp4",
-          autoplay: true,
-          loop: true,
-          muted: true,
-          playsinline: true,
-          "aria-hidden": "true"
+        createElement("img", {
+          class: "staff-backdrop",
+          src: "/admin/staff-poster.webp",
+          alt: ""
         }),
         createElement("header", { class: "entry-header staff-header staff-appear" }, [
           createElement("a", { class: "entry-logo lumen-brand", href: "/admin/", "aria-label": "LUMEN 门店管理后台" }, [

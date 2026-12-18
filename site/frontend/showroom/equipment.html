@@ -5,16 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0c0e">
 <link rel="icon" type="image/svg+xml" href="/aperture.svg">
+<link rel="preload" as="image" href="/aperture-media/assets/cam1-original.webp" fetchpriority="high">
+<link rel="prefetch" href="/resources/index-50fe2aba.js" as="script" crossorigin>
 <link rel="stylesheet" href="/lumen-brand.css">
 <link rel="stylesheet" href="/lumen-type.css">
 <meta name="description" content="LUMEN is an independent vintage camera shop and repair bench in Berlin.">
 <title>胶片相机展示 · LUMEN</title>
 <style>
-@view-transition { navigation: auto; }
-::view-transition-group(root) { animation-duration: 1.2s; animation-timing-function: cubic-bezier(.77,0,.18,1); }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(root) { animation-duration: .01ms; }
-}
 @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 500; font-display: swap; src: url(/aperture-media/assets/fonts/barlow-condensed-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(/aperture-media/assets/fonts/barlow-condensed-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url(/aperture-media/assets/fonts/barlow-condensed-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -171,7 +168,8 @@ const pad = value => String(value).padStart(2, '0');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 function setImage(image, key, size) {
   const path = 'assets/' + key + '-' + size + '.webp';
-  image.src = location.protocol === 'file:' ? './' + path : '/aperture-media/' + path;
+  const src = location.protocol === 'file:' ? './' + path : '/aperture-media/' + path;
+  if (image.getAttribute('src') !== src) image.src = src;
 }
 function makeImage(key, size, alt = '', lazy = false) {
   const image = new Image();
@@ -204,7 +202,7 @@ const radians = Math.PI / 180;
 let geometry;
 let engraving = [];
 let pos = 0, smooth = 0, active = 0, displayed = 0;
-let heroFrame = 0, heroTime = 0, lastAngle = NaN, lastBlur = -1;
+let heroFrame = 0, heroTime = 0, lastAngle = NaN;
 let scrollTween = 0, snapTimer = 0, copyTimer = 0, scrambleTimer = 0;
 let wheelGuard = 0, wheelAmount = 0, wheelTime = 0, scrollGuard = 0;
 let drag = null, ignoreClick = 0, stepIntent = null;
@@ -216,11 +214,9 @@ const cameraViews = cameras.map((camera, index) => {
   button.style.setProperty('--scale',camera.scale);
   const visual = document.createElement('span');
   visual.className = 'camera-visual';
-  const photo = makeImage(camera.asset,'original',camera.name);
-  if (index === 0) photo.fetchPriority = 'high';
+  const photo = makeImage(camera.asset, index === 0 ? 'original' : 240, camera.name);
   photo.className = 'camera-image';
   photo.draggable = false;
-  photo.decoding = 'sync';
   if (index === 0) photo.fetchPriority = 'high';
   const accessories = camera.accessories.map(([key,x,y,rotation,size], i) => {
     const image = makeImage(key,300);
@@ -432,6 +428,7 @@ function fillHero(index) {
 function activateCamera(index, initial = false) {
   if (index === active && !initial) return;
   active = index;
+  setImage(cameraViews[index].photo, cameras[index].asset, 'original');
   cameraViews.forEach(({button,dot},i) => {
     button.classList.toggle('active',i===index);
     dot.setAttribute('aria-current',String(i===index));
@@ -480,11 +477,8 @@ function updateHero(now) {
   if (!geometry || window.scrollY > geometry.top + lastCamera*geometry.segment + geometry.height) return;
   const dt = clamp((now-heroTime)/1000,.001,.035);
   heroTime = now;
-  const old = smooth;
   smooth += (pos-smooth)*(reduced.matches ? 1 : 1-Math.exp(-dt*11));
   if (Math.abs(pos-smooth)<.0005) smooth = pos;
-  const velocity = (smooth-old)/dt;
-  const blur = reduced.matches ? 0 : Math.round(Math.min(7,Math.abs(velocity)*2.6)*2)/2;
   const rotation = -smooth*geometry.step;
   const updated = rotation !== lastAngle;
   if (updated) {
@@ -494,7 +488,7 @@ function updateHero(now) {
   }
   activateCamera(Math.round(smooth));
   let springMoving = false;
-  cameraViews.forEach(({button,photo,accessories},index) => {
+  cameraViews.forEach(({button,accessories},index) => {
     const d = index-smooth;
     const visible = Math.abs(d) <= 1.9;
     if (button.hidden === visible) button.hidden = !visible;
@@ -509,9 +503,6 @@ function updateHero(now) {
       button.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + angle + 'rad)';
       button.style.opacity = clamp(1 - Math.abs(d) * 1.17, 0, 1);
       button.style.zIndex = String(4-Math.round(Math.abs(d)*2));
-    }
-    if (blur !== lastBlur || updated) {
-      photo.style.filter = blur ? 'drop-shadow(0 24px 26px rgba(0,0,0,.75)) blur(' + blur + 'px)' : '';
     }
     const target = Math.max(0,1-Math.abs(d)*1.15);
     accessories.forEach((piece,i) => {
@@ -532,8 +523,7 @@ function updateHero(now) {
         + 'px,' + Math.min(y*geometry.itemWidth*spread+sway, geometry.clearance-piece.size*geometry.itemWidth*.65) + 'px) rotate(' + (base+(1-piece.position)*80*spin) + 'deg)';
     });
   });
-  lastBlur = blur;
-  if (smooth !== pos || springMoving || blur) heroFrame = requestAnimationFrame(updateHero);
+  if (smooth !== pos || springMoving) heroFrame = requestAnimationFrame(updateHero);
 }
 function scrollToPosition(target, duration, done) {
   cancelAnimationFrame(scrollTween);
@@ -556,8 +546,9 @@ function scrollToPosition(target, duration, done) {
   }
   scrollTween=requestAnimationFrame(tick);
 }
-function turnTo(index,duration=760) {
+function turnTo(index,duration=480) {
   const target = clamp(index,0,lastCamera);
+  setImage(cameraViews[target].photo, cameras[target].asset, 'original');
   $('.turn-hint').classList.add('dismissed');
   stepIntent = target;
   scrollToPosition(geometry.top+target*geometry.segment,duration,() => { stepIntent=null; });

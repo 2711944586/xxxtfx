@@ -11,7 +11,7 @@ SITE = ROOT / 'site'
 
 # The local Nginx aliases point to the same Vite assets. Keep a single copy on Pages.
 ASSET_PATH = re.compile(
-    r'(?<=["\'`(])/(admin/(?:assets/|resources/|[^"\'` )<>]+\.(?:css|mp4|woff2))'
+    r'(?<=["\'`(])/(admin/(?:assets/|resources/|[^"\'` )<>]+\.(?:css|mp4|webp|woff2))'
     r'|(?:assets|resources|images|fonts|aperture-media)/|lumen-[\w-]+\.css'
     r'|auth-glass\.css|aperture\.svg|intro\.mp4)'
 )
@@ -52,14 +52,40 @@ def convert(content, path, base):
         content = content.replace("location.replace('/equipment')", f"location.replace('{base}/equipment/')")
         content = content.replace(r'/^\/admin\/login\/?$/.test(location.pathname)',
                                   f'location.pathname.replace(/\\/$/, "") === "{base}/admin/login"')
+        if '<script type="module"' in content:
+            content = content.replace(
+                '<script type="module"',
+                f'<script defer src="{base}/demo/api-adapter.js" data-base="{base}"></script>\n'
+                '    <script type="module"',
+                1,
+            )
         content = content.replace(
             '</head>',
-            f'<script src="{base}/demo/api-adapter.js" data-base="{base}"></script>\n'
             f'<link rel="stylesheet" href="{base}/demo/launcher.css">\n'
             f'<script defer src="{base}/demo/launcher.js" data-base="{base}"></script>\n'
             '</head>',
         )
     return content
+
+
+def prepare_entry(entry, route, output, base):
+    hints = {
+        '/catalog': (
+            ('modulepreload', 'resources/Catalog-BAdHhAT9.js', ''),
+            ('stylesheet', 'resources/Catalog-CWPvjmWz.css', ''),
+            ('preload', 'demo/fixtures/public.json', ' as="fetch" crossorigin'),
+        ),
+        '/admin/login': (
+            ('modulepreload', 'admin/staff-login.js', ''),
+            ('preload', 'admin/staff-poster.webp', ' as="image"'),
+        ),
+    }
+    links = []
+    for rel, path, attributes in hints.get(route, ()):
+        if not (output / path).is_file():
+            raise ValueError(f'Missing {route} resource: {path}')
+        links.append(f'    <link rel="{rel}" href="{base}/{path}"{attributes}>\n')
+    return entry.replace('</head>', ''.join(links) + '</head>')
 
 
 def copy_tree(source, output, base, *, assets_dir='resources'):
@@ -104,7 +130,8 @@ def build(output, base):
             raise ValueError(f'Invalid static route: {route}')
         target = output / route.lstrip('/') / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(staff_entry if route.startswith('/admin/') else customer_entry, encoding='utf-8')
+        entry = staff_entry if route.startswith('/admin/') else customer_entry
+        target.write_text(prepare_entry(entry, route, output, base), encoding='utf-8')
 
     (output / '404.html').write_text(
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
