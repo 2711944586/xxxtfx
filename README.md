@@ -37,7 +37,7 @@ xelatex -file-line-error -interaction=nonstopmode -halt-on-error main.tex
 
 [打开 LUMEN 静态演示](https://2711944586.github.io/xxxtfx/) · [查看演示账号](https://2711944586.github.io/xxxtfx/demo/help.html)
 
-静态版沿用本地系统的开场短片、展厅、顾客端和员工后台。使用内置样例浏览器材及档期、估算租赁方案，并查看样例订单和运营记录。预约提交、支付和数据修改在 Windows 本地系统内操作。随交付解压的 `系统/LUMEN-Local/START.cmd` 会启动原有 Spring Boot、MySQL 和 Nginx 服务。
+静态版沿用本地系统的开场短片、展厅、顾客端和员工后台。使用内置样例浏览器材及档期、估算租赁方案，并查看样例订单和运营记录。预约提交、支付和数据修改在 Windows 本地系统内操作。课程工作区中的 `系统/LUMEN-本地运行/START.cmd` 会启动 Spring Boot、MySQL 和 Nginx 服务。
 
 向 `main` 提交网站或构建脚本的修改会触发部署。工作流从 Pages 读取发布路径，并且只上传生成的静态文件。在本机预览时，从仓库根目录选择一个新输出目录并运行：
 
